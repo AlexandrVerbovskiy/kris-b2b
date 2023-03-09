@@ -1,0 +1,44 @@
+a{
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    /* Show the menu items */
+    .hidden-md {
+        display: block !important;
+    }
+
+    /* Hide the burger menu */
+    .block-md {
+        display: none !important;
+    }
+}
+
+.main-navbar{
+    z-index: 1;
+    position: relative;
+}
+
+/* Transition for mobile menu */
+#mobile-menu {
+    flex-wrap: wrap;
+    position: absolute;
+    transition: transform 0.3s ease-in-out;
+    transform-origin: top;
+}
+
+/* Slide in mobile menu when it is shown */
+#mobile-menu.menu-block {
+    transform: translateY(64px);
+}
+
+/* Slide out mobile menu when it is hidden */
+#mobile-menu.menu-hidden {
+    transform: translateY(-100%);
+}
+
+.main-navbar-parent{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}

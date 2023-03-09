@@ -21,42 +21,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
             integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"
             async></script>
-
-    <style>
-        @media (min-width: 768px) {
-            /* Show the menu items */
-            .hidden-md {
-                display: block !important;
-            }
-
-            /* Hide the burger menu */
-            .block-md {
-                display: none !important;
-            }
-        }
-
-        .main-navbar{
-            z-index: 1;
-            position: relative;
-        }
-
-        /* Transition for mobile menu */
-        #mobile-menu {
-            flex-wrap: wrap;
-            position: relative;
-            transition: transform 0.3s ease-in-out;
-            transform-origin: top;
-        }
-
-        /* Slide in mobile menu when it is shown */
-        #mobile-menu.menu-block {
-            transform: translateY(0%);
-        }
-
-        /* Slide out mobile menu when it is hidden */
-        #mobile-menu.menu-hidden {
-            transform: translateY(-100%);
-        }
-    </style>
+    <link href="{{ URL('css/style.bundle.css')}}" rel="stylesheet" type="text/css"/>
 </head>
 <body>

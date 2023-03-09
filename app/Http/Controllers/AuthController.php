@@ -24,14 +24,12 @@ class AuthController extends Controller
     {
         $this->validate(request(), [
             'email' => 'required|unique:users|email',
-            'password' => 'required|confirmed|min:8',
-            'name' => 'required|min:2'
+            'password' => 'required|confirmed|min:8'
         ]);
 
         User::create([
             'email'    => $request->input('email'),
-            'name'     => $request->input('name'),
-            'password' => bcrypt($request->input('password'))
+            'password' => $request->input('password')
         ]);
 
         Auth::logout();
