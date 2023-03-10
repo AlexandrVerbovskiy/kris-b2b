@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Option;
+use App\Models\StructureField;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -18,7 +19,7 @@ class MainController extends Controller
     }
 
     public function options(){
-        return $this->view('options', ['options'=>Option::all()]);
+        return $this->view('options', ['options'=>Option::all(), 'structure_fields'=>StructureField::all()]);
     }
 
     public function login(){
@@ -43,6 +44,23 @@ class MainController extends Controller
             $option->save();
 
             return $this->showSuccess("Option successfully saved", ['option' => $option]);
+        } catch (\Exception $e) {
+            file_put_contents("log.txt", $e->getMessage());
+            return $this->showError("Something went wrong");
+        }
+    }
+
+    public function changeStructureField(Request $request){
+        $data = json_decode($request->getContent(), true);
+
+        if(!isset($data['id'])||is_null($data['id'])) $this->showError("No fields found");
+
+        try {
+            $field = StructureField::where(['id' => $data['id']])->firstOrNew();
+            $field->key = $data['key'];
+            $field->save();
+
+            return $this->showSuccess("Structure successfully saved", ['field' => $field]);
         } catch (\Exception $e) {
             file_put_contents("log.txt", $e->getMessage());
             return $this->showError("Something went wrong");

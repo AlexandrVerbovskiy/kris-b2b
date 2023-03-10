@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\ExcelImport;
 use Illuminate\Console\Command;
 use League\Csv\Reader;
 use League\Csv\Statement;
@@ -9,6 +10,11 @@ use Illuminate\Support\Facades\Storage;
 use ZipArchive;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Http;
+
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\MyImport;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\ToCollection;
 
 class Worker extends Command
 {
@@ -64,6 +70,33 @@ class Worker extends Command
         }
     }
 
+    public function readExcel($path)
+    {
+        // Використовуємо Laravel Excel, щоб зчитати дані з файлу
+        $data = Excel::toArray(new ExcelImport, $path);
+
+        // Отримуємо перший рядок, який містить заголовки
+        $headers = array_shift($data);
+
+        // Проходимось по кожному рядку даних та створюємо об'єкти
+        $objects = array_map(function ($row) use ($headers) {
+            // Створюємо новий об'єкт
+            $object = new stdClass();
+
+            // Заповнюємо об'єкт даними з рядка
+            foreach ($headers as $index => $header) {
+                $value = $row[$index] ?? null;
+                $object->$header = $value;
+            }
+
+            // Повертаємо об'єкт
+            return $object;
+        }, $data);
+
+        // Повертаємо масив об'єктів
+        return $objects;
+    }
+
     /**
      * Execute the console command.
      *
@@ -71,12 +104,17 @@ class Worker extends Command
      */
     public function handle()
     {
-        //$pathCsv = Storage::path('public\test.csv');
+        //$pathCsv = Storage::path('public\test.css');
+        //$this->readCsv($pathCsv);
 
-        $this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
+        //$this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
 
         //$this->unzipper("public\hourly_stock_pl.csv.zip", "public");
-        //$this->readCsv($path);
+
+        $pathXlsx = storage_path('app\public\temp.xlsx');
+        $res = $this->readExcel($pathXlsx);
+
+        dd($res);
 
         return Command::SUCCESS;
     }
