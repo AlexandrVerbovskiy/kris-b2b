@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}"/>
     <title>Laravel</title>
 
     <!-- Fonts -->
@@ -23,4 +23,4 @@
             async></script>
     <link href="{{ URL('css/style.bundle.css')}}" rel="stylesheet" type="text/css"/>
 </head>
-<body>
+<body class="h-screen bg-gray-50">

@@ -17,7 +17,7 @@ class Worker extends Command
      *
      * @var string
      */
-    protected $signature = 'command:worker {seconds=0}';
+    protected $signature = 'command:worker';
 
     /**
      * The console command description.

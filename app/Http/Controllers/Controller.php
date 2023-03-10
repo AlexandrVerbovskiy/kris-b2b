@@ -19,7 +19,7 @@ class Controller extends BaseController
     {
         $factory = app(ViewFactory::class);
 
-        $temp=['site_name'=>$this->site_name, 'site_logo'=>$this->site_logo];
+        $temp = ['site_name' => $this->site_name, 'site_logo' => $this->site_logo];
         $data = array_merge($data, $temp);
 
         if (func_num_args() === 0) {
@@ -27,5 +27,15 @@ class Controller extends BaseController
         }
 
         return $factory->make($view, $data, $mergeData);
+    }
+
+    public function showError($message)
+    {
+        return json_encode(["error" => true, "message" => $message]);
+    }
+
+    public function showSuccess($message, $data)
+    {
+        return json_encode(["error" => false, "message" => $message, 'data' => $data]);
     }
 }

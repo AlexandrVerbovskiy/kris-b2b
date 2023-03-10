@@ -1,3 +1,3 @@
-@extends('layout.header')
-@extends('layout.content')
+@include('layout.header')
+@include('layout.content')
 @include("layout.footer")

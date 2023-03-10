@@ -1,10 +1,19 @@
 @php
+    function classesByLink($links){
+        foreach ($links as $link){
+            if(url()->current() === URL::to('/'.$link)) return "active";
+        }
+        return "";
+    }
+
     $nav_links = [];
     if(!Auth::user()){
-       $nav_links[] = ['route'=>'login', 'text'=>'Sign in'];
-       $nav_links[] = ['route'=>'registration', 'text'=>'Sign up'];
+       $nav_links[] = ['route'=>'login', 'text'=>'Sign in', 'dop_classes'=>classesByLink(["login"])];
+       $nav_links[] = ['route'=>'registration', 'text'=>'Sign up', 'dop_classes'=>classesByLink(["registration"])];
     }else{
-        $nav_links[] = ['route'=>'logout', 'text'=>'Sign out'];
+        $nav_links[] = ['route'=>'admin', 'text'=>'Home', 'dop_classes'=>classesByLink(["admin", ""])];
+        $nav_links[] = ['route'=>'options', 'text'=>'Settings', 'dop_classes'=>classesByLink(["options"])];
+        $nav_links[] = ['route'=>'logout', 'text'=>'Sign out', 'dop_classes'=>classesByLink(["logout"])];
     }
 @endphp
 
@@ -21,7 +30,7 @@
                 <div class="ml-10 flex items-baseline space-x-4">
                     @foreach($nav_links as $nav_link)
                         <a href="{{url("/".$nav_link['route'])}}"
-                           class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">{{$nav_link['text']}}</a>
+                           class="{{$nav_link['dop_classes']}} text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">{{$nav_link['text']}}</a>
                     @endforeach
                 </div>
             </div>

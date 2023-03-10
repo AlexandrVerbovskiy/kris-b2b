@@ -1,6 +1,6 @@
 @php
     $body_center = true;
-    $messsage = "Work";
+    $messsage = "";
     if($errors->any()) $messsage =$errors->first();
     if(session('error')) $messsage =session('error');
 @endphp

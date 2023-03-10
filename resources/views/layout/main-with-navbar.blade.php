@@ -1,6 +1,7 @@
-@extends('layout.header')
+@include('layout.header')
 @include("layout.menu")
-@extends('layout.content')
+@include("layout.message")
+@include('layout.content')
 
 <script>
     document.querySelector('[aria-controls="mobile-menu"]').addEventListener('click', function() {

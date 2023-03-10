@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\IsAuth;
 
 Route::namespace('\App\Http\Controllers')->group(function () {
-    Route::get('/', 'MainController@welcome');
-    Route::get('/admin', 'MainController@admin');
+    Route::get('/', 'MainController@index');
 });
 
 Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function () {
@@ -18,4 +17,7 @@ Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function (
 
 Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(function () {
     Route::get('/logout', 'AuthController@postSignout');
+    Route::get('/options', 'MainController@options');
+    Route::post('/save-option', 'MainController@changeOption');
+    Route::get('/admin', 'MainController@admin');
 });
