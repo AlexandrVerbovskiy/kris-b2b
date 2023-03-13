@@ -33,7 +33,7 @@ class MainController extends Controller
     public function changeOption(Request $request){
         $data = json_decode($request->getContent(), true);
 
-        if(!isset($data['key'])||is_null($data['key'])) $this->showError("No options found");
+        if(!isset($data['key'])||is_null($data['key'])) return $this->showError("No options found");
 
         try {
             $option = Option::where(['key' => $data['key']])->first();
@@ -53,7 +53,7 @@ class MainController extends Controller
     public function changeStructureField(Request $request){
         $data = json_decode($request->getContent(), true);
 
-        if(!isset($data['id'])||is_null($data['id'])) $this->showError("No fields found");
+        if(!isset($data['id'])||is_null($data['id'])) $data['id']=-1;
 
         try {
             $field = StructureField::where(['id' => $data['id']])->firstOrNew();
@@ -61,6 +61,20 @@ class MainController extends Controller
             $field->save();
 
             return $this->showSuccess("Structure successfully saved", ['field' => $field]);
+        } catch (\Exception $e) {
+            file_put_contents("log.txt", $e->getMessage());
+            return $this->showError("Something went wrong");
+        }
+    }
+
+    public function removeStructureField(Request $request){
+        $data = json_decode($request->getContent(), true);
+
+        if(!isset($data['id'])||is_null($data['id'])) return $this->showError("No fields found");
+
+        try {
+            StructureField::where(['id' => $data['id']])->delete();
+            return $this->showSuccess("Structure deleted success", ['id' => $data['id']]);
         } catch (\Exception $e) {
             file_put_contents("log.txt", $e->getMessage());
             return $this->showError("Something went wrong");

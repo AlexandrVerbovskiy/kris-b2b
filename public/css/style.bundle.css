@@ -47,3 +47,9 @@ a {
     background-color: rgb(55 65 81);
     color: white;
 }
+
+.message{
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+}

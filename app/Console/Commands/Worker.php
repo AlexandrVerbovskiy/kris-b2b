@@ -74,27 +74,23 @@ class Worker extends Command
     {
         // Використовуємо Laravel Excel, щоб зчитати дані з файлу
         $data = Excel::toArray(new ExcelImport, $path);
+        if(count($data)<1) return null;
 
-        // Отримуємо перший рядок, який містить заголовки
-        $headers = array_shift($data);
+        $body = $data[0];
+        if(count($body)<1) return null;
 
-        // Проходимось по кожному рядку даних та створюємо об'єкти
-        $objects = array_map(function ($row) use ($headers) {
-            // Створюємо новий об'єкт
-            $object = new stdClass();
+        $headers = $body[0];
 
-            // Заповнюємо об'єкт даними з рядка
-            foreach ($headers as $index => $header) {
-                $value = $row[$index] ?? null;
-                $object->$header = $value;
+        $res = [];
+        for($i = 1; $i<count($body);$i++){
+            $obj = [];
+            foreach ($headers as $index=>$header){
+                $obj[$header] = $body[$i][$index];
             }
+            $res[] = $obj;
+        }
 
-            // Повертаємо об'єкт
-            return $object;
-        }, $data);
-
-        // Повертаємо масив об'єктів
-        return $objects;
+        return $res;
     }
 
     /**
@@ -104,17 +100,17 @@ class Worker extends Command
      */
     public function handle()
     {
+        //csv
         //$pathCsv = Storage::path('public\test.css');
         //$this->readCsv($pathCsv);
-
         //$this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
-
         //$this->unzipper("public\hourly_stock_pl.csv.zip", "public");
 
-        $pathXlsx = storage_path('app\public\temp.xlsx');
-        $res = $this->readExcel($pathXlsx);
-
-        dd($res);
+        //excel
+        //$pathXlsx = storage_path('app\public\temp.xlsx');
+        //$res = $this->readExcel($pathXlsx);
+        //if(is_null($res)) return Command::SUCCESS;
+        //dd($res);
 
         return Command::SUCCESS;
     }

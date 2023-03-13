@@ -20,5 +20,6 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/options', 'MainController@options');
     Route::post('/save-option', 'MainController@changeOption');
     Route::post('/save-structure-field', 'MainController@changeStructureField');
+    Route::post('/remove-structure-field', 'MainController@removeStructureField');
     Route::get('/admin', 'MainController@admin');
 });
