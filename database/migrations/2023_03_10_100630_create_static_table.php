@@ -21,10 +21,17 @@ return new class extends Migration
         });
 
         DB::table('options')->insert(
-            array(
-                'key'=>'Ingram micro url',
+            array(array(
+                'key'=>'1 distributor',
+                'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
+            ), array(
+                'key'=>'2 distributor',
+                'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
+            ), array(
+                'key'=>'3 distributor',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
             )
+                )
         );
     }
 

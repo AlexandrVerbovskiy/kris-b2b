@@ -53,7 +53,7 @@
         </div>
 
         <div class="menu-hidden md:hidden bg-gray-800" id="mobile-menu">
-            <div class="space-y-1 sm:px-3">
+            <div class="space-y-1 sm:px-3 pb-3">
                 @foreach($nav_links as $nav_link)
                     <a href="{{url("/".$nav_link['route'])}}"
                        class="text-gray-200 hover:bg-gray-700 hover:text-white block px-3 py-2 text-base font-medium">{{$nav_link['text']}}</a>

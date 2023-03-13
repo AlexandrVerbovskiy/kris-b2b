@@ -32,7 +32,7 @@
         </div>`;
         if(timerToCloseMessage) clearTimeout(timerToCloseMessage);
         document.querySelector(".btn-close").addEventListener("click", e=>clearTimeout(timerToCloseMessage))
-        //timerToCloseMessage = setTimeout(()=>document.querySelector(".message .btn-close").click(), 5000)
+        timerToCloseMessage = setTimeout(()=>document.querySelector(".message .btn-close").click(), 5000)
     }
 
     function showError(message) {
