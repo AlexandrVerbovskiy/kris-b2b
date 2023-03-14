@@ -30,10 +30,9 @@ class Ragic extends Command
 
 //https://www.ragic.com/AUTH?api&login_type=sessionId&u=yellowduckcoders@gmail.com&p=yellowduckcoders@gmail.com&json=1
 
-    protected function curlGet($url)
+    protected function curlGet($url, $api_key = null)
     {
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
+        $curl_array = array(
             CURLOPT_URL => $url,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
@@ -41,8 +40,13 @@ class Ragic extends Command
             CURLOPT_TIMEOUT => 0,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'GET'
-        ));
+            CURLOPT_CUSTOMREQUEST => 'GET',
+        );
+
+        if(!is_null($api_key)) $curl_array[CURLOPT_HTTPHEADER] = ["Authorization: Basic $api_key"];
+
+        $curl = curl_init();
+        curl_setopt_array($curl, $curl_array);
 
         $response = curl_exec($curl);
         if (curl_errno($curl)) {
@@ -68,8 +72,7 @@ class Ragic extends Command
             CURLOPT_POSTFIELDS =>json_encode($data),
             CURLOPT_HTTPHEADER => array(
                 "Authorization: Basic $api_key",
-                'Content-Type: application/json',
-                'Cookie: JSESSIONID=node0xqkv5rws2schonb7mxbkn2li3399478.node0'
+                'Content-Type: application/json'
             ),
         ));
 
@@ -163,6 +166,18 @@ class Ragic extends Command
         $this->curlPost($url, $api_key, $body);
     }
 
+    private function getAllDataFromTable($user_name, $tab_key, $table_key, $api_key){
+        $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api";
+        $data = $this->curlGet($url, $api_key);
+        return $data;
+    }
+
+    private function updateData($user_name, $tab_key, $table_key, $row_id, $api_key, $body){
+        $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/$row_id/api";
+        $this->curlPost($url, $api_key, $body);
+    }
+
+
     /**
      * Execute the console command.
      *
@@ -181,10 +196,16 @@ class Ragic extends Command
         if (is_null($tab_info)) return Command::SUCCESS;
 
         $this->getTableOptions($user_name, $tab_info['tab_key'], $tab_info['table_name']);
-        $this->saveDate($user_name, $tab_info['tab_key'], $tab_info['table_key'], $key, [
+        /*$this->saveDate($user_name, $tab_info['tab_key'], $tab_info['table_key'], $key, [
             "1000194"=>"q1",
             "1000195"=>"q2",
             "1000196"=>"q3"
+        ]);*/
+
+         $this->updateData($user_name, $tab_info['tab_key'], $tab_info['table_key'],"12", $key, [
+            "1000194"=>"qe1",
+            "1000195"=>"qe2",
+            "1000196"=>"qe3"
         ]);
 
         return Command::SUCCESS;

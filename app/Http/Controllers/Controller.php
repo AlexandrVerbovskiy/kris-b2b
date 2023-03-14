@@ -69,7 +69,7 @@ class Controller extends BaseController
                 $elem = call_user_func([$result, 'first']);
                 if (is_null($elem)) return $this->showError("No " . strtolower($base_type) . "s found");
             }
-            
+
             $result = call_user_func_array([$type, 'where'], [$key, '=', $data[$key]]);
             $elem = call_user_func([$result, 'firstOrNew']);
             foreach ($fields as $field) {
