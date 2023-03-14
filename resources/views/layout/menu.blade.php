@@ -12,7 +12,7 @@
        $nav_links[] = ['route'=>'registration', 'text'=>'Sign up', 'dop_classes'=>classesByLink(["registration"])];
     }else{
         $nav_links[] = ['route'=>'admin', 'text'=>'Home', 'dop_classes'=>classesByLink(["admin", ""])];
-        $nav_links[] = ['route'=>'options', 'text'=>'Settings', 'dop_classes'=>classesByLink(["options"])];
+        $nav_links[] = ['route'=>'settings', 'text'=>'Settings', 'dop_classes'=>classesByLink(["settings"])];
         $nav_links[] = ['route'=>'logout', 'text'=>'Sign out', 'dop_classes'=>classesByLink(["logout"])];
     }
 @endphp

@@ -21,8 +21,6 @@ return new class extends Migration {
 
         DB::table('structure_fields')->insert(
             [['key' => 'SKU'], ['key' => 'Manufacturer'], ['key' => 'Description'],
-
-
                 ['key' => 'Category'],
                 ['key' => 'Malta Qty'],
                 ['key' => 'Country of Origin'],

@@ -22,13 +22,13 @@ return new class extends Migration
 
         DB::table('options')->insert(
             array(array(
-                'key'=>'1 distributor',
+                'key'=>'distributor 1',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
             ), array(
-                'key'=>'2 distributor',
+                'key'=>'distributor 2',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
             ), array(
-                'key'=>'3 distributor',
+                'key'=>'distributor 3',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
             )
                 )
