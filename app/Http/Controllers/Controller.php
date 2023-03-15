@@ -31,12 +31,12 @@ class Controller extends BaseController
 
     public function showError($message)
     {
-        return json_encode(["error" => true, "message" => $message]);
+        return ["error" => true, "message" => $message];
     }
 
     public function showSuccess($message, $data)
     {
-        return json_encode(["error" => false, "message" => $message, 'data' => $data]);
+        return ["error" => false, "message" => $message, 'data' => $data];
     }
 
     protected function baseRemove($data, $type)

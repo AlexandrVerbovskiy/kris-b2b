@@ -2,19 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\ExcelImport;
 use Illuminate\Console\Command;
-use League\Csv\Reader;
-use League\Csv\Statement;
+use App\Helpers\FileWorksTrait;
 use Illuminate\Support\Facades\Storage;
-use ZipArchive;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Http;
-
-use Maatwebsite\Excel\Facades\Excel;
-use App\Imports\MyImport;
-use Maatwebsite\Excel\Concerns\WithHeadingRow;
-use Maatwebsite\Excel\Concerns\ToCollection;
 
 class Worker extends Command
 {
@@ -32,66 +22,8 @@ class Worker extends Command
      */
     protected $description = 'Command description';
 
-    private function downloadArchive($url, $filePath){
-        $filename = basename($url);
-        $extension = pathinfo($filename, PATHINFO_EXTENSION);
-        $path = storage_path('app/'.$filePath . $filename);
 
-        $response = Http::withOptions(['sink' => $path])->get($url);
-
-        if ($response->ok()) {
-            echo "File saved to storage at path: " . $path;
-        } else {
-            echo "Failed to download file";
-        }
-    }
-
-    private function unzipper($zipFile, $destinationPath){
-        if (file_exists(storage_path('app/' . $zipFile))) {
-            $zip = new ZipArchive;
-            if ($zip->open(storage_path('app/' . $zipFile)) === true) {
-                $zip->extractTo(storage_path('app/' . $destinationPath));
-                $zip->close();
-            }
-        }
-    }
-
-    private function readCsv($filename)
-    {
-        $csv = Reader::createFromPath($filename, 'r');
-        $csv->setDelimiter(';');
-        $csv->setHeaderOffset(0);
-
-        $stmt = Statement::create();
-
-        $records = $stmt->process($csv);
-        foreach ($records as $record) {
-            var_dump($record);
-        }
-    }
-
-    public function readExcel($path)
-    {
-        // Використовуємо Laravel Excel, щоб зчитати дані з файлу
-        $data = Excel::toArray(new ExcelImport, $path);
-        if(count($data)<1) return null;
-
-        $body = $data[0];
-        if(count($body)<1) return null;
-
-        $headers = $body[0];
-
-        $res = [];
-        for($i = 1; $i<count($body);$i++){
-            $obj = [];
-            foreach ($headers as $index=>$header){
-                $obj[$header] = $body[$i][$index];
-            }
-            $res[] = $obj;
-        }
-
-        return $res;
-    }
+    use FileWorksTrait;
 
     /**
      * Execute the console command.
@@ -100,6 +32,26 @@ class Worker extends Command
      */
     public function handle()
     {
+        $distributor_number = "1";
+        $unzipper_path = "public\distributor".$distributor_number;
+        $resDownload = $this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
+        var_dump($resDownload);
+
+        $archive_path = $resDownload['storage_path'];
+        $this->unzipper($archive_path, $unzipper_path);
+
+        $files = $this->getFileList($unzipper_path);
+
+        $file_infos = [];
+        foreach ($files as $file){
+            if($file['extension']==="csv"){
+                $new_array = $this->readCsv(Storage::path($file['path']));
+                $file_infos = array_merge($file_infos, $new_array);
+            }
+        }
+        var_dump(count($file_infos));
+        //var_dump($file_infos);
+
         //csv
         //$pathCsv = Storage::path('public\test.css');
         //$this->readCsv($pathCsv);

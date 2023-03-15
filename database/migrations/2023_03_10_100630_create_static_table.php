@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -21,17 +20,34 @@ return new class extends Migration
         });
 
         DB::table('options')->insert(
-            array(array(
-                'key'=>'distributor 1',
+            [[
+                'key' => 'distributor 1 link',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
-            ), array(
-                'key'=>'distributor 2',
+            ], [
+                'key' => 'distributor 2 link',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
-            ), array(
-                'key'=>'distributor 3',
+            ], [
+                'key' => 'distributor 3 link',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
-            )
-                )
+            ], [
+                'key' => 'ragic login',
+                'value' => 'yellowduckcoders@gmail.com'
+            ], [
+                'key' => 'ragic password',
+                'value' => 'yellowduckcoders@gmail.com'
+            ], [
+                'key' => 'ragic api key',
+                'value' => ''
+            ], [
+                'key' => 'ragic user name',
+                'value' => 'yotstage'
+            ], [
+                'key' => 'ragic tab name',
+                'value' => 'test'
+            ], [
+                'key' => 'ragic table name',
+                'value' => 'real test'
+            ]]
         );
     }
 

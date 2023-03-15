@@ -24,4 +24,8 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::post('/remove-relation', 'MainController@removeRelation');
     Route::post('/remove-structure-field', 'MainController@removeStructureField');
     Route::get('/admin', 'MainController@admin');
+    Route::get('/distributor1-activate', 'Distributors@distributor1');
+    Route::get('/distributor2-activate', 'Distributors@distributor2');
+    Route::get('/distributor3-activate', 'Distributors@distributor3');
+    Route::get('/distributor4-activate', 'Distributors@distributor4');
 });
