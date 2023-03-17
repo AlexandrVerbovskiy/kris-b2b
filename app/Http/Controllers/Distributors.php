@@ -71,10 +71,7 @@ class Distributors
             //отримуємо інформацію про відношення назв стовпців в ragic та їх id
             $tab_info = $this->getTableByUserTable($user_name, $tab_name, $table_name, $key);
 
-            if($tab_info['error']) {
-                $this->changeDistributorStatus(1, self::$unactiveStatus);
-                return json_encode($tab_info);
-            }
+            if($tab_info['error']) return json_encode($tab_info);
 
             //завантажаємо архів, отримуємо файли
             $resDownload = $this->downloadArchive($archive_path, "public/");
@@ -126,11 +123,9 @@ class Distributors
                     }
                 }
             }
+            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files[0]), "size"=>memory_get_usage()]]);
 
-            if(count($info_from_files)<1){
-                $this->changeDistributorStatus(1, self::$unactiveStatus);
-                return json_encode(["error" => false, "data" => ['started'=>false]]);
-            }
+            if(count($info_from_files)<1) return json_encode(["error" => false, "data" => ['started'=>false]]);
 
             $this->deleteFilesFromFolders($unzipper_path);
             $this->deleteFile($archive_path);
