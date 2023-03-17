@@ -83,11 +83,12 @@ class Distributors
             $info_from_files = [];
             foreach ($files as $file) {
                 if ($file['extension'] === "csv") {
+                    return json_encode(["error" => false, "data" => ['started'=>true, "data"=>$file['path'], "size"=>memory_get_usage()]]);
                     $new_array = $this->readCsv(storage_path("app/".$file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
             }
-            
+
             //переводимо ключі з файла в ключі до бази
             foreach ($info_from_files as &$item) {
                 foreach ($item as $file_key => $value) {
