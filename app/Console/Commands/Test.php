@@ -57,7 +57,7 @@ class Test extends Command
     {
         try {
             $this->sendMessage("Command started!");
-            $need = ["name" => "test", "pass" => "test"];
+            $need = ["name" => "test", "pass" => random_int(0, 120000)];
             $filename = storage_path("app/public/test.csv");
             if (!file_exists($filename)) {
                 $this->saveCsv([0 => $need], $filename, true);
