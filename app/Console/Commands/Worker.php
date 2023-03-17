@@ -29,41 +29,7 @@ class Worker extends Command
     use RagicTrait;
     use TelegramTrait;
 
-    /**
-     * Execute the console command.
-     *
-     * @return int
-     */
-    public function handle()
-    {
-        $start_time = microtime(true);
-        $distributors = DistributorStatus::where("status", "active")->get();
-        if(count($distributors)<1) return Command::SUCCESS;
-
-        $key = Option::where("key", "ragic api key")->first()->value;
-
-        $distributor = $distributors[0]->distributor;
-        $folder = str_replace(" ", "",$distributor);
-        $path = storage_path("app/public/$folder/index.csv");
-        $start_time_p = microtime(true);
-        $row_info = $this->getRandomRawAndMark($path);
-        $end_time_p = microtime(true);
-        $execution_time_p = $end_time_p - $start_time_p;
-        var_dump("Get random elem script work time: ".$execution_time_p);
-
-        if($row_info['last']){
-            var_dump("all done");
-            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
-            $this->deleteFile($path, true);
-        }
-
-        $row = $row_info['need'];
-
-        if(is_null($row)) {
-            var_dump("empty row");
-            return Command::SUCCESS;
-        }
-
+    private function mainElemFunction($row, $key){
         $user_name = $row["user_name"];
         unset($row["user_name"]);
         $tab_key = $row["tab_key"];
@@ -112,6 +78,46 @@ class Worker extends Command
         $microseconds = ($end_time_p - $timestamp) * 1000000;
         $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
         $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
+        return null;
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return int
+     */
+    public function handle()
+    {
+        $start_time = microtime(true);
+        $distributors = DistributorStatus::where("status", "active")->get();
+        if(count($distributors)<1) return Command::SUCCESS;
+
+        $key = Option::where("key", "ragic api key")->first()->value;
+
+        $distributor = $distributors[0]->distributor;
+        $folder = str_replace(" ", "",$distributor);
+        $path = storage_path("app/public/$folder/index.csv");
+        $start_time_p = microtime(true);
+        $row_info = $this->getRandomRawAndMark($path);
+        $end_time_p = microtime(true);
+        $execution_time_p = $end_time_p - $start_time_p;
+        var_dump("Get random elem script work time: ".$execution_time_p);
+
+        if($row_info['last']){
+            var_dump("all done");
+            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
+            $this->deleteFile($path, true);
+        }
+
+        $row = $row_info['need'];
+
+        if(is_null($row)) {
+            var_dump("empty row");
+            return Command::SUCCESS;
+        }
+
+        $this->mainElemFunction($row, $key);
+
         $end_time = microtime(true);
         $execution_time = $end_time - $start_time;
         var_dump("Full script work time: ".$execution_time);
