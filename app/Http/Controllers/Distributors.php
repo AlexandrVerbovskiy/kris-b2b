@@ -114,6 +114,8 @@ class Distributors
                 $file_elem = array_merge($file_elem, ['key'=>$options['SKU'], 'saved'=>false, 'user_name' => $user_name, 'tab_key' => $tab_info['tab_key'], 'table_key' => $tab_info['table_key']]);
             }
 
+            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
+
             //переводимо текстові ключі в їх id
             foreach ($info_from_files as &$item) {
                 foreach ($item as $option_name => $value) {
@@ -123,7 +125,6 @@ class Distributors
                     }
                 }
             }
-            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
 
             if(count($info_from_files)<1) return json_encode(["error" => false, "data" => ['started'=>false]]);
 
