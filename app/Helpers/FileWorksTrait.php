@@ -120,7 +120,11 @@ trait FileWorksTrait
 
         if(count($row_keys)<1) return ['last'=>true, 'need'=>$need];
 
+        $start_time = microtime(true);
         $this->addRowToCsv($need, $filename);
+        $end_time = microtime(true);
+        $execution_time = $end_time - $start_time;
+        var_dump("Saving file time: ".$execution_time);
         return ['last'=>false, 'need'=>$need];
     }
 
