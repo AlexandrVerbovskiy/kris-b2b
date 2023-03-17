@@ -134,7 +134,7 @@ class Distributors
 
             $this->deleteFilesFromFolders($unzipper_path);
             $this->deleteFile($archive_path);
-            $this->saveCsv($info_from_files, $unzipper_path."\\index");
+            $this->saveCsv($info_from_files, $unzipper_path."/index");
 
             //вказуємо крону, що можна оновлювати дані з цього дистрибютера
             $this->changeDistributorStatus(1, self::$activeStatus);

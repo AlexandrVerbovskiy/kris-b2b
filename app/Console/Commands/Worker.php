@@ -42,7 +42,7 @@ class Worker extends Command
 
         $distributor = $distributors[0]->distributor;
         $folder = str_replace(" ", "",$distributor);
-        $path = storage_path("app\\public\\$folder\\index.csv");
+        $path = storage_path("app/public/$folder/index.csv");
         $start_time_p = microtime(true);
         $row_info = $this->getRandomRawAndMark($path);
         $end_time_p = microtime(true);

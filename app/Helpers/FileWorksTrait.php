@@ -15,7 +15,7 @@ trait FileWorksTrait
     protected function downloadArchive($url, $filePath)
     {
         $filename = basename($url);
-        $path = storage_path('app\\' . $filePath . $filename);
+        $path = storage_path('app/' . $filePath . $filename);
         $response = Http::withOptions(['sink' => $path])->get($url);
 
         if ($response->ok())
@@ -25,10 +25,10 @@ trait FileWorksTrait
 
     protected function unzipper($zipFile, $destinationPath)
     {
-        if (file_exists(storage_path('app\\' . $zipFile))) {
+        if (file_exists(storage_path('app/' . $zipFile))) {
             $zip = new ZipArchive;
-            if ($zip->open(storage_path('app\\' . $zipFile)) === true) {
-                $zip->extractTo(storage_path('app\\' . $destinationPath));
+            if ($zip->open(storage_path('app/' . $zipFile)) === true) {
+                $zip->extractTo(storage_path('app/' . $destinationPath));
                 $zip->close();
             }
         }
@@ -37,7 +37,7 @@ trait FileWorksTrait
     protected function deleteFile($path, $full_path = false)
     {
         if (!$full_path) {
-            unlink(storage_path('app\\' . $path));
+            unlink(storage_path('app/' . $path));
         } else {
             unlink($path);
         }
@@ -45,7 +45,7 @@ trait FileWorksTrait
 
     protected function deleteFilesFromFolders($path)
     {
-        $files = glob(storage_path('app\\' . $path) . '\\*'); // Get an array of all files in the folder
+        $files = glob(storage_path('app/' . $path) . '/*'); // Get an array of all files in the folder
 
         foreach ($files as $file) {
             if (is_file($file)) {
@@ -70,7 +70,7 @@ trait FileWorksTrait
         header('Content-Disposition: attachment; filename=data.csv');
 
         if (!$full_path) {
-            $writer = Writer::createFromPath(storage_path('app\\' . $path) . '.csv', 'w+');
+            $writer = Writer::createFromPath(storage_path('app/' . $path) . '.csv', 'a+');
         } else {
             $writer = Writer::createFromPath($path, 'w+');
         }
@@ -84,7 +84,7 @@ trait FileWorksTrait
     }
 
     protected function addRowToCsv($elem, $full_path){
-        $writer = Writer::createFromPath($full_path, 'w+');
+        $writer = Writer::createFromPath($full_path, 'a+');
         $writer->setDelimiter(';');
         $writer->setEnclosure('"');
         $writer->setEscape('\\');
