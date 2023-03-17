@@ -39,6 +39,15 @@ class Test extends Command
         return $arr;
     }
 
+    private function sendMessage($mess){
+        $curl = curl_init();
+        $curl_array = $this->curlGetArrOptions();
+        $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=-1001716757706&text=$mess";
+        curl_setopt_array($curl, $curl_array);
+        $response = curl_exec($curl);
+        curl_close($curl);
+    }
+
     /**
      * Execute the console command.
      *
@@ -47,13 +56,7 @@ class Test extends Command
     public function handle()
     {
         try {
-            $curl = curl_init();
-            $curl_array = $this->curlGetArrOptions();
-            $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=-1001716757706&text=Все нормально, тест Кріса, до Бара це не відноситься";
-            curl_setopt_array($curl, $curl_array);
-            $response = curl_exec($curl);
-            curl_close($curl);
-
+            $this->sendMessage("Command started!");
             $need = ["name" => "test", "pass" => "test"];
             $filename = storage_path("app\\public\\test.csv");
             if (!file_exists($filename)) {
@@ -61,14 +64,10 @@ class Test extends Command
             } else {
                 $this->addRowToCsv($need, $filename);
             }
+            $this->sendMessage("Command ended!");
             return Command::SUCCESS;
         }catch (\Exception $e){
-            $curl = curl_init();
-            $curl_array = $this->curlGetArrOptions();
-            $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=-1001716757706&text=Помилка Кріса: ".$e->getMessage();
-            curl_setopt_array($curl, $curl_array);
-            $response = curl_exec($curl);
-            curl_close($curl);
+            $this->sendMessage("Error: ".$e->getMessage());
         }
     }
 }
