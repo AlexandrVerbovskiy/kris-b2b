@@ -33,6 +33,6 @@ trait LoggerTrait{
 
     private function logMessage($mess){
         $path = storage_path("app/distributors_info.txt");
-        File::append($path, $mess);
+        File::append($path, $mess."\n");
     }
 }
