@@ -51,6 +51,8 @@ class Distributors
 
     public function distributor1()
     {
+        ini_set('memory_limit', '1024M');
+
         try {
             $distributor_number = 1;
 
