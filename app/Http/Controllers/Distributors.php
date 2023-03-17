@@ -123,7 +123,7 @@ class Distributors
                     }
                 }
             }
-            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files[0]), "size"=>memory_get_usage()]]);
+            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
 
             if(count($info_from_files)<1) return json_encode(["error" => false, "data" => ['started'=>false]]);
 
