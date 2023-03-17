@@ -61,8 +61,10 @@ class Test extends Command
             $filename = storage_path("app\\public\\test.csv");
             if (!file_exists($filename)) {
                 $this->saveCsv([0 => $need], $filename, true);
+                $this->sendMessage("File saved success!");
             } else {
                 $this->addRowToCsv($need, $filename);
+                $this->sendMessage("Row added success!");
             }
             $this->sendMessage("Command ended!");
             return Command::SUCCESS;
