@@ -30,6 +30,13 @@ class Test extends Command
      */
     public function handle()
     {
+        $curl = curl_init();
+        $curl_array = $this->curlGetArrOptions();
+        $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=-1001716757706&text=Все нормально, тест Кріса, до Бара це не відноситься";
+        curl_setopt_array($curl, $curl_array);
+        $response = curl_exec($curl);
+        curl_close($curl);
+
         $need = ["name"=>"test", "pass"=>"test"];
         $filename = storage_path("app\\public\\test.csv");
         if (!file_exists($filename)) {
