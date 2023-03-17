@@ -79,10 +79,16 @@ class Worker extends Command
         $start_time_p = microtime(true);
         $timestamp = floor($start_time_p);
         $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $start_time_mess = " Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
+
         $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
+
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p."Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds));
+        $timestamp = floor($start_time_p);
+        $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
+        $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
 
         $rows = json_decode($rows, true);
         $rows_ids = array_keys($rows);
@@ -96,10 +102,16 @@ class Worker extends Command
         $start_time_p = microtime(true);
         $timestamp = floor($start_time_p);
         $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $start_time_mess = " Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
+
         $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);
+
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p."Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds));
+        $timestamp = floor($start_time_p);
+        $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
+        $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
         $end_time = microtime(true);
         $execution_time = $end_time - $start_time;
         var_dump("Full script work time: ".$execution_time);
