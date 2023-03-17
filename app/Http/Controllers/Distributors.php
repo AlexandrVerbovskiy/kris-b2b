@@ -84,7 +84,7 @@ class Distributors
 
             foreach ($files as $file) {
                 if ($file['extension'] === "csv") {
-                    $new_array = $this->readCsv(storage_path("app/public/distributor/".$distributor_number.$file['path']));
+                    $new_array = $this->readCsv(storage_path("app/public/distributor".$distributor_number."/".$file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
             }
