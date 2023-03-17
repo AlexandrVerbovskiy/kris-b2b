@@ -85,8 +85,8 @@ class Worker extends Command
 
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $timestamp = floor($start_time_p);
-        $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $timestamp = floor($end_time_p);
+        $microseconds = ($end_time_p - $timestamp) * 1000000;
         $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
         $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
 
@@ -108,8 +108,8 @@ class Worker extends Command
 
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $timestamp = floor($start_time_p);
-        $microseconds = ($start_time_p - $timestamp) * 1000000;
+        $timestamp = floor($end_time_p);
+        $microseconds = ($end_time_p - $timestamp) * 1000000;
         $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
         $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
         $end_time = microtime(true);
