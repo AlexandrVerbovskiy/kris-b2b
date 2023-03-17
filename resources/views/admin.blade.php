@@ -30,8 +30,12 @@
             loader.classList.remove("d-none");
             await myGet("{{URL("/")}}/" + distributor + "-activate", data => {
                 loader.classList.add("d-none");
-                success.innerHTML="Success!";
-                console.log(data)
+                console.log(data);
+                if(!data["started"]){
+                    success.innerHTML="There are no records in the file, so the operation is completed!";
+                }else{
+                    success.innerHTML="Operation started!";
+                }
             }, errorMess => {
                 loader.classList.add("d-none");
                 error.innerHTML = errorMess;

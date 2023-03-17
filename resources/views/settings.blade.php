@@ -35,5 +35,22 @@
                 post("{{url("/save-option")}}", {key, value}, callback)
             })
         })
+
+        const keyInput = document.querySelector('[data-label="ragic api key"]');
+        keyInput.insertAdjacentHTML("afterend", `
+         <div class="w-full d-flex justify-end">
+            <button data-type="distributor 3" type="button" onclick="generateKey()"
+                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                Generate key
+            </button>
+        </div>
+        `);
+
+        function generateKey(){
+            const callback = res=>{
+                keyInput.value = res;
+            }
+            myGet("{{url("/generate-api-key")}}", callback)
+        }
     </script>
 @endsection

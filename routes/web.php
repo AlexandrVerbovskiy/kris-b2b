@@ -18,6 +18,7 @@ Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function (
 Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(function () {
     Route::get('/logout', 'AuthController@postSignout');
     Route::get('/settings', 'MainController@settings');
+    Route::get('/generate-api-key', 'MainController@regenerateApiKey');
     Route::post('/save-option', 'MainController@changeOption');
     Route::post('/save-structure-field', 'MainController@changeStructureField');
     Route::post('/save-relation', 'MainController@changeRelation');

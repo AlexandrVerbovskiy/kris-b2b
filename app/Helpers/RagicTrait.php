@@ -151,4 +151,9 @@ trait RagicTrait{
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/$row_id/api";
         return $this->curlPost($url, $api_key, $body);
     }
+
+    private function getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where){
+        $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api?where=$where";
+        return $this->curlGet($url, $api_key);
+    }
 }

@@ -2,9 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Models\DistributorStatus;
+use App\Models\Option;
 use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
-use Illuminate\Support\Facades\Storage;
+use App\Helpers\RagicTrait;
 
 class Worker extends Command
 {
@@ -22,8 +24,8 @@ class Worker extends Command
      */
     protected $description = 'Command description';
 
-
     use FileWorksTrait;
+    use RagicTrait;
 
     /**
      * Execute the console command.
@@ -32,38 +34,64 @@ class Worker extends Command
      */
     public function handle()
     {
-        $distributor_number = "1";
-        $unzipper_path = "public\distributor".$distributor_number;
-        $resDownload = $this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
-        var_dump($resDownload);
+        $start_time = microtime(true);
+        $distributors = DistributorStatus::where("status", "active")->get();
+        if(count($distributors)<1) return Command::SUCCESS;
 
-        $archive_path = $resDownload['storage_path'];
-        $this->unzipper($archive_path, $unzipper_path);
+        $key = Option::where("key", "ragic api key")->first()->value;
 
-        $files = $this->getFileList($unzipper_path);
+        $distributor = $distributors[0]->distributor;
+        $folder = str_replace(" ", "",$distributor);
+        $path = storage_path("app\\public\\$folder\\index.csv");
+        $start_time_p = microtime(true);
+        $row_info = $this->getRandomRawAndMark($path);
+        $end_time_p = microtime(true);
+        $execution_time_p = $end_time_p - $start_time_p;
+        var_dump("Get random elem script work time: ".$execution_time_p);
 
-        $file_infos = [];
-        foreach ($files as $file){
-            if($file['extension']==="csv"){
-                $new_array = $this->readCsv(Storage::path($file['path']));
-                $file_infos = array_merge($file_infos, $new_array);
-            }
+        if($row_info['last']){
+            var_dump("all done");
+            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
+            $this->deleteFile($path, true);
         }
-        var_dump(count($file_infos));
-        //var_dump($file_infos);
 
-        //csv
-        //$pathCsv = Storage::path('public\test.css');
-        //$this->readCsv($pathCsv);
-        //$this->downloadArchive("https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip", "public/");
-        //$this->unzipper("public\hourly_stock_pl.csv.zip", "public");
+        $row = $row_info['need'];
 
-        //excel
-        //$pathXlsx = storage_path('app\public\temp.xlsx');
-        //$res = $this->readExcel($pathXlsx);
-        //if(is_null($res)) return Command::SUCCESS;
-        //dd($res);
+        if(is_null($row)) {
+            var_dump("empty row");
+            return Command::SUCCESS;
+        }
 
+        $user_name = $row["user_name"];
+        unset($row["user_name"]);
+        $tab_key = $row["tab_key"];
+        unset($row["tab_key"]);
+        $table_key = $row["table_key"];
+        unset($row["table_key"]);
+        $row_key = $row["key"];
+        unset($row["key"]);
+
+        var_dump($row[$row_key]);
+
+        $where = $row_key.",eq,".$row[$row_key];
+        $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
+        $rows = json_decode($rows, true);
+        $rows_ids = array_keys($rows);
+
+        if(count($rows_ids)<1) {
+            var_dump("elems with actual sku wasn't find! Maybe problems with key");
+            return Command::SUCCESS;
+        }
+
+        $first_id = min($rows_ids);
+        var_dump($first_id);
+        var_dump($row);
+        $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);
+        $end_time = microtime(true);
+        $execution_time = $end_time - $start_time;
+        var_dump("Full script work time: ".$execution_time);
+        var_dump("Const work time: ".($execution_time - $execution_time_p));
+        var_dump("Dinamic work time for 240k: ". $execution_time_p);
         return Command::SUCCESS;
     }
 }

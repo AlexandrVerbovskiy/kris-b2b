@@ -24,6 +24,14 @@ class MainController extends Controller
         return $res_generating_key;
     }
 
+    public function regenerateApiKey()
+    {
+        $res_generating_key = $this->updateApiKey();
+        if (!$res_generating_key['error'])
+            return json_encode(['error' => false, 'data' => $res_generating_key['key']]);
+        return json_encode($res_generating_key);
+    }
+
     public function index()
     {
         if (!Auth::user()) return $this->view('auth.login');
@@ -38,7 +46,7 @@ class MainController extends Controller
     public function settings()
     {
         //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-        return $this->view('settings', ['options' => Option::all()]);
+        return $this->view('settings', ['relations' => Relation::all(), 'options' => Option::all()]);
     }
 
     public function login()
