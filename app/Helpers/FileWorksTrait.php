@@ -56,7 +56,9 @@ trait FileWorksTrait
 
     protected function getFileList($path)
     {
-        $files = Storage::files($path);
+        $directory = storage_path("app/".$path);
+        $files = scandir($directory);
+
         $res = [];
         foreach ($files as $file) {
             $res[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
