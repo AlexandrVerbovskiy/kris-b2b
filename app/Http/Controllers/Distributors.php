@@ -86,7 +86,9 @@ class Distributors
                     $new_array = $this->readCsv(Storage::path($file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
-            }
+
+
+            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
 
             //переводимо ключі з файла в ключі до бази
             foreach ($info_from_files as &$item) {
@@ -113,8 +115,6 @@ class Distributors
             foreach ($info_from_files as &$file_elem) {
                 $file_elem = array_merge($file_elem, ['key'=>$options['SKU'], 'saved'=>false, 'user_name' => $user_name, 'tab_key' => $tab_info['tab_key'], 'table_key' => $tab_info['table_key']]);
             }
-
-            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
 
             //переводимо текстові ключі в їх id
             foreach ($info_from_files as &$item) {
