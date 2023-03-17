@@ -7,7 +7,7 @@ use App\Models\Option;
 use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\RagicTrait;
-use App\Helpers\TelegramTrait;
+use App\Helpers\LoggerTrait;
 
 class Worker extends Command
 {
@@ -27,7 +27,7 @@ class Worker extends Command
 
     use FileWorksTrait;
     use RagicTrait;
-    use TelegramTrait;
+    use LoggerTrait;
 
     private function mainElemFunction($row, $key){
         $user_name = $row["user_name"];
@@ -52,7 +52,7 @@ class Worker extends Command
         $timestamp = floor($end_time_p);
         $microseconds = ($end_time_p - $timestamp) * 1000000;
         $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-        $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
+        $this->logMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
 
         $rows = json_decode($rows, true);
         $rows_ids = array_keys($rows);
@@ -75,7 +75,7 @@ class Worker extends Command
         $timestamp = floor($end_time_p);
         $microseconds = ($end_time_p - $timestamp) * 1000000;
         $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-        $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
+        $this->logMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
         return null;
     }
 
@@ -117,7 +117,7 @@ class Worker extends Command
             var_dump("all done");
             DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
             $this->deleteFile($path, true);
-            $this->sendMessage("Distributor was ended!");
+            $this->sendTelegramMessage("Distributor was ended!");
         }
         return Command::SUCCESS;
     }

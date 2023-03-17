@@ -1,7 +1,10 @@
 <?php
+
 namespace App\Helpers;
 
-trait TelegramTrait{
+use Illuminate\Support\Facades\File;
+
+trait LoggerTrait{
     private $chat_id = "-1001716757706";
     private $curl_arr = array(
         CURLOPT_RETURNTRANSFER => true,
@@ -19,12 +22,17 @@ trait TelegramTrait{
         return $arr;
     }
 
-    private function sendMessage($mess){
+    private function sendTelegramMessage($mess){
         $curl = curl_init();
         $curl_array = $this->curlGetArrOptions();
         $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=$this->chat_id&text=$mess";
         curl_setopt_array($curl, $curl_array);
         $response = curl_exec($curl);
         curl_close($curl);
+    }
+
+    private function logMessage($mess){
+        $path = storage_path("app/distributors_info.txt");
+        File::append($path, $mess);
     }
 }

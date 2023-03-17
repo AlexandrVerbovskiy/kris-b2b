@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
-use App\Helpers\TelegramTrait;
+use App\Helpers\LoggerTrait;
 
 class Test extends Command
 {
@@ -23,7 +23,7 @@ class Test extends Command
     protected $description = 'Command test';
 
     use FileWorksTrait;
-    use TelegramTrait;
+    use LoggerTrait;
 
     /**
      * Execute the console command.
@@ -33,20 +33,20 @@ class Test extends Command
     public function handle()
     {
         try {
-            $this->sendMessage("Command started!");
+            $this->logMessage("Command started!");
             $need = ["name" => "test", "pass" => random_int(0, 120000)];
             $filename = storage_path("app/public/test.csv");
             if (!file_exists($filename)) {
                 $this->saveCsv([0 => $need], $filename, true);
-                $this->sendMessage("File saved success!");
+                $this->logMessage("File saved success!");
             } else {
                 $this->addRowToCsv($need, $filename);
-                $this->sendMessage("Row added success!");
+                $this->logMessage("Row added success!");
             }
-            $this->sendMessage("Command ended!");
+            $this->logMessage("Command ended!");
             return Command::SUCCESS;
         }catch (\Exception $e){
-            $this->sendMessage("Error: ".$e->getMessage());
+            $this->logMessage("Error: ".$e->getMessage());
         }
     }
 }
