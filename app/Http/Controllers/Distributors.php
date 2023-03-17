@@ -81,7 +81,6 @@ class Distributors
 
             //считуємо дані з csv файлів
             $info_from_files = [];
-            return json_encode(["error" => false, "data" => ['started'=>true, "data"=>count($files), "size"=>memory_get_usage()]]);
 
             foreach ($files as $file) {
                 if ($file['extension'] === "csv") {
