@@ -77,10 +77,12 @@ class Worker extends Command
 
         $where = $row_key.",eq,".$row[$row_key];
         $start_time_p = microtime(true);
+        $timestamp = floor($start_time_p);
+        $microseconds = ($start_time_p - $timestamp) * 1000000;
         $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p);
+        $this->sendMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p."Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds));
 
         $rows = json_decode($rows, true);
         $rows_ids = array_keys($rows);
@@ -92,10 +94,12 @@ class Worker extends Command
 
         $first_id = min($rows_ids);
         $start_time_p = microtime(true);
+        $timestamp = floor($start_time_p);
+        $microseconds = ($start_time_p - $timestamp) * 1000000;
         $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p);
+        $this->sendMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p."Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds));
         $end_time = microtime(true);
         $execution_time = $end_time - $start_time;
         var_dump("Full script work time: ".$execution_time);
