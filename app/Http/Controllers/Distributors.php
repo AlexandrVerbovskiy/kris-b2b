@@ -57,7 +57,7 @@ class Distributors
             //перевірка чи не оновлюється зара база від цього дистрибутера(щоб не виникло якихось накладок чи збоїв)
             if (!$this->canActivate()) return $this->showError("Can't activate distributor $distributor_number now! Have active process!");
 
-            $unzipper_path = "public\distributor" . $distributor_number;
+            $unzipper_path = "public/distributor" . $distributor_number;
             $this->deleteFilesFromFolders($unzipper_path);
 
             //отримання ключових значень
@@ -84,7 +84,7 @@ class Distributors
 
             foreach ($files as $file) {
                 if ($file['extension'] === "csv") {
-                    $new_array = $this->readCsv(storage_path("app/public/".$file['path']));
+                    $new_array = $this->readCsv(storage_path("app/public/distributor".$distributor_number.$file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
             }
