@@ -86,7 +86,7 @@ class Distributors
                     $new_array = $this->readCsv(Storage::path($file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
-
+            }
 
             return json_encode(["error" => false, "data" => ['started'=>true, "data"=>array_keys($info_from_files), "size"=>memory_get_usage()]]);
 
