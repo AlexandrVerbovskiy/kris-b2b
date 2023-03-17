@@ -39,8 +39,6 @@ class Worker extends Command
         $row_key = $row["key"];
         unset($row["key"]);
 
-        var_dump($row[$row_key]);
-
         $where = $row_key.",eq,".$row[$row_key];
         $start_time_p = microtime(true);
         $timestamp = floor($start_time_p);
@@ -60,7 +58,7 @@ class Worker extends Command
         $rows_ids = array_keys($rows);
 
         if(count($rows_ids)<1) {
-            var_dump("elems with actual sku wasn't find! Maybe problems with key");
+            var_dump("elems with actual sku wasn't find! Can be problems with key");
             return Command::SUCCESS;
         }
 
@@ -98,31 +96,29 @@ class Worker extends Command
         $folder = str_replace(" ", "",$distributor);
         $path = storage_path("app/public/$folder/index.csv");
         $start_time_p = microtime(true);
-        $row_info = $this->getRandomRawAndMark($path);
+        $rows_info = $this->getRandomRawsAndMark($path);
         $end_time_p = microtime(true);
         $execution_time_p = $end_time_p - $start_time_p;
-        var_dump("Get random elem script work time: ".$execution_time_p);
+        var_dump("Get random elems script work time: ".$execution_time_p);
 
-        if($row_info['last']){
-            var_dump("all done");
-            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
-            $this->deleteFile($path, true);
+        $rows = $rows_info['need'];
+
+        foreach ($rows as $row){
+            $this->mainElemFunction($row, $key);
         }
-
-        $row = $row_info['need'];
-
-        if(is_null($row)) {
-            var_dump("empty row");
-            return Command::SUCCESS;
-        }
-
-        $this->mainElemFunction($row, $key);
 
         $end_time = microtime(true);
         $execution_time = $end_time - $start_time;
         var_dump("Full script work time: ".$execution_time);
         var_dump("Const work time: ".($execution_time - $execution_time_p));
-        var_dump("Dinamic work time for 240k: ". $execution_time_p);
+        var_dump("Dinamic work time for 120k: ". $execution_time_p);
+
+        if($rows_info['last']){
+            var_dump("all done");
+            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
+            $this->deleteFile($path, true);
+            $this->sendMessage("Distributor was ended!");
+        }
         return Command::SUCCESS;
     }
 }

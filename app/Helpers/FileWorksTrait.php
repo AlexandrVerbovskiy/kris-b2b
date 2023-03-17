@@ -94,40 +94,28 @@ trait FileWorksTrait
         $writer->__destruct();
     }
 
-    protected function getRandomRawAndMark($filename)
+    protected function getRandomRawsAndMark($filename)
     {
-        $start_time = microtime(true);
+        $count = 100;
         $rows = $this->readCsv($filename, true);
-        $end_time = microtime(true);
-        $execution_time = $end_time - $start_time;
-        var_dump("Open file time: ".$execution_time);
-
-        var_dump(count($rows));
         if (count($rows) < 1) return ['last'=>true, 'need'=>null];
 
-        var_dump("Before: ".count($rows));
         foreach ($rows as $key=>$row){
             if($row['saved']) unset($rows[$key]);
         }
-        var_dump("After: ".count($rows));
 
-        $row_keys = array_keys($rows);
-        if (count($row_keys) < 1) return ['last'=>true, 'need'=>null];
+        $random_keys = array_rand($rows, $count);
+        if($count<2) $random_keys = [0>$random_keys];
 
-        //$first_index = random_int(0, count($row_keys)-1);
-        $first_index = count($row_keys)-1;
-        $need = $rows[$row_keys[$first_index]];
-        unset($row_keys[$first_index]);
-        $need['saved'] = true;
+        $random_elements = array();
+        foreach ($random_keys as $key) {
+            $rows[$key]["saved"] = true;
+            $this->addRowToCsv($rows[$key], $filename);
+            $random_elements[] = $rows[$key];
+            unset($rows[$key]);
+        }
 
-        if(count($row_keys)<1) return ['last'=>true, 'need'=>$need];
-
-        $start_time = microtime(true);
-        $this->addRowToCsv($need, $filename);
-        $end_time = microtime(true);
-        $execution_time = $end_time - $start_time;
-        var_dump("Saving file time: ".$execution_time);
-        return ['last'=>false, 'need'=>$need];
+        return ['last'=>false, 'need'=>$random_elements];
     }
 
     protected function readCsv($filename, $by_file_key=false)
