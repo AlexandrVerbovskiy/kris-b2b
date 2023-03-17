@@ -112,6 +112,7 @@ trait FileWorksTrait
         $row_keys = array_keys($rows);
         if (count($row_keys) < 1) return ['last'=>true, 'need'=>null];
 
+        //$first_index = random_int(0, count($row_keys)-1);
         $first_index = count($row_keys)-1;
         $need = $rows[$row_keys[$first_index]];
         unset($row_keys[$first_index]);

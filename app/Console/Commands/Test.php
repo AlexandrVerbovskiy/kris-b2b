@@ -23,6 +23,22 @@ class Test extends Command
 
     use FileWorksTrait;
 
+    private $curl_arr = array(
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1
+    );
+
+    private function curlGetArrOptions()
+    {
+        $arr = $this->curl_arr;
+        $arr[CURLOPT_CUSTOMREQUEST] = 'GET';
+        return $arr;
+    }
+
     /**
      * Execute the console command.
      *
