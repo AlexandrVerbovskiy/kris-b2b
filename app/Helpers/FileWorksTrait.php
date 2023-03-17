@@ -84,7 +84,7 @@ trait FileWorksTrait
     }
 
     protected function addRowToCsv($elem, $full_path){
-        $writer = Writer::createFromPath($full_path, 'a+');
+        $writer = Writer::createFromPath($full_path, 'w+');
         $writer->setDelimiter(';');
         $writer->setEnclosure('"');
         $writer->setEscape('\\');
