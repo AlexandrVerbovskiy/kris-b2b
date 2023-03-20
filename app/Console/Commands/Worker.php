@@ -104,15 +104,17 @@ class Worker extends Command
 
         $rows = $rows_info['need'];
 
-        foreach ($rows as $row){
-            $this->mainElemFunction($row, $key);
-        }
+        if(!is_null($rows)) {
+            foreach ($rows as $row) {
+                $this->mainElemFunction($row, $key);
+            }
 
-        $end_time = microtime(true);
-        $execution_time = $end_time - $start_time;
-        var_dump("Full script work time: ".$execution_time);
-        var_dump("Const work time: ".($execution_time - $execution_time_p));
-        var_dump("Dinamic work time for 120k: ". $execution_time_p);
+            $end_time = microtime(true);
+            $execution_time = $end_time - $start_time;
+            var_dump("Full script work time: " . $execution_time);
+            var_dump("Const work time: " . ($execution_time - $execution_time_p));
+            var_dump("Dynamic work time for 120k: " . $execution_time_p);
+        }
 
         if($rows_info['last']){
             var_dump("all done");

@@ -104,6 +104,9 @@ trait FileWorksTrait
             if($row['saved']) unset($rows[$key]);
         }
 
+        if($count>count($rows)) $count=count($rows);
+        if($count==0) return ['last'=>false, 'need'=>null];
+
         $random_keys = array_rand($rows, $count);
         if($count<2) $random_keys = [0>$random_keys];
 
