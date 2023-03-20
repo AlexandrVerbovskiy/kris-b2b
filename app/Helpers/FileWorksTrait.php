@@ -37,9 +37,9 @@ trait FileWorksTrait
     protected function deleteFile($path, $full_path = false)
     {
         if (!$full_path) {
-            unlink(storage_path('app/' . $path));
+            if(file_exists(storage_path('app/' . $path))) unlink(storage_path('app/' . $path));
         } else {
-            unlink($path);
+            if(file_exists($path)) unlink($path);
         }
     }
 
