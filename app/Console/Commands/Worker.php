@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\RagicTrait;
 use App\Helpers\LoggerTrait;
+use Illuminate\Support\Facades\DB;
 
 class Worker extends Command
 {
@@ -118,7 +119,7 @@ class Worker extends Command
 
         if($rows_info['last']){
             var_dump("all done");
-            DistributorStatus::where("id", $distributors[0]->id)->update("status", "unactive");
+            DB::table('statuses_distributors')->where("id", $distributors[0]->id)->update(["status"=> "unactive"]);
             $this->deleteFile($path, true);
             $this->sendTelegramMessage("Distributor was ended!");
         }
