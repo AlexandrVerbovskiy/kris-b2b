@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
-use App\Helpers\LoggerTrait;
+use App\Helpers\CurlTrait;
 
 class Test extends Command
 {
@@ -23,7 +23,7 @@ class Test extends Command
     protected $description = 'Command test';
 
     use FileWorksTrait;
-    use LoggerTrait;
+    use CurlTrait;
 
     /**
      * Execute the console command.
@@ -32,21 +32,15 @@ class Test extends Command
      */
     public function handle()
     {
-        try {
-            $this->logMessage("Command started!");
-            $need = ["name" => "test", "pass" => random_int(0, 120000)];
-            $filename = storage_path("app/public/test.csv");
-            if (!file_exists($filename)) {
-                $this->saveCsv([0 => $need], $filename, true);
-                $this->logMessage("File saved success!");
-            } else {
-                $this->addRowToCsv($need, $filename);
-                $this->logMessage("Row added success!");
-            }
-            $this->logMessage("Command ended!");
-            return Command::SUCCESS;
-        }catch (\Exception $e){
-            $this->logMessage("Error: ".$e->getMessage());
-        }
+        $link = "https://weblogin.also.com/auth/realms/also-customers/login-actions/authenticate";
+        $client_id = "pegasos-shop-5410";
+        $tab_id = "HqXlJ5pduHg";
+        $user_email="";
+        $password = "";
+        var_dump($link."?response_type=code&scope=openid&client_id=$client_id&tab_id=$tab_id");
+        die;
+        $res = $this->curlGetBase($link."?response_type=code&scope=openid&client_id=$client_id&tab_id=$tab_id");
+        var_dump($res);
+        return Command::SUCCESS;
     }
 }
