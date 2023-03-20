@@ -6,10 +6,14 @@
             <div class="mb-6 d-flex items-center" data-distributor="{{$distributor['distributor']}}">
                 <label
                     class="block text-sm font-medium text-gray-900 dark:text-white">{{ucfirst($distributor['distributor'])}}</label>
+                @if($distributor['status']=="unactive")
                 <button
                     class="mx-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                     onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
                 </button>
+                @elseif($distributor['status']=="active")
+                    <div class="mx-4 process-success text-green-600">Operation in progress</div>
+                @endif
                 <div class="process-error text-red-600"></div>
                 <div class="process-success text-green-600"></div>
                 <div class="process-loader text-black-600 d-none">Processing...</div>

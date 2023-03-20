@@ -46,7 +46,7 @@ class MainController extends Controller
     public function settings()
     {
         //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-        return $this->view('settings', ['relations' => Relation::all(), 'options' => Option::all()]);
+        return $this->view('settings', ['options' => Option::all()]);
     }
 
     public function login()
