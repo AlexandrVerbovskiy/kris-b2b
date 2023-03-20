@@ -117,6 +117,7 @@ trait FileWorksTrait
             $random_elements[] = $rows[$key];
             unset($rows[$key]);
         }
+        if(count($rows)<1) return ['last'=>true, 'need'=>$random_elements];
 
         return ['last'=>false, 'need'=>$random_elements];
     }
