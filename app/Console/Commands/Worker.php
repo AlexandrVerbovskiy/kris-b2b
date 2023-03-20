@@ -30,6 +30,7 @@ class Worker extends Command
     use LoggerTrait;
 
     private function mainElemFunction($row, $key){
+        var_dump("start");
         $user_name = $row["user_name"];
         unset($row["user_name"]);
         $tab_key = $row["tab_key"];
