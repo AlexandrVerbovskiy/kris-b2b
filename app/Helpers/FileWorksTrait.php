@@ -68,9 +68,6 @@ trait FileWorksTrait
 
     protected function saveCsv($data, $path, $full_path = false)
     {
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename=data.csv');
-
         if (!$full_path) {
             $writer = Writer::createFromPath(storage_path('app/' . $path) . '.csv', 'a+');
         } else {
@@ -122,10 +119,10 @@ trait FileWorksTrait
         return ['last'=>false, 'need'=>$random_elements];
     }
 
-    protected function readCsv($filename, $by_file_key=false)
+    protected function readCsv($filename, $by_file_key=false, $delimiter=";")
     {
         $csv = Reader::createFromPath($filename, 'r');
-        $csv->setDelimiter(';');
+        $csv->setDelimiter($delimiter);
         $csv->setHeaderOffset(0);
 
         $stmt = Statement::create();
