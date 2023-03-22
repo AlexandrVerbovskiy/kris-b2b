@@ -23,12 +23,23 @@ trait FileWorksTrait
         return ["error" => true, "message" => "An error occurred while uploading the archive"];
     }
 
-    protected function unzipper($zipFile, $destinationPath)
+    protected function unzipper($zip, $destination, $full_path = false)
     {
-        if (file_exists(storage_path('app/' . $zipFile))) {
+        if(!$full_path) {
+            $zipFilePath = storage_path('app/' . $zip);
+            $destinationPath = storage_path('app/' . $destination);
+        }else{
+            $zipFilePath = $zip;
+            $destinationPath = $destination;
+        }
+
+        var_dump("Zip file: ".$zipFilePath);
+        var_dump("Destination: ".$destinationPath);
+
+        if (file_exists($zipFilePath)) {
             $zip = new ZipArchive;
-            if ($zip->open(storage_path('app/' . $zipFile)) === true) {
-                $zip->extractTo(storage_path('app/' . $destinationPath));
+            if ($zip->open($zipFilePath) === true) {
+                $zip->extractTo($destinationPath);
                 $zip->close();
             }
         }
@@ -54,9 +65,13 @@ trait FileWorksTrait
         }
     }
 
-    protected function getFileList($path)
+    protected function getFileList($path, $full_path=false)
     {
-        $directory = storage_path("app/".$path);
+        if($full_path) {
+            $directory = $path;
+        }else{
+            $directory = storage_path("app/" . $path);
+        }
         $files = scandir($directory);
 
         $res = [];
@@ -105,7 +120,7 @@ trait FileWorksTrait
         if($count==0) return ['last'=>true, 'need'=>null];
 
         $random_keys = array_rand($rows, $count);
-        if($count<2) $random_keys = [0>$random_keys];
+        if($count<2) $random_keys = [$random_keys];
 
         $random_elements = array();
         foreach ($random_keys as $key) {

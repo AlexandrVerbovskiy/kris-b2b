@@ -30,7 +30,7 @@ return new class extends Migration
             ["file_type"=>"distributor 2", "file_key"=>"Stock", "db_key"=>"Action Stock"],
             ["file_type"=>"distributor 2", "file_key"=>"Manufacturer's code", "db_key"=>"SKU"],
             ["file_type"=>"distributor 2", "file_key"=>"Estimated Time of Arrival", "db_key"=>"Action Date"],
-            ["file_type"=>"distributor 2", "file_key"=>"Action Incoming Stock", "db_key"=>"Incoming Stock"],
+            ["file_type"=>"distributor 2", "file_key"=>"Incoming Stock", "db_key"=>"Action Incoming Stock"],
 
             ["file_type"=>"distributor 3", "file_key"=>"ManufacturerPartNumber", "db_key"=>"SKU"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableQuantity", "db_key"=>"Also Stock"],

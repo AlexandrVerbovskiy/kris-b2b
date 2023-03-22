@@ -25,7 +25,16 @@ return new class extends Migration {
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
             ], [
                 'key' => 'distributor 2 link',
-                'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
+                'value' => 'https://is3.action.pl/products/downloadpricelist?PriceListType=Csv'
+            ], [
+                'key' => 'Customer id distributor 2',
+                'value' => '79792'
+            ], [
+                'key' => 'User name distributor 2',
+                'value' => 'yellowduckcoders@gmail.com'
+            ], [
+                'key' => 'Password distributor 2',
+                'value' => '111B^Pntiyellowduckcoders@gmail.com'
             ], [
                 'key' => 'distributor 3 link',
                 'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'

@@ -41,43 +41,19 @@ class Worker extends Command
         $row_key = $row["key"];
         unset($row["key"]);
 
-        $where = $row_key.",eq,".$row[$row_key];
-        $start_time_p = microtime(true);
-        $timestamp = floor($start_time_p);
-        $microseconds = ($start_time_p - $timestamp) * 1000000;
-        $start_time_mess = " Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-
+        $where = $row_key.",eq,".urlencode($row[$row_key]);
         $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
-
-        $end_time_p = microtime(true);
-        $execution_time_p = $end_time_p - $start_time_p;
-        $timestamp = floor($end_time_p);
-        $microseconds = ($end_time_p - $timestamp) * 1000000;
-        $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-        $this->logMessage("Getting row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
-
         $rows = json_decode($rows, true);
         $rows_ids = array_keys($rows);
 
         if(count($rows_ids)<1) {
-            var_dump("elems with actual sku wasn't find! Can be problems with key");
-            return Command::SUCCESS;
+            $this->logMessage("elems with actual sku ".$row[$row_key]." wasn't find! Can be problems with key");
+            return null;
         }
 
         $first_id = min($rows_ids);
-        $start_time_p = microtime(true);
-        $timestamp = floor($start_time_p);
-        $microseconds = ($start_time_p - $timestamp) * 1000000;
-        $start_time_mess = " Started time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-
         $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);
-
-        $end_time_p = microtime(true);
-        $execution_time_p = $end_time_p - $start_time_p;
-        $timestamp = floor($end_time_p);
-        $microseconds = ($end_time_p - $timestamp) * 1000000;
-        $end_time_mess = " End time: ".date('H:i:s', $timestamp) . '.' . sprintf('%06d', $microseconds);
-        $this->logMessage("Updating row info where key = : ".$row[$row_key]." ".$execution_time_p.$start_time_mess.$end_time_mess);
+        var_dump("Updated success");
         return null;
     }
 
@@ -88,7 +64,6 @@ class Worker extends Command
      */
     public function handle()
     {
-        $start_time = microtime(true);
         $distributors = DistributorStatus::where("status", "active")->get();
         if(count($distributors)<1) return Command::SUCCESS;
 
@@ -97,24 +72,12 @@ class Worker extends Command
         $distributor = $distributors[0]->distributor;
         $folder = str_replace(" ", "",$distributor);
         $path = storage_path("app/public/$folder/index.csv");
-        $start_time_p = microtime(true);
         $rows_info = $this->getRandomRawsAndMark($path);
-        $end_time_p = microtime(true);
-        $execution_time_p = $end_time_p - $start_time_p;
-        var_dump("Get random elems script work time: ".$execution_time_p);
 
         $rows = $rows_info['need'];
 
         if(!is_null($rows)) {
-            foreach ($rows as $row) {
-                $this->mainElemFunction($row, $key);
-            }
-
-            $end_time = microtime(true);
-            $execution_time = $end_time - $start_time;
-            var_dump("Full script work time: " . $execution_time);
-            var_dump("Const work time: " . ($execution_time - $execution_time_p));
-            var_dump("Dynamic work time for 120k: " . $execution_time_p);
+            foreach ($rows as $row) $this->mainElemFunction($row, $key);
         }
 
         if($rows_info['last']){

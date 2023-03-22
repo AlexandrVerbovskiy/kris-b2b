@@ -84,8 +84,9 @@ trait ApiKeyGenerateTrait
         $this->getBaseCookies();
         if (!array_key_exists('Set-Cookie', $this->curl_headers) || is_null($this->curl_headers['Set-Cookie'])) return ["error"=>true, "message"=> "Something is wrong with the ragic. Try restarting the page, if that doesn't help, contact the developers"];
 
-        $cookies = $this->curl_headers['Set-Cookie'];
+        $cookies = $this->getCookies();
         $token = $this->getCsrf($cookies);
+
         if (is_null($token)) return ["error"=>true, "message"=> "Something is wrong with the ragic login form. Try restarting the page, if that doesn't help, contact the developers"];
 
         $signInRes = $this->signIn($login, $password, $token, $cookies);

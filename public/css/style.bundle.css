@@ -53,3 +53,8 @@ a {
     right: 20px;
     bottom: 40px;
 }
+
+.process-error a{
+    color: #3869d4!important;
+    text-decoration: underline;
+}
