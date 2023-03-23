@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Helpers\DistributorParsers;
+
+use GuzzleHttp\Client;
+use GuzzleHttp\Cookie\CookieJar;
+use Illuminate\Support\Facades\File;
+use Symfony\Component\DomCrawler\Crawler;
+
+class Distributor2 extends Base
+{
+    protected $distributor_number = 2;
+    protected $distributor_path = "public/distributor2";
+
+    private function getToken($client, $cookieJar){
+        //отримуємо токен та куки для логіну на сайт
+        $response = $client->get("https://is3.action.pl/user/signin", [
+            'headers' => [
+                'User-Agent' => $this->userAgent
+            ],
+            'cookies' => $cookieJar,
+        ]);
+        $crawler = new Crawler((string)$response->getBody());
+        $token = $crawler->filter('#signin-form input[name="__RequestVerificationToken"]')->attr('value');
+
+        if (is_null($token) || is_null($cookieJar) || (is_string($token) && strlen($token) < 1)) {
+            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+            return ["error"=>true, "message"=>"There was an error with the <a href='https://is3.action.pl/user/signin'>site</a>! Make sure it works properly!"];
+        }
+        return ["error"=>false, "token"=>$token, "cookieJar"=>$cookieJar];
+    }
+
+    private function getFileInfo($client, $cookieJar, $link, $data){
+        //виконуємо вхід і витягуємо файл
+        $response = $client->post($link, [
+            'headers' => [
+                'Content-Type' => ' application/x-www-form-urlencoded',
+                'User-Agent' => $this->userAgent
+            ],
+            'form_params' => $data,
+            'cookies' => $cookieJar,
+        ]);
+
+        if (is_null($response->getBody()) || strlen((string)$response->getBody()) < 1) {
+            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+            return ["error"=>true,"message"=>"Error with login or password!"];
+        }
+
+        //змінюємо роздільники на ті, під які адаптовано команду Worker та зберігаємо файл
+        $body_file = (string)$response->getBody();
+        $body_file = str_replace("\",\"", "\";\"", $body_file);
+        return ["error"=>false, "data"=>$body_file];
+    }
+
+    private function convertFile($file_path, $base_info){
+        //переводимо дані з файлу в зручні для читання кроном
+        $info_from_files = $this->readCsv($file_path);
+        $this->deleteFile($file_path, true);
+        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
+            ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
+                "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
+        );
+        $this->saveCsv($info_from_files, $this->distributor_path . "/index");
+        return $info_from_files;
+    }
+
+    public function handle(){
+        try {
+            $base_info = $this->startFunction();
+            if(array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
+
+            $link = $this->getOption("distributor 2 link");
+            $link = explode("https://is3.action.pl", $link)[1];
+            $link="https://is3.action.pl/user/signin?ReturnUrl=".$link;
+
+            $customer_id = $this->getOption("Customer id distributor 2");
+            $user_name = $this->getOption("User name distributor 2");
+            $password = $this->getOption("Password distributor 2");
+
+            $client = new Client();
+            $cookieJar = new CookieJar();
+            $res1 = $this->getToken($client,$cookieJar);
+
+            $arr = [
+                '__RequestVerificationToken' => $res1['token'],
+                'CustomerId' => $customer_id,
+                'UserName' => $user_name,
+                'Password' => $password,
+            ];
+
+            $res2 = $this->getFileInfo($client,$cookieJar, $link, $arr);
+            $file_path = storage_path("app/".$this->distributor_path. "/temp.csv");
+            File::append($file_path, $res2['data']);
+
+            $info_from_files = $this->convertFile($file_path, $base_info);
+
+            $this->changeDistributorStatus($this->distributor_number, self::$activeStatus);
+            return json_encode(["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]]);
+        } catch (\Exception $e) {
+            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+            return(["error" => true, "message"=> $e->getMessage()]);
+        }
+    }
+}
