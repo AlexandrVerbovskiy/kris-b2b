@@ -77,6 +77,7 @@ class Worker extends Command
         $rows = $rows_info['need'];
 
         if(!is_null($rows)) {
+            var_dump(count($rows));
             foreach ($rows as $row) $this->mainElemFunction($row, $key);
         }
 

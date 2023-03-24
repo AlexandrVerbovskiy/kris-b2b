@@ -66,7 +66,6 @@ class Base
             }
         }
 
-        //$options = $this->getTableOptions($user_name, $tab_info['tab_key'], $tab_info['table_name']);
         $options = $this->getTableOptions($options_data['user_name'], $options_data['tab_key'], $options_data['table_name']);
 
         foreach ($info_from_files as &$file_elem) {
@@ -102,12 +101,12 @@ class Base
     }
 
     protected function startFunction(){
-        //if (!$this->canActivate()) return ["error"=>true, "message"=>"Can't activate distributor ".$this->distributor_number." now! Have active process!"];
+        if (!$this->canActivate()) return ["error"=>true, "message"=>"Can't activate distributor ".$this->distributor_number." now! Have active process!"];
 
         $this->changeDistributorStatus($this->distributor_number, self::$uploadingStatus);
-        //$this->deleteFilesFromFolders($this->distributor_path);
+        $this->deleteFilesFromFolders($this->distributor_path);
 
-        $base_info = $this->getBaseInfo($this->distributor_number);
+        $base_info = $this->getBaseInfo();
         if ($base_info['error']) $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
         return $base_info;
     }

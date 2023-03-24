@@ -12,8 +12,8 @@ class Distributor2 extends Base
     protected $distributor_number = 2;
     protected $distributor_path = "public/distributor2";
 
+    //отримуємо токен та куки для логіну на сайт
     private function getToken($client, $cookieJar){
-        //отримуємо токен та куки для логіну на сайт
         $response = $client->get("https://is3.action.pl/user/signin", [
             'headers' => [
                 'User-Agent' => $this->userAgent
@@ -30,8 +30,8 @@ class Distributor2 extends Base
         return ["error"=>false, "token"=>$token, "cookieJar"=>$cookieJar];
     }
 
+    //виконуємо вхід і витягуємо файл
     private function getFileInfo($client, $cookieJar, $link, $data){
-        //виконуємо вхід і витягуємо файл
         $response = $client->post($link, [
             'headers' => [
                 'Content-Type' => ' application/x-www-form-urlencoded',
@@ -52,14 +52,16 @@ class Distributor2 extends Base
         return ["error"=>false, "data"=>$body_file];
     }
 
+    //переводимо дані з файлу в зручні для читання кроном
     private function convertFile($file_path, $base_info){
-        //переводимо дані з файлу в зручні для читання кроном
         $info_from_files = $this->readCsv($file_path);
         $this->deleteFile($file_path, true);
+
         $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
             ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
                 "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
         );
+
         $this->saveCsv($info_from_files, $this->distributor_path . "/index");
         return $info_from_files;
     }
@@ -80,6 +82,7 @@ class Distributor2 extends Base
             $client = new Client();
             $cookieJar = new CookieJar();
             $res1 = $this->getToken($client,$cookieJar);
+            if($res1["error"]) return $res1;
 
             $arr = [
                 '__RequestVerificationToken' => $res1['token'],
@@ -89,16 +92,18 @@ class Distributor2 extends Base
             ];
 
             $res2 = $this->getFileInfo($client,$cookieJar, $link, $arr);
+            if($res2["error"]) return $res2;
+
             $file_path = storage_path("app/".$this->distributor_path. "/temp.csv");
             File::append($file_path, $res2['data']);
 
             $info_from_files = $this->convertFile($file_path, $base_info);
 
             $this->changeDistributorStatus($this->distributor_number, self::$activeStatus);
-            return json_encode(["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]]);
+            return ["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]];
         } catch (\Exception $e) {
             $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
-            return(["error" => true, "message"=> $e->getMessage()]);
+            return ["error" => true, "message"=> $e->getMessage()];
         }
     }
 }

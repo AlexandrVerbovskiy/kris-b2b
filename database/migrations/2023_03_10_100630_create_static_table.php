@@ -37,7 +37,13 @@ return new class extends Migration {
                 'value' => '111B^Pntiyellowduckcoders@gmail.com'
             ], [
                 'key' => 'distributor 3 link',
-                'value' => 'https://www.ingrammicro24.com/api/hourly_stock_pl.csv.zip'
+                'value' => 'https://www.also.com/ec/cms5/5410/ShopStart.do'
+            ],[
+                'key' => 'distributor 3 username',
+                'value' => 'pl1745734'
+            ],[
+                'key' => 'distributor 3 password',
+                'value' => 'Yellowduchcoders8@gmail.com'
             ], [
                 'key' => 'ragic login',
                 'value' => 'yellowduckcoders@gmail.com'

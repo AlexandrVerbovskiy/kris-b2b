@@ -30,11 +30,11 @@ return new class extends Migration
             ["file_type"=>"distributor 2", "file_key"=>"Stock", "db_key"=>"Action Stock"],
             ["file_type"=>"distributor 2", "file_key"=>"Manufacturer's code", "db_key"=>"SKU"],
             ["file_type"=>"distributor 2", "file_key"=>"Estimated Time of Arrival", "db_key"=>"Action Date"],
-            ["file_type"=>"distributor 2", "file_key"=>"Incoming Stock", "db_key"=>"Action Incoming Stock"],
+            ["file_type"=>"distributor 2", "file_key"=>"Incoming stock", "db_key"=>"Action Incoming Stock"],
 
             ["file_type"=>"distributor 3", "file_key"=>"ManufacturerPartNumber", "db_key"=>"SKU"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableQuantity", "db_key"=>"Also Stock"],
-            ["file_type"=>"distributor 3", "file_key"=>"EndIfLife", "db_key"=>"End of Sale Announcment"],
+            ["file_type"=>"distributor 3", "file_key"=>"EndOfLife", "db_key"=>"End of Sale Announcment"],
             ["file_type"=>"distributor 3", "file_key"=>"GrossMass", "db_key"=>"Weight"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableNextDate", "db_key"=>"Also Date"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableNextQuantity", "db_key"=>"Also Incoming Stock"],

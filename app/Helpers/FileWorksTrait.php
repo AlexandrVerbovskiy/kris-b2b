@@ -25,23 +25,25 @@ trait FileWorksTrait
 
     protected function unzipper($zip, $destination, $full_path = false)
     {
-        if(!$full_path) {
-            $zipFilePath = storage_path('app/' . $zip);
-            $destinationPath = storage_path('app/' . $destination);
-        }else{
-            $zipFilePath = $zip;
-            $destinationPath = $destination;
-        }
-
-        var_dump("Zip file: ".$zipFilePath);
-        var_dump("Destination: ".$destinationPath);
-
-        if (file_exists($zipFilePath)) {
-            $zip = new ZipArchive;
-            if ($zip->open($zipFilePath) === true) {
-                $zip->extractTo($destinationPath);
-                $zip->close();
+        try {
+            if (!$full_path) {
+                $zipFilePath = storage_path('app/' . $zip);
+                $destinationPath = storage_path('app/' . $destination);
+            } else {
+                $zipFilePath = $zip;
+                $destinationPath = $destination;
             }
+
+            if (file_exists($zipFilePath)) {
+                $zip = new ZipArchive;
+                if ($zip->open($zipFilePath) === true) {
+                    $zip->extractTo($destinationPath);
+                    $zip->close();
+                }
+            }
+            return ["error" => false];
+        }catch (\Exception $e){
+            return ["error" => true, "message" => $e->getMessage()];
         }
     }
 
@@ -67,18 +69,22 @@ trait FileWorksTrait
 
     protected function getFileList($path, $full_path=false)
     {
-        if($full_path) {
-            $directory = $path;
-        }else{
-            $directory = storage_path("app/" . $path);
-        }
-        $files = scandir($directory);
+        try {
+            if ($full_path) {
+                $directory = $path;
+            } else {
+                $directory = storage_path("app/" . $path);
+            }
+            $files = scandir($directory);
 
-        $res = [];
-        foreach ($files as $file) {
-            $res[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
+            $res = [];
+            foreach ($files as $file) {
+                $res[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
+            }
+            return ["error" => false, "files"=>$res];
+        }catch(\Exception $e){
+            return ["error" => true, "message"=>$e->getMessage()];
         }
-        return $res;
     }
 
     protected function saveCsv($data, $path, $full_path = false)
@@ -108,7 +114,7 @@ trait FileWorksTrait
 
     protected function getRandomRawsAndMark($filename)
     {
-        $count = 110;
+        $count = 90;
         $rows = $this->readCsv($filename, true);
         if (count($rows) < 1) return ['last'=>true, 'need'=>null];
 

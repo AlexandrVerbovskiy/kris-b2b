@@ -30,9 +30,6 @@ return new class extends Migration
             ],[
                 'distributor' => 'distributor 3',
                 'status' => 'unactive'
-            ],[
-                'distributor' => 'distributor 4',
-                'status' => 'unactive'
             ]
         ]);
     }
