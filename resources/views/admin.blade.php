@@ -8,10 +8,10 @@
                     class="block text-sm font-medium text-gray-900">{{ucfirst($distributor['distributor'])}}</label>
                 @if($distributor['status']=="unactive")
                     @if($distributor['distributor']=="distributor 3")
-                        <input class="ml-4 w-[300px] rounded-lg" type="text" name="distributor3-key" placeholder="Key for two-factor authentication">
+                        <input class="mx-4 w-[300px] rounded-lg" type="text" name="distributor3-key" placeholder="Key for two-factor authentication">
                     @endif
                         <button
-                            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center mx-4"
+                            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center  @if($distributor['distributor']=="distributor 3") mr-4 @else mx-4 @endif"
                             onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
                         </button>
 
