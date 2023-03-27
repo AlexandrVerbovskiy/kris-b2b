@@ -1,8 +1,7 @@
 @extends('auth.temp', [
     'title'=>'Sign in',
-    'form_url'=>'login',
-    'reverse_action'=>'<p class="text-sm font-light text-gray-500 dark:text-gray-400">Don\'t have an account? <a href="'.url("/registration").'" class="font-medium text-primary-600 hover:underline dark:text-primary-500">Register here</a></p>'
-])
+    'form_url'=>'login'
+    ])
 
 @section('inputs')
     @include("auth.input-temp", ["name"=>"email", "description"=>"Your email", "type"=>"email" ,"placeholder"=>"name@company.com"])

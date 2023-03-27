@@ -6,12 +6,20 @@ use App\Helpers\ApiKeyGenerateTrait;
 use App\Models\DistributorStatus;
 use App\Models\Option;
 use App\Models\Relation;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class MainController extends Controller
 {
     use ApiKeyGenerateTrait;
+
+    public function truncateUsers()
+    {
+        User::truncate();
+        Auth::logout();
+        return "success";
+    }
 
     private function updateApiKey()
     {

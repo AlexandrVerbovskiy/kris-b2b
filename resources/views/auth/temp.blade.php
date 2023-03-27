@@ -3,6 +3,7 @@
     $messsage = "";
     if($errors->any()) $messsage =$errors->first();
     if(session('error')) $messsage =session('error');
+    if(!isset($reverse_action)) $reverse_action = "";
 @endphp
 
 @extends('layout.main')
@@ -17,7 +18,7 @@
             <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
                 {{$title}}
             </h1>
-            <form class="space-y-4 md:space-y-6" method="post" action="{{url($form_url)}}">
+            <form class="space-y-4 md:space-y-6" method="post" action="{{isset($form_url)?url($form_url):""}}">
                 @csrf
 
                 @yield('inputs')

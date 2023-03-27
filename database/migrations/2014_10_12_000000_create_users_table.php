@@ -22,10 +22,10 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::table('users')->insert([
+        /*DB::table('users')->insert([
             'email' => 'test@gmail.com',
             'password' => bcrypt('testtest')
-        ]);
+        ]);*/
     }
 
     /**
