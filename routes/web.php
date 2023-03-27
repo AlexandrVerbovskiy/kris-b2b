@@ -11,8 +11,8 @@ Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function (
     Route::get('/login', 'MainController@login');
     Route::post('/login', 'AuthController@postSignin');
 
-    Route::get('/afsaffhdhdhsrvtvq345dwetvvewftdev325vrtycw4fc34635', 'MainController@registration');
-    Route::post('/afsaffhdhdhsrvtvq345dwetvvewftdev325vrtycw4fc34635', 'AuthController@postSignup');
+    //Route::get('/afsaffhdhdhsrvtvq345dwetvvewftdev325vrtycw4fc34635', 'MainController@registration');
+    //Route::post('/afsaffhdhdhsrvtvq345dwetvvewftdev325vrtycw4fc34635', 'AuthController@postSignup');
 });
 
 Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(function () {
@@ -29,5 +29,5 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/distributor2-activate', 'Distributors@distributor2');
     Route::get('/distributor3-activate', 'Distributors@distributor3');
     Route::get('/distributor4-activate', 'Distributors@distributor4');
-    Route::get('/truncate-users', 'MainController@truncateUsers');
+    //Route::get('/r143532r233245c232', 'MainController@truncateUsers');
 });
