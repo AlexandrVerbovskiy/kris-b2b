@@ -52,7 +52,7 @@ return new class extends Migration {
                 'value' => 'yellowduckcoders@gmail.com'
             ], [
                 'key' => 'ragic api key',
-                'value' => ''
+                'value' => 'dEY5NlFHMnVIMnBmSzFmeEs2RG90NVJ0ZXN1ZGgvRjgzVUpYSWh2c09yODdReGxTNm9jSk91bWJvSmJRK2hpYXpOeThzeGUwa3lJPQ=='
             ], [
                 'key' => 'ragic user name',
                 'value' => 'yotstage'
