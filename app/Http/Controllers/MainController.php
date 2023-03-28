@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\ApiKeyGenerateTrait;
+use App\Helpers\LoggerTrait;
 use App\Models\DistributorStatus;
 use App\Models\Option;
 use App\Models\Relation;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 class MainController extends Controller
 {
     use ApiKeyGenerateTrait;
+    use LoggerTrait;
 
     public function truncateUsers()
     {
