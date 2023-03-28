@@ -15,16 +15,11 @@ trait LoggerTrait{
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1
     );
 
-    private function curlGetArrOptions()
-    {
-        $arr = $this->curl_arr;
-        $arr[CURLOPT_CUSTOMREQUEST] = 'GET';
-        return $arr;
-    }
-
     private function sendTelegramMessage($mess){
+
         $curl = curl_init();
-        $curl_array = $this->curlGetArrOptions();
+        $curl_array = $this->curl_arr;
+        $curl_array[CURLOPT_CUSTOMREQUEST] = 'GET';
         $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=$this->chat_id&text=$mess";
         curl_setopt_array($curl, $curl_array);
         $response = curl_exec($curl);
@@ -32,8 +27,9 @@ trait LoggerTrait{
     }
 
     private function logMessage($mess){
-        $path = storage_path("app/distributors_info.txt");
-        var_dump($mess);
-        //File::append($path, $mess."\n");
+        $date = date('Y-m-d H:i:s');
+        $message = "Date: $date. Error: ".$mess."\n";
+        $file = storage_path("app/public/log.txt");
+        file_put_contents($file, $message, FILE_APPEND);
     }
 }

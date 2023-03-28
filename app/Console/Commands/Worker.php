@@ -68,31 +68,37 @@ class Worker extends Command
         $distributor_number = intval($this->argument('number'));
         if($distributor_number<1 ||$distributor_number>3) return Command::SUCCESS;
 
-        $distributors = DistributorStatus::where("distributor","distributor ".$distributor_number)
-            ->where("status", "active")
-            ->get();
+        try {
+            $distributors = DistributorStatus::where("distributor", "distributor " . $distributor_number)
+                ->where("status", "active")
+                ->get();
 
-        if(count($distributors)<1) return Command::SUCCESS;
+            if (count($distributors) < 1) return Command::SUCCESS;
 
-        $key = Option::where("key", "ragic api key")->first()->value;
+            $key = Option::where("key", "ragic api key")->first()->value;
 
-        $distributor = $distributors[0]->distributor;
-        $folder = str_replace(" ", "",$distributor);
-        $path = storage_path("app/public/$folder/index.csv");
-        $rows_info = $this->getRandomRawsAndMark($path);
+            $distributor = $distributors[0]->distributor;
+            $folder = str_replace(" ", "", $distributor);
+            $path = storage_path("app/public/$folder/index.csv");
+            $rows_info = $this->getRandomRawsAndMark($path);
 
-        $rows = $rows_info['need'];
+            $rows = $rows_info['need'];
 
-        if(!is_null($rows)) {
-            var_dump(count($rows));
-            foreach ($rows as $row) $this->mainElemFunction($row, $key);
-        }
+            if (!is_null($rows)) {
+                var_dump(count($rows));
+                foreach ($rows as $row) $this->mainElemFunction($row, $key);
+            }
 
-        if($rows_info['last']){
-            var_dump("all done");
-            DB::table('statuses_distributors')->where("id", $distributors[0]->id)->update(["status"=> "unactive"]);
-            $this->deleteFile($path, true);
-            $this->sendTelegramMessage("Distributor was ended!");
+            if ($rows_info['last']) {
+                var_dump("all done");
+                DB::table('statuses_distributors')->where("id", $distributors[0]->id)->update(["status" => "unactive"]);
+                $this->deleteFile($path, true);
+                $this->sendTelegramMessage("Distributor was ended!");
+            }
+        }catch (\Exception $e){
+            $this->logMessage($e->getMessage());
+        } finally {
+            DB::disconnect('mysql');
         }
         return Command::SUCCESS;
     }

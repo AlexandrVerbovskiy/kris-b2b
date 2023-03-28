@@ -6,9 +6,11 @@ use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor3;
 use App\Helpers\FileWorksTrait;
+use App\Helpers\LoggerTrait;
 use App\Models\DistributorStatus;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\RagicTrait;
+use Illuminate\Support\Facades\DB;
 
 
 class Distributors
@@ -21,6 +23,7 @@ class Distributors
     use ApiKeyGenerateTrait;
     use RagicTrait;
     use FileWorksTrait;
+    use LoggerTrait;
 
     private function showError($message)
     {
@@ -36,35 +39,56 @@ class Distributors
 
     public function distributor1()
     {
-        $distributor1 = new Distributor1();
-        $res = $distributor1->handle();
-        if(array_key_exists("error", $res) && $res["error"]){
-            return $this->showError($res["message"]);
-        }else{
-            return json_encode($res);
+        try {
+            $distributor1 = new Distributor1();
+            $res = $distributor1->handle();
+            if (array_key_exists("error", $res) && $res["error"]) {
+                return $this->showError($res["message"]);
+            } else {
+                return json_encode($res);
+            }
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return $this->showError($e->getMessage());
+        } finally {
+            DB::disconnect('mysql');
         }
     }
 
     public function distributor2()
     {
-        $distributor2 = new Distributor2();
-        $res = $distributor2->handle();
-        if(array_key_exists("error", $res) && $res["error"]){
-            return $this->showError($res["message"]);
-        }else{
-            return json_encode($res);
+        try {
+            $distributor2 = new Distributor2();
+            $res = $distributor2->handle();
+            if (array_key_exists("error", $res) && $res["error"]) {
+                return $this->showError($res["message"]);
+            } else {
+                return json_encode($res);
+            }
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return $this->showError($e->getMessage());
+        } finally {
+            DB::disconnect('mysql');
         }
     }
 
     public function distributor3()
     {
-        $key = $_GET['key'];
-        $distributor3 = new Distributor3();
-        $res = $distributor3->handle($key);
-        if(array_key_exists("error", $res) && $res["error"]){
-            return $this->showError($res["message"]);
-        }else{
-            return json_encode($res);
+        try {
+            $key = $_GET['key'];
+            $distributor3 = new Distributor3();
+            $res = $distributor3->handle($key);
+            if (array_key_exists("error", $res) && $res["error"]) {
+                return $this->showError($res["message"]);
+            } else {
+                return json_encode($res);
+            }
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return $this->showError($e->getMessage());
+        } finally {
+            DB::disconnect('mysql');
         }
     }
 

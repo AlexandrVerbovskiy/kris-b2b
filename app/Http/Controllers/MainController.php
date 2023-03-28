@@ -9,6 +9,7 @@ use App\Models\Relation;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
@@ -42,19 +43,40 @@ class MainController extends Controller
 
     public function index()
     {
-        if (!Auth::user()) return $this->view('auth.login');
-        return $this->view('admin', ['distributors' => DistributorStatus::all()]);
+        try {
+            if (!Auth::user()) return $this->view('auth.login');
+            return $this->view('admin', ['distributors' => DistributorStatus::all()]);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function admin()
     {
-        return $this->view('admin', ['distributors' => DistributorStatus::all()]);
+        try {
+            return $this->view('admin', ['distributors' => DistributorStatus::all()]);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function settings()
     {
-        //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-        return $this->view('settings', ['options' => Option::all()]);
+        try {
+            //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
+            return $this->view('settings', ['options' => Option::all()]);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function login()
@@ -69,38 +91,73 @@ class MainController extends Controller
 
     public function changeOption(Request $request)
     {
-        $data = json_decode($request->getContent(), true);
-        $res = $this->baseChange($data, "Option", ["value"], "key", false);
+        try {
+            $data = json_decode($request->getContent(), true);
+            $res = $this->baseChange($data, "Option", ["value"], "key", false);
 
-        if (!$res['error'] && ($data['key'] == "ragic login" || $data['key'] == "ragic password")) {
-            $key_info = $this->updateApiKey();
-            if ($key_info['error']) return json_encode($this->showError($key_info['message']));
-            $res['data'] = array_merge($res['data'], ['key' => $key_info['key']]);
+            if (!$res['error'] && ($data['key'] == "ragic login" || $data['key'] == "ragic password")) {
+                $key_info = $this->updateApiKey();
+                if ($key_info['error']) return json_encode($this->showError($key_info['message']));
+                $res['data'] = array_merge($res['data'], ['key' => $key_info['key']]);
+            }
+            return json_encode($res);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
         }
-        return json_encode($res);
     }
 
     public function changeStructureField(Request $request)
     {
-        $data = json_decode($request->getContent(), true);
-        return json_encode($this->baseChange($data, "StructureField", ["key"]));
+        try {
+            $data = json_decode($request->getContent(), true);
+            return json_encode($this->baseChange($data, "StructureField", ["key"]));
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function removeStructureField(Request $request)
     {
-        $data = json_decode($request->getContent(), true);
-        return json_encode($this->baseRemove($data, "StructureField"));
+        try {
+            $data = json_decode($request->getContent(), true);
+            return json_encode($this->baseRemove($data, "StructureField"));
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function changeRelation(Request $request)
     {
-        $data = json_decode($request->getContent(), true);
-        return json_encode($this->baseChange($data, "Relation", ["db_key", "file_key", "file_type"]));
+        try {
+            $data = json_decode($request->getContent(), true);
+            return json_encode($this->baseChange($data, "Relation", ["db_key", "file_key", "file_type"]));
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 
     public function removeRelation(Request $request)
     {
-        $data = json_decode($request->getContent(), true);
-        return json_encode($this->baseRemove($data, "Relation"));
+        try {
+            $data = json_decode($request->getContent(), true);
+            return json_encode($this->baseRemove($data, "Relation"));
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 }
