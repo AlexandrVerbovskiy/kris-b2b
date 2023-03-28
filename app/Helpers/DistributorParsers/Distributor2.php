@@ -16,6 +16,9 @@ class Distributor2 extends Base
     //отримуємо токен та куки для логіну на сайт
     private function getToken($client, $cookieJar){
         $response = $client->get("https://is3.action.pl/user/signin", [
+            'curl' => [
+                CURLOPT_SSL_CIPHER_LIST => 'DEFAULT@SECLEVEL=1'
+            ],
             'headers' => [
                 'User-Agent' => $this->userAgent
             ],
@@ -34,6 +37,9 @@ class Distributor2 extends Base
     //виконуємо вхід і витягуємо файл
     private function getFileInfo($client, $cookieJar, $link, $data){
         $response = $client->post($link, [
+            'curl' => [
+                CURLOPT_SSL_CIPHER_LIST => 'DEFAULT@SECLEVEL=1'
+            ],
             'headers' => [
                 'Content-Type' => ' application/x-www-form-urlencoded',
                 'User-Agent' => $this->userAgent
