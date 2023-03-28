@@ -46,12 +46,4 @@ class Test extends Command
         $file = storage_path("app/public/test.txt");
         file_put_contents($file, $message, FILE_APPEND);
     }
-
-
-    /**
-     * Execute the console command.
-     *
-     * @return int
-     */
-    /**/
 }

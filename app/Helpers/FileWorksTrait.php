@@ -142,6 +142,7 @@ trait FileWorksTrait
 
     protected function readCsv($filename, $by_file_key=false, $delimiter=";")
     {
+        if(!file_exists($filename)) return [];
         $csv = Reader::createFromPath($filename, 'r');
         $csv->setDelimiter($delimiter);
         $csv->setHeaderOffset(0);
