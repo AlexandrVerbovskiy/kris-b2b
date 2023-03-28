@@ -9,13 +9,13 @@
 @extends('layout.main')
 
 @section('content')
-    <a href="#" class="flex items-center mb-6 text-2xl font-semibold text-gray-900 dark:text-white">
+    <a href="#" class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
         <img class="w-8 h-8 mr-2" src="{{$site_logo}}" alt="logo"> {{$site_name}}
     </a>
     <div
-        class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+        class="w-full bg-white rounded-lg shadow">
         <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+            <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
                 {{$title}}
             </h1>
             <form class="space-y-4 md:space-y-6" method="post" action="{{isset($form_url)?url($form_url):""}}">
@@ -32,7 +32,7 @@
                     <p class="m-0 mt-1 text-sm text-center text-red-500">{{$messsage}}</p>
                 @endif
 
-                <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+                <p class="text-sm font-light text-gray-500">
                     {!! $reverse_action !!}
                 </p>
             </form>

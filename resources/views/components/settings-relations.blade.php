@@ -1,18 +1,18 @@
 <div id="relations_distributor_1" class="w-full mt-10">
-    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Distributor 1</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">Distributor 1</label>
     <div class="button-parent flex justify-end mb-10">
         <button data-type="distributor 1" type="button"
-                class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
             Add relation
         </button>
     </div>
 </div>
 
 <div id="relations_distributor_3" class="w-full mt-10">
-    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Distributor 3</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">Distributor 3</label>
     <div class="button-parent flex justify-end mb-10">
         <button data-type="distributor 3" type="button"
-                class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
             Add relation
         </button>
     </div>
@@ -54,11 +54,11 @@
     function addRelationToBlock(relation) {
         const html = `<div class="mb-6 d-flex" data-relation="${relation['id']}">
                 <input type="text" data-id="${relation['id']}" value="${relation['file_key']}"
-                       class="relation-part bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                       class="relation-part bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                         name="file_key"
                         placeholder="" required>
                 <input type="text" data-id="${relation['id']}" value="${relation['db_key']}"
-                       class="relation-part bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                       class="relation-part bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                         name="db_key"
                         placeholder="" required>
                 <input type="hidden" name="file_type" value="${relation['file_type']}">

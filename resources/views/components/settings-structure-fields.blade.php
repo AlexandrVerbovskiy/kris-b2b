@@ -1,8 +1,8 @@
 <div id="main_structure_fields" class="w-full mt-10">
-    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Structure fields</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">Structure fields</label>
     <div class="button-parent flex justify-end mb-10">
         <button id="add_structure_field" type="button"
-                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
             Add structure field
         </button>
     </div>
@@ -39,7 +39,7 @@
     function addFieldToMainBlock(field) {
         const html = `<div class="mb-6 d-flex" data-structure-field="${field['id']}">
                 <input type="text" data-id="${field['id']}" value="${field['key']}"
-                       class="structure-field bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                       class="structure-field bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                        placeholder="" required>
                 <button type="button" data-id="${field['id']}"
                         class="remove-structure-field bg-transparent rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
