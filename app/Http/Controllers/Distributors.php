@@ -36,24 +36,24 @@ class Distributors
 
     public function distributor1()
     {
-        /*$distributor1 = new Distributor1();
+        $distributor1 = new Distributor1();
         $res = $distributor1->handle();
         if(array_key_exists("error", $res) && $res["error"]){
             return $this->showError($res["message"]);
         }else{
             return json_encode($res);
-        }*/
+        }
     }
 
     public function distributor2()
     {
-        /*$distributor2 = new Distributor2();
+        $distributor2 = new Distributor2();
         $res = $distributor2->handle();
         if(array_key_exists("error", $res) && $res["error"]){
             return $this->showError($res["message"]);
         }else{
             return json_encode($res);
-        }*/
+        }
     }
 
     public function distributor3()
