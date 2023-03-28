@@ -81,6 +81,7 @@ class Distributor2 extends Base
             $password = $this->getOption("Password distributor 2");
 
             $client = new Client([
+                'base_uri' => 'https://is3.action.pl',
                 'verify' => false
             ]);
             $cookieJar = new CookieJar();
