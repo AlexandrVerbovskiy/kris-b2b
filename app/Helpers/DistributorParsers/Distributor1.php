@@ -60,6 +60,7 @@ class Distributor1 extends Base
 
             $files = $res_getting_files["files"];
             $archive_path = $res_getting_files["archive_path"];
+
             $res_reading_csvs = $this->readCsvs($files, $base_info);
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 

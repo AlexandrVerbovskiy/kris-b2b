@@ -17,7 +17,7 @@ class Worker extends Command
      *
      * @var string
      */
-    protected $signature = 'command:worker';
+    protected $signature = 'command:worker {number=1}';
 
     /**
      * The console command description.
@@ -64,7 +64,14 @@ class Worker extends Command
      */
     public function handle()
     {
-        $distributors = DistributorStatus::where("status", "active")->get();
+        if(!is_numeric($this->argument('number'))) return Command::SUCCESS;
+        $distributor_number = intval($this->argument('number'));
+        if($distributor_number<1 ||$distributor_number>3) return Command::SUCCESS;
+
+        $distributors = DistributorStatus::where("distributor","distributor ".$distributor_number)
+            ->where("status", "active")
+            ->get();
+
         if(count($distributors)<1) return Command::SUCCESS;
 
         $key = Option::where("key", "ragic api key")->first()->value;

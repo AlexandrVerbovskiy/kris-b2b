@@ -1,3 +1,7 @@
+@php
+    //@if($distributor['distributor']=="distributor 2"||$distributor['distributor']=="distributor 1") @continue @endif
+@endphp
+
 @extends('layout.main-with-navbar')
 
 @section('content')

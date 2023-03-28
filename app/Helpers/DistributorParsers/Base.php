@@ -22,7 +22,7 @@ class Base
 
     protected function canActivate()
     {
-        $distributor = DistributorStatus::whereNot("status", "unactive")->get();
+        $distributor = DistributorStatus::where("distributor","distributor ".$this->distributor_number)->whereNot("status", "unactive")->get();
         if (count($distributor) > 0) return false;
         return true;
     }
@@ -101,7 +101,7 @@ class Base
     }
 
     protected function startFunction(){
-        if (!$this->canActivate()) return ["error"=>true, "message"=>"Can't activate distributor ".$this->distributor_number." now! Have active process!"];
+        if (!$this->canActivate()) return ["error"=>true, "message"=>"Can't activate distributor ".$this->distributor_number." now! Distributor was activated previously!"];
 
         $this->changeDistributorStatus($this->distributor_number, self::$uploadingStatus);
         $this->deleteFilesFromFolders($this->distributor_path);

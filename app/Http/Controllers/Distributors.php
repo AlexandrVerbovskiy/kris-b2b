@@ -9,14 +9,7 @@ use App\Helpers\FileWorksTrait;
 use App\Models\DistributorStatus;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\RagicTrait;
-use App\Models\Option;
-use App\Models\Relation;
-use Illuminate\Support\Facades\Storage;
-use GuzzleHttp\Client;
-use GuzzleHttp\Cookie\CookieJar;
-use Symfony\Component\DomCrawler\Crawler;
-use Illuminate\Support\Facades\File;
-use function Illuminate\Events\queueable;
+
 
 class Distributors
 {
@@ -43,24 +36,24 @@ class Distributors
 
     public function distributor1()
     {
-        $distributor1 = new Distributor1();
+        /*$distributor1 = new Distributor1();
         $res = $distributor1->handle();
         if(array_key_exists("error", $res) && $res["error"]){
             return $this->showError($res["message"]);
         }else{
             return json_encode($res);
-        }
+        }*/
     }
 
     public function distributor2()
     {
-        $distributor2 = new Distributor2();
+        /*$distributor2 = new Distributor2();
         $res = $distributor2->handle();
         if(array_key_exists("error", $res) && $res["error"]){
             return $this->showError($res["message"]);
         }else{
             return json_encode($res);
-        }
+        }*/
     }
 
     public function distributor3()
