@@ -64,6 +64,7 @@ class Worker extends Command
      */
     public function handle()
     {
+        set_time_limit(60);
         ini_set('memory_limit', '1024M');
         if(!is_numeric($this->argument('number'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
