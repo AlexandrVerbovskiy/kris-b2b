@@ -4,6 +4,7 @@ namespace App\Helpers\DistributorParsers;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Cookie\CookieJar;
+use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\DomCrawler\Crawler;
 
@@ -80,7 +81,7 @@ class Distributor2 extends Base
             $password = $this->getOption("Password distributor 2");
 
             $client = new Client([
-                'config' => [
+                'stream_context' => [
                     'curl' => [
                         CURLOPT_SSL_CIPHER_LIST => 'DEFAULT@SECLEVEL=1',
                     ],
