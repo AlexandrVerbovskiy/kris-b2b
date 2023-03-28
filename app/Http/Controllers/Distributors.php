@@ -39,6 +39,7 @@ class Distributors
 
     public function distributor1()
     {
+        ini_set('memory_limit', '1024M');
         try {
             $distributor1 = new Distributor1();
             $res = $distributor1->handle();
@@ -57,6 +58,7 @@ class Distributors
 
     public function distributor2()
     {
+        ini_set('memory_limit', '1024M');
         try {
             $distributor2 = new Distributor2();
             $res = $distributor2->handle();
@@ -75,6 +77,7 @@ class Distributors
 
     public function distributor3()
     {
+        ini_set('memory_limit', '1024M');
         try {
             $key = $_GET['key'];
             $distributor3 = new Distributor3();

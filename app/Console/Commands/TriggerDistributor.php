@@ -27,6 +27,7 @@ class TriggerDistributor extends Command
 
     public function handle()
     {
+        ini_set('memory_limit', '1024M');
         try {
             if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
             $distributor_number = intval($this->argument('number'));
