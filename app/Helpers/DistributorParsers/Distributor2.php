@@ -81,11 +81,7 @@ class Distributor2 extends Base
             $password = $this->getOption("Password distributor 2");
 
             $client = new Client([
-                'stream_context' => [
-                    'curl' => [
-                        CURLOPT_SSL_CIPHER_LIST => 'DEFAULT@SECLEVEL=1',
-                    ],
-                ],
+                'verify' => false
             ]);
             $cookieJar = new CookieJar();
             $res1 = $this->getToken($client,$cookieJar);
