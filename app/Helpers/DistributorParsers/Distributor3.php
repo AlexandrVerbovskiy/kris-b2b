@@ -223,10 +223,16 @@ class Distributor3 extends Base
     {
         try {
             $base_info = $this->startFunction();
-            if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
+            if (array_key_exists("error", $base_info) && $base_info["error"]) {
+                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+                return $base_info;
+            }
 
             $download_archive_res = $this->downloadZip($key);
-            if ($download_archive_res["error"]) return $download_archive_res;
+            if ($download_archive_res["error"]) {
+                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+                return $download_archive_res;
+            }
 
             $path = $download_archive_res["path"];
             $destination = storage_path("app/") . $this->distributor_path;
