@@ -45,8 +45,6 @@ class MainController extends Controller
 
     public function index()
     {
-        $this->logMessage("Test");
-        return;
         try {
             if (!Auth::user()) return $this->view('auth.login');
             return $this->view('admin', ['distributors' => DistributorStatus::all()]);
