@@ -39,11 +39,19 @@ class TriggerDistributor extends Command
                 $distributor = new Distributor2();
             }
 
+            $date = date('Y-m-d H:i:s');
+            $file = storage_path("app/public/trigger.txt");
+            file_put_contents($file, "Date: $date. Distributor: $distributor_number. Success\n", FILE_APPEND);
+
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
                 $this->logMessage($res["message"] . ". Distributor: " . $distributor_number);
             }
+
         } catch (\Exception $e) {
+            $date = date('Y-m-d H:i:s');
+            $file = storage_path("app/public/trigger.txt");
+            file_put_contents($file, "Date: $date. Distributor: $distributor_number. Error\n", FILE_APPEND);
             $this->logMessage($e->getMessage());
         } finally {
             DB::disconnect('mysql');
