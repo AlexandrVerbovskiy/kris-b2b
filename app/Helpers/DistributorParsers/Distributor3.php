@@ -128,7 +128,7 @@ class Distributor3 extends Base
     {
         $destination = storage_path("app/" . $this->distributor_path);
         $get_files_res = $this->getFileList($destination, true);
-        if($get_files_res["error"]) return $get_files_res;
+        if ($get_files_res["error"]) return $get_files_res;
 
         $files = $get_files_res["files"];
 
@@ -223,16 +223,10 @@ class Distributor3 extends Base
     {
         try {
             $base_info = $this->startFunction();
-            if (array_key_exists("error", $base_info) && $base_info["error"]) {
-                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
-                return $base_info;
-            }
+            if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
 
             $download_archive_res = $this->downloadZip($key);
-            if ($download_archive_res["error"]) {
-                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
-                return $download_archive_res;
-            }
+            if ($download_archive_res["error"]) return $download_archive_res;
 
             $path = $download_archive_res["path"];
             $destination = storage_path("app/") . $this->distributor_path;
@@ -245,20 +239,14 @@ class Distributor3 extends Base
                     "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
             );
 
-            //var_dump("Elem converted: ", $info_from_files[0]);
+            if (count($info_from_files) < 1) return ["error" => false, "data" => $base_info['relations']];
 
-            if (count($info_from_files) < 1) {
-                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
-                return ["error" => false, "data" => $base_info['relations']];
-            }else{
-                $this->saveCsv($info_from_files, $destination."/index.csv", true);
-            }
-
-            $this->changeDistributorStatus($this->distributor_number, self::$activeStatus);
+            $this->saveCsv($info_from_files, $destination . "/index.csv", true);
             return ["error" => false, "data" => ['started' => true, "data" => "done", "size" => memory_get_usage()]];
         } catch (\Exception $e) {
-            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
             return ["error" => true, "message" => $e->getMessage()];
+        } finally {
+            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

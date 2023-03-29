@@ -22,14 +22,16 @@ class Base
 
     protected function canActivate()
     {
-        $distributor = DistributorStatus::where("distributor","distributor ".$this->distributor_number)->whereNot("status", "unactive")->get();
+        $distributor = DistributorStatus::where("distributor", "distributor " . $this->distributor_number)->whereNot("status", "unactive")->get();
         if (count($distributor) > 0) return false;
+        $file_path = storage_path("app/public/distributor$this->distributor_number/index.csv");
+        if (file_exists($file_path)) return false;
         return true;
     }
 
-    protected function changeDistributorStatus($number, $new_status)
+    protected function changeDistributorStatus($new_status)
     {
-        DistributorStatus::where("distributor", "distributor $number")->update(["status" => $new_status]);
+        DistributorStatus::where("distributor", "distributor $this->distributor_number")->update(["status" => $new_status]);
     }
 
     protected function getOption($key)
@@ -100,14 +102,14 @@ class Base
         return ["error" => false, "key" => $key, "user_name" => $user_name, "table_key" => $tab_info['table_key'], "tab_key" => $tab_info['tab_key'], "table_name" => $tab_info['table_name'], "relations" => $relations];
     }
 
-    protected function startFunction(){
-        if (!$this->canActivate()) return ["error"=>true, "message"=>"Can't activate distributor ".$this->distributor_number." now! Distributor was activated previously!"];
+    protected function startFunction()
+    {
+        if (!$this->canActivate()) return ["error" => true, "message" => "Can't activate distributor " . $this->distributor_number . " now! Distributor was activated previously!"];
 
-        $this->changeDistributorStatus($this->distributor_number, self::$uploadingStatus);
+        $this->changeDistributorStatus(self::$uploadingStatus);
         $this->deleteFilesFromFolders($this->distributor_path);
 
         $base_info = $this->getBaseInfo();
-        if ($base_info['error']) $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
         return $base_info;
     }
 }

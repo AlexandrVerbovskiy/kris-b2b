@@ -47,19 +47,15 @@ class MainController extends Controller
     {
         try {
             if (!Auth::user()) return $this->view('auth.login');
-            return $this->view('admin', ['distributors' => DistributorStatus::all()]);
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
-            return abort(500);
-        } finally {
-            DB::disconnect('mysql');
-        }
-    }
-
-    public function admin()
-    {
-        try {
-            return $this->view('admin', ['distributors' => DistributorStatus::all()]);
+            $distributors = DistributorStatus::all();
+            foreach ($distributors as $distributor) {
+                if ($distributor->status != "upload") {
+                    $distributor_name = str_replace(" ", "", $distributor->distributor);
+                    $file_path = storage_path("app/public/$distributor_name/index.csv");
+                    if (file_exists($file_path)) $distributor->status = "active";
+                }
+            }
+            return $this->view('admin', ['distributors' => $distributors]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
             return abort(500);

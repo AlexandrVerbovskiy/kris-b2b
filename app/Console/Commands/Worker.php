@@ -47,6 +47,7 @@ class Worker extends Command
         $rows_ids = array_keys($rows);
 
         if(count($rows_ids)<1) {
+            var_dump("elems with actual sku ".$row[$row_key]." wasn't find! Can be problems with key");
             $this->logMessage("elems with actual sku ".$row[$row_key]." wasn't find! Can be problems with key");
             return null;
         }
@@ -71,19 +72,15 @@ class Worker extends Command
         if($distributor_number<1 ||$distributor_number>3) return Command::SUCCESS;
 
         try {
-            $distributors = DistributorStatus::where("distributor", "distributor " . $distributor_number)
-                ->where("status", "active")
-                ->get();
+            $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
+            if (!file_exists($file_path)) return Command::SUCCESS;
 
-            if (count($distributors) < 1) return Command::SUCCESS;
+            var_dump("Used");
+            var_dump($file_path);
+            return Command::SUCCESS;
 
             $key = Option::where("key", "ragic api key")->first()->value;
-
-            $distributor = $distributors[0]->distributor;
-            $folder = str_replace(" ", "", $distributor);
-            $path = storage_path("app/public/$folder/index.csv");
-            $rows_info = $this->getRandomRawsAndMark($path);
-
+            $rows_info = $this->getRandomRawsAndMark($file_path);
             $rows = $rows_info['need'];
 
             if (!is_null($rows)) {
@@ -93,9 +90,8 @@ class Worker extends Command
 
             if ($rows_info['last']) {
                 var_dump("all done");
-                DB::table('statuses_distributors')->where("id", $distributors[0]->id)->update(["status" => "unactive"]);
-                $this->deleteFile($path, true);
-                $this->sendTelegramMessage("Distributor was ended!");
+                $this->deleteFile($file_path, true);
+                $this->logMessage("Distributor $distributor_number was ended!");
             }
         }catch (\Exception $e){
             $this->logMessage($e->getMessage());

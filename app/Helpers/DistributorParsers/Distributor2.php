@@ -28,10 +28,8 @@ class Distributor2 extends Base
         $crawler = new Crawler((string)$response->getBody());
         $token = $crawler->filter('#signin-form input[name="__RequestVerificationToken"]')->attr('value');
 
-        if (is_null($token) || is_null($cookieJar) || (is_string($token) && strlen($token) < 1)) {
-            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+        if (is_null($token) || is_null($cookieJar) || (is_string($token) && strlen($token) < 1))
             return ["error" => true, "message" => "There was an error with the <a href='https://is3.action.pl/user/signin'>site</a>! Make sure it works properly!"];
-        }
         return ["error" => false, "token" => $token, "cookieJar" => $cookieJar];
     }
 
@@ -50,10 +48,8 @@ class Distributor2 extends Base
             'cookies' => $cookieJar,
         ]);
 
-        if (is_null($response->getBody()) || strlen((string)$response->getBody()) < 1) {
-            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
+        if (is_null($response->getBody()) || strlen((string)$response->getBody()) < 1)
             return ["error" => true, "message" => "Error with login or password!"];
-        }
 
         //змінюємо роздільники на ті, під які адаптовано команду Worker та зберігаємо файл
         $body_file = (string)$response->getBody();
@@ -109,18 +105,15 @@ class Distributor2 extends Base
             if ($res2["error"]) return $res2;
             $directory_path = storage_path("app/" . $this->distributor_path);
             $file_path = $directory_path . "/temp.csv";
-            if (!file_exists($directory_path)) {
-                mkdir($directory_path, 0777, true);
-            }
+            if (!file_exists($directory_path)) mkdir($directory_path, 0777, true);
             File::append($file_path, $res2['data']);
 
             $info_from_files = $this->convertFile($file_path, $base_info);
-
-            $this->changeDistributorStatus($this->distributor_number, self::$activeStatus);
             return ["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]];
         } catch (\Exception $e) {
-            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
             return ["error" => true, "message" => $e->getMessage()];
+        } finally {
+            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

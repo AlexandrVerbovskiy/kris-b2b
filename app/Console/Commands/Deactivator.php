@@ -28,7 +28,7 @@ class Deactivator extends Command
     {
         $distributor_number = intval($this->argument('number'));
         DistributorStatus::where("distributor", "distributor ".$distributor_number)->update(["status"=>"unactive"]);
+        $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
+        if (file_exists($file_path)) unset($file_path);
     }
-
 }
-

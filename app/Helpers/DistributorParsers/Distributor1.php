@@ -65,21 +65,17 @@ class Distributor1 extends Base
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 
             $info_from_files = $res_reading_csvs["data"];
-            if (count($info_from_files) < 1) {
-                $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
-                return ["error" => false, "data" => $base_info['relations']];
-            }
+            if (count($info_from_files) < 1) return ["error" => false, "data" => $base_info['relations']];
 
             $this->deleteFilesFromFolders($this->distributor_path);
             $this->deleteFile($archive_path);
             $this->saveCsv($info_from_files, $this->distributor_path . "/index");
 
-            //вказуємо крону, що можна оновлювати дані з цього дистрибютера
-            $this->changeDistributorStatus($this->distributor_number, self::$activeStatus);
             return ["error" => false, "data" => ['started' => true, "data" => array_keys($info_from_files[0]), "size" => memory_get_usage()]];
         } catch (\Exception $e) {
-            $this->changeDistributorStatus($this->distributor_number, self::$unactiveStatus);
             return ["error" => true, "message" => $e->getMessage()];
+        } finally {
+            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }
