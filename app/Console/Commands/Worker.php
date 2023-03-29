@@ -17,7 +17,7 @@ class Worker extends Command
      *
      * @var string
      */
-    protected $signature = 'command:worker {number=1}';
+    protected $signature = 'command:worker {number=1} {count=1}';
 
     /**
      * The console command description.
@@ -37,10 +37,15 @@ class Worker extends Command
      */
     public function handle()
     {
-        if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
+        if (!is_numeric($this->argument('number')) || !is_numeric($this->argument('count'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
-        if ($distributor_number < 1 || $distributor_number > 3) return Command::SUCCESS;
-        WorkerJob::dispatch($distributor_number)->onQueue("worker");
+        $count = intval($this->argument('count'));
+        if ($distributor_number < 1 || $distributor_number > 3 || $count < 1) return Command::SUCCESS;
+
+        for ($i = 0; $i < $count; $i++) {
+            WorkerJob::dispatch($distributor_number)->onQueue("worker");
+        }
+
         return Command::SUCCESS;
     }
 }
