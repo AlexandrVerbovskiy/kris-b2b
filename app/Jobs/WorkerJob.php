@@ -76,7 +76,7 @@ class WorkerJob implements ShouldQueue
             if (!file_exists($file_path)) return;
 
             $key = Option::where("key", "ragic api key")->first()->value;
-            $rows_info = $this->getRandomRawsAndMark($file_path, 10);
+            $rows_info = $this->getRandomRawsAndMark($file_path, 90);
             $rows = $rows_info['need'];
 
             if (!is_null($rows)) {
