@@ -56,6 +56,8 @@ class MainController extends Controller
                     if (file_exists($file_path)) $distributor->status = "active";
                 }
             }
+
+            dd($distributors);
             return $this->view('admin', ['distributors' => $distributors]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
