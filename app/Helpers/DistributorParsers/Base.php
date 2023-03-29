@@ -22,7 +22,7 @@ class Base
 
     protected function canActivate()
     {
-        $distributor = DistributorStatus::where("distributor", "distributor " . $this->distributor_number)->whereNot("status", "unactive")->get();
+        $distributor = DistributorStatus::where("distributor", "distributor " . $this->distributor_number)->where("status", "upload")->get();
         if (count($distributor) > 0) return false;
         $file_path = storage_path("app/public/distributor$this->distributor_number/index.csv");
         if (file_exists($file_path)) return false;

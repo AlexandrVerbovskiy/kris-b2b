@@ -75,9 +75,9 @@ class Worker extends Command
             $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
             if (!file_exists($file_path)) return Command::SUCCESS;
 
-            var_dump("Used");
+            /*var_dump("Used");
             var_dump($file_path);
-            return Command::SUCCESS;
+            return Command::SUCCESS;*/
 
             $key = Option::where("key", "ragic api key")->first()->value;
             $rows_info = $this->getRandomRawsAndMark($file_path);
