@@ -57,7 +57,6 @@ class MainController extends Controller
                 }
             }
 
-            dd($distributors);
             return $this->view('admin', ['distributors' => $distributors]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
