@@ -159,9 +159,4 @@ class MainController extends Controller
             DB::disconnect('mysql');
         }
     }
-
-    public function test(){
-        TestJob::dispatch("asdasda")->onQueue("test");
-        return "ok";
-    }
 }
