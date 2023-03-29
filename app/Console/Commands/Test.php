@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\RagicTrait;
+use App\Jobs\TestJob;
 use Illuminate\Console\Command;
 use App\Helpers\DistributorParsers\Distributor3;
 
@@ -42,8 +43,6 @@ class Test extends Command
         var_dump($res);*/
 
         //$this->getTableOptions("yotstage", "test2", "4");
-        $message = "Test";
-        $file = storage_path("app/public/test.txt");
-        file_put_contents($file, $message, FILE_APPEND);
+        TestJob::dispatch("asdasda")->onQueue("test");
     }
 }

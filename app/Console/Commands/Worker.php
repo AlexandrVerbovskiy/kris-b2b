@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Models\DistributorStatus;
+use App\Jobs\WorkerJob;
 use App\Models\Option;
 use Illuminate\Console\Command;
 use App\Helpers\FileWorksTrait;
@@ -30,34 +30,6 @@ class Worker extends Command
     use RagicTrait;
     use LoggerTrait;
 
-    private function mainElemFunction($row, $key){
-        var_dump("start");
-        $user_name = $row["user_name"];
-        unset($row["user_name"]);
-        $tab_key = $row["tab_key"];
-        unset($row["tab_key"]);
-        $table_key = $row["table_key"];
-        unset($row["table_key"]);
-        $row_key = $row["key"];
-        unset($row["key"]);
-
-        $where = $row_key.",eq,".urlencode($row[$row_key]);
-        $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
-        $rows = json_decode($rows, true);
-        $rows_ids = array_keys($rows);
-
-        if(count($rows_ids)<1) {
-            var_dump("elems with actual sku ".$row[$row_key]." wasn't find! Can be problems with key");
-            $this->logMessage("elems with actual sku ".$row[$row_key]." wasn't find! Can be problems with key");
-            return null;
-        }
-
-        $first_id = min($rows_ids);
-        $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);
-        var_dump("Updated success");
-        return null;
-    }
-
     /**
      * Execute the console command.
      *
@@ -65,42 +37,10 @@ class Worker extends Command
      */
     public function handle()
     {
-        set_time_limit(55);
-        ini_set('memory_limit', '1024M');
-        if(!is_numeric($this->argument('number'))) return Command::SUCCESS;
+        if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
-        if($distributor_number<1 ||$distributor_number>3) return Command::SUCCESS;
-
-        try {
-            $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
-            if (!file_exists($file_path)) return Command::SUCCESS;
-
-            /*var_dump("Used");
-            var_dump($file_path);
-            return Command::SUCCESS;*/
-
-            $key = Option::where("key", "ragic api key")->first()->value;
-            $rows_info = $this->getRandomRawsAndMark($file_path);
-            $rows = $rows_info['need'];
-
-            if (!is_null($rows)) {
-                var_dump(count($rows));
-                foreach ($rows as $row) {
-                    $this->mainElemFunction($row, $key);
-                    var_dump(ini_get('max_execution_time'));
-                }
-            }
-
-            if ($rows_info['last']) {
-                var_dump("all done");
-                $this->deleteFile($file_path, true);
-                $this->logMessage("Distributor $distributor_number was ended!");
-            }
-        }catch (\Exception $e){
-            $this->logMessage($e->getMessage());
-        } finally {
-            DB::disconnect('mysql');
-        }
+        if ($distributor_number < 1 || $distributor_number > 3) return Command::SUCCESS;
+        WorkerJob::dispatch($distributor_number)->onQueue("worker");
         return Command::SUCCESS;
     }
 }
