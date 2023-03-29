@@ -114,7 +114,7 @@ trait FileWorksTrait
 
     protected function getRandomRawsAndMark($filename)
     {
-        $count = 300;
+        $count = 90;
         $rows = $this->readCsv($filename, true);
         if (count($rows) < 1) return ['last'=>true, 'need'=>null];
 

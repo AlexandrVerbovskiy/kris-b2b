@@ -85,7 +85,10 @@ class Worker extends Command
 
             if (!is_null($rows)) {
                 var_dump(count($rows));
-                foreach ($rows as $row) $this->mainElemFunction($row, $key);
+                foreach ($rows as $row) {
+                    $this->mainElemFunction($row, $key);
+                    var_dump(ini_get('max_execution_time'));
+                }
             }
 
             if ($rows_info['last']) {
