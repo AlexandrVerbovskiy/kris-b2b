@@ -5,6 +5,7 @@ use App\Http\Middleware\IsAuth;
 
 Route::namespace('\App\Http\Controllers')->group(function () {
     Route::get('/', 'MainController@index');
+    Route::get('/test', 'MainController@test');
 });
 
 Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function () {

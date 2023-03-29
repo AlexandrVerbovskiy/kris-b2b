@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\LoggerTrait;
+use App\Jobs\TestJob;
 use App\Models\DistributorStatus;
 use App\Models\Option;
 use App\Models\Relation;
@@ -157,5 +158,10 @@ class MainController extends Controller
         } finally {
             DB::disconnect('mysql');
         }
+    }
+
+    public function test(){
+        TestJob::dispatch("asdasda")->onQueue("test");
+        return "ok";
     }
 }
