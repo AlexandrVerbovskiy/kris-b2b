@@ -1,7 +1,9 @@
 @extends('layout.main-with-navbar')
 
 @section('content')
-    <div class="w-full mt-10">
+    <h2 class="mt-10 mb-6" style="font-size: 25px; font-weight: 600;">Main settings</h2>
+
+    <div class="w-full">
         @foreach($options as $option)
             <div class="mb-6">
                 <label class="block mb-2 text-sm font-medium text-gray-900">{{ucfirst($option['key'])}}</label>

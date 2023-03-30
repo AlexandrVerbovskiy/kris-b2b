@@ -34,12 +34,12 @@ class Test extends Command
         $res = $distributor3->handle($key);
         var_dump("Res: ", $res);*/
 
-        $distributor1 = new Distributor1();
+        /*$distributor1 = new Distributor1();
         $res = $distributor1->handle();
-        var_dump($res);
+        var_dump($res);*/
 
-        /*$distributor2 = new Distributor2();
-        $res = $distributor2->handle();
+        /*$distributor3 = new Distributor3();
+        $res = $distributor3->handle("592037");
         var_dump($res);*/
 
         //$this->getTableOptions("yotstage", "test2", "4");

@@ -80,6 +80,8 @@ class Base
                 if (array_key_exists($option_name, $options)) {
                     $item[$options[$option_name]] = "" . $item[$option_name];
                     unset($item[$option_name]);
+                }else if($option_name!=="key"&&$option_name!=="saved"&&$option_name!=="user_name"&&$option_name!=="tab_key"&&$option_name!=="table_key"){
+                    unset($item[$option_name]);
                 }
             }
         }

@@ -34,11 +34,11 @@ return new class extends Migration
 
             ["file_type"=>"distributor 3", "file_key"=>"ManufacturerPartNumber", "db_key"=>"SKU"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableQuantity", "db_key"=>"Also Stock"],
-            ["file_type"=>"distributor 3", "file_key"=>"EndOfLife", "db_key"=>"End of Sale Announcment"],
+            ["file_type"=>"distributor 3", "file_key"=>"EndOfLife", "db_key"=>"EOS Announcment"],
             ["file_type"=>"distributor 3", "file_key"=>"GrossMass", "db_key"=>"Weight"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableNextDate", "db_key"=>"Also Date"],
             ["file_type"=>"distributor 3", "file_key"=>"AvailableNextQuantity", "db_key"=>"Also Incoming Stock"],
-            ["file_type"=>"distributor 3", "file_key"=>"PackageLength", "db_key"=>"Length"],
+            ["file_type"=>"distributor 3", "file_key"=>"PackageLength", "db_key"=>"Lenght"],
             ["file_type"=>"distributor 3", "file_key"=>"PackageWidth", "db_key"=>"Width"],
             ["file_type"=>"distributor 3", "file_key"=>"PackageHeight", "db_key"=>"Height"],
             ["file_type"=>"distributor 3", "file_key"=>"CountryOfOrigin", "db_key"=>"Country of Origin"],
