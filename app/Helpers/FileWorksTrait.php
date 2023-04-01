@@ -149,6 +149,7 @@ trait FileWorksTrait
         $stmt = Statement::create();
 
         $records = $stmt->process($csv);
+
         $res = [];
         foreach ($records as $record) {
             if(!$by_file_key) {

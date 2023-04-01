@@ -45,6 +45,8 @@ class WorkerJob implements ShouldQueue
         $row_key = $row["key"];
         unset($row["key"]);
 
+        if(array_key_exists("saved", $row)) unset($row["saved"]);
+
         $where = $row_key . ",eq," . urlencode($row[$row_key]);
         $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
         $rows = json_decode($rows, true);
@@ -55,6 +57,8 @@ class WorkerJob implements ShouldQueue
             $this->logMessage("elems with actual sku " . $row[$row_key] . " wasn't find! Can be problems with key");
             return null;
         }
+
+        var_dump($rows_ids);
 
         $first_id = min($rows_ids);
         $this->updateData($user_name, $tab_key, $table_key, $first_id, $key, $row);

@@ -110,9 +110,7 @@ trait RagicTrait{
     protected function getTableOptions($user_name, $tab_key, $table_key)
     {
         $url = "https://eu3.ragic.com/sims/listingFieldSelector.jsp?a=$user_name&p=%2F$tab_key&fn=$table_key";
-        //var_dump("url: ".$url);
         $data = $this->curlGet($url);
-        //var_dump("files: ".$data);
         $exploded = explode("<option", $data);
         if (count($exploded) < 2) return null;
 
@@ -156,7 +154,6 @@ trait RagicTrait{
 
     private function getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where){
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api?where=$where";
-        //var_dump($url);
         return $this->curlGet($url, $api_key);
     }
 }
