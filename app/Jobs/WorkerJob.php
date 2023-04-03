@@ -93,10 +93,12 @@ class WorkerJob implements ShouldQueue
             if ($rows_info['last']) {
                 var_dump("all done");
                 $this->deleteFile($file_path, true);
-                $this->logMessage("Distributor $distributor_number was ended!");
+                $date = date('Y-m-d H:i:s');
+                $this->sendTelegramMessage("Successfully saved! "."Distributor: " . $distributor_number.". Date: $date.");
             }
         }catch (\Exception $e){
-            $this->logMessage($e->getMessage());
+            $date = date('Y-m-d H:i:s');
+            $this->sendTelegramMessage("Error! "."Distributor: " . $distributor_number.". Message: ".$e->getMessage().". Date: $date.");
         }
     }
 }

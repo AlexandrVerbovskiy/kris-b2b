@@ -6,11 +6,12 @@ use Illuminate\Support\Facades\File;
 
 trait LoggerTrait
 {
-    private $chat_id = "-1001716757706";
+    private $client_chat_id = "-1001937417222";
+    private $dev_chat_id = "-724099907";
+    private $bot_key = "6031321858:AAHEP1RdOuEfFw0jPoxCAlW6uTVgM7PMMf4";
 
-    private function sendTelegramMessage($mess)
+    private function baseSendTelegramMessage($chat_id, $mess)
     {
-
         $curl_arr = array(
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
@@ -23,10 +24,17 @@ trait LoggerTrait
         $curl = curl_init();
         $curl_array = $curl_arr;
         $curl_array[CURLOPT_CUSTOMREQUEST] = 'GET';
-        $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot5878051876:AAFPUbc21So8OP7HFhqYagLadizacrCBSzc/sendMessage?chat_id=$this->chat_id&text=$mess";
+        $curl_array[CURLOPT_URL] = "https://api.telegram.org/bot$this->bot_key/sendMessage?chat_id=$chat_id&text=$mess";
         curl_setopt_array($curl, $curl_array);
         $response = curl_exec($curl);
         curl_close($curl);
+    }
+
+    private function sendTelegramMessage($mess)
+    {
+        $mess = urlencode($mess);
+        $this->baseSendTelegramMessage($this->dev_chat_id, $mess);
+        $this->baseSendTelegramMessage($this->client_chat_id, $mess);
     }
 
     private function logMessage($mess)

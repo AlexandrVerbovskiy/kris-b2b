@@ -11,14 +11,14 @@ class Distributor1 extends Base
     private function readZip($archive_path)
     {
         $resDownload = $this->downloadArchive($archive_path, "public/");
-        if($resDownload["error"]) return $resDownload;
+        if ($resDownload["error"]) return $resDownload;
 
         $archive_path = $resDownload['storage_path'];
         $res = $this->unzipper($archive_path, $this->distributor_path);
-        if($res["error"]) return $res;
+        if ($res["error"]) return $res;
 
         $files = $this->getFileList($this->distributor_path);
-        if($files["error"]) return $files;
+        if ($files["error"]) return $files;
         $files['archive_path'] = $archive_path;
         return $files;
     }
@@ -40,9 +40,9 @@ class Distributor1 extends Base
                 ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
                     "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
             );
-            return ["error"=>false, "data"=>$info_from_files];
-        }catch(\Exception $e){
-            return ["error"=>true, "message"=>$e->getMessage()];
+            return ["error" => false, "data" => $info_from_files];
+        } catch (\Exception $e) {
+            return ["error" => true, "message" => $e->getMessage()];
         }
     }
 

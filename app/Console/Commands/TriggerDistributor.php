@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 class TriggerDistributor extends Command
 {
     use LoggerTrait;
+
     /**
      * The name and signature of the console command.
      *
@@ -40,19 +41,18 @@ class TriggerDistributor extends Command
             }
 
             $date = date('Y-m-d H:i:s');
-            $file = storage_path("app/public/trigger.txt");
-            file_put_contents($file, "Date: $date. Distributor: $distributor_number. Success\n", FILE_APPEND);
-
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
-                $this->logMessage($res["message"] . ". Distributor: " . $distributor_number);
+                if (!array_key_exists("unshow", $res) || !$res["unshow"]) {
+                    $this->sendTelegramMessage("Error! " . "Distributor: " . $distributor_number . ". Message: " . $res["message"] . ". Date: $date.");
+                }
+                return Command::SUCCESS;
             }
 
+            $this->sendTelegramMessage("Successfully started! " . "Distributor: " . $distributor_number . ". Date: $date.");
         } catch (\Exception $e) {
             $date = date('Y-m-d H:i:s');
-            $file = storage_path("app/public/trigger.txt");
-            file_put_contents($file, "Date: $date. Distributor: $distributor_number. Error\n", FILE_APPEND);
-            $this->logMessage($e->getMessage());
+            $this->sendTelegramMessage("Error! " . "Distributor: " . $distributor_number . ". Message: " . $e->getMessage() . ". Date: $date.");
         } finally {
             DB::disconnect('mysql');
         }

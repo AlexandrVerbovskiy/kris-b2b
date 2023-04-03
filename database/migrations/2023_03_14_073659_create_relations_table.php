@@ -25,7 +25,7 @@ return new class extends Migration
             ["file_type"=>"distributor 1", "file_key"=>"p_pn", "db_key"=>"SKU"],
             ["file_type"=>"distributor 1", "file_key"=>"inDeliveryFree", "db_key"=>"Ingram Incoming Stock"],
             ["file_type"=>"distributor 1", "file_key"=>"imStock", "db_key"=>"Ingram Stock[s_1]"],
-            ["file_type"=>"distributor 1", "file_key"=>"stockfree", "db_key"=>"Ingram Stock[s_2]"],
+            ["file_type"=>"distributor 1", "file_key"=>"stockFree", "db_key"=>"Ingram Stock[s_2]"],
 
             ["file_type"=>"distributor 2", "file_key"=>"Stock", "db_key"=>"Action Stock"],
             ["file_type"=>"distributor 2", "file_key"=>"Manufacturer's code", "db_key"=>"SKU"],

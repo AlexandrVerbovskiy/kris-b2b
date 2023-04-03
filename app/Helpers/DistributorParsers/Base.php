@@ -55,7 +55,7 @@ class Base
                     $db_key = $relations[$file_key];
                     if (str_contains($db_key, "[s_")) {
                         $splited_key = explode("[s_", $db_key)[0];
-                        if (array_key_exists($db_key, $item)) {
+                        if (array_key_exists($splited_key, $item)) {
                             $item[$splited_key] += floatval($item[$file_key]);
                         } else {
                             $item[$splited_key] = floatval($item[$file_key]);
@@ -106,7 +106,7 @@ class Base
 
     protected function startFunction()
     {
-        if (!$this->canActivate()) return ["error" => true, "message" => "Can't activate distributor " . $this->distributor_number . " now! Distributor was activated previously!"];
+        if (!$this->canActivate()) return ["error" => true, "unshow"=>true, "message" => "Can't activate distributor " . $this->distributor_number . " now! Distributor was activated previously!"];
 
         $this->changeDistributorStatus(self::$uploadingStatus);
         $this->deleteFilesFromFolders($this->distributor_path);
