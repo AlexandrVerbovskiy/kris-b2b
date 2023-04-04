@@ -94,12 +94,6 @@ class MainController extends Controller
         try {
             $data = json_decode($request->getContent(), true);
             $res = $this->baseChange($data, "Option", ["value"], "key", false);
-
-            if (!$res['error'] && ($data['key'] == "ragic login" || $data['key'] == "ragic password")) {
-                $key_info = $this->updateApiKey();
-                if ($key_info['error']) return json_encode($this->showError($key_info['message']));
-                $res['data'] = array_merge($res['data'], ['key' => $key_info['key']]);
-            }
             return json_encode($res);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
