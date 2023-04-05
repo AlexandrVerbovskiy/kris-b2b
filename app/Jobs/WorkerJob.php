@@ -80,7 +80,7 @@ class WorkerJob implements ShouldQueue
         $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
         $distributor_name = $distributor_name->name;
         $distributor_name = "Distributor: " . ucfirst($distributor_name);
-        
+
         try {
             $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
             if (!file_exists($file_path)) return;
