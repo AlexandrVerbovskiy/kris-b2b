@@ -77,6 +77,10 @@ class WorkerJob implements ShouldQueue
     {
         ini_set('memory_limit', '1024M');
         $distributor_number = $this->distributor_number;
+        $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
+        $distributor_name = $distributor_name->name;
+        $distributor_name = "Distributor: " . ucfirst($distributor_name);
+        
         try {
             $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
             if (!file_exists($file_path)) return;
@@ -91,10 +95,6 @@ class WorkerJob implements ShouldQueue
                     $this->mainElemFunction($row, $key);
                 }
             }
-
-            $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
-            $distributor_name = $distributor_name->name;
-            $distributor_name = "Distributor: " . ucfirst($distributor_name);
 
             if ($rows_info['last']) {
                 var_dump("all done");
