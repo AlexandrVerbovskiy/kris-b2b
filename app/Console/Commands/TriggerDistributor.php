@@ -30,15 +30,16 @@ class TriggerDistributor extends Command
     public function handle()
     {
         ini_set('memory_limit', '1024M');
+
+        if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
+        $distributor_number = intval($this->argument('number'));
+        if ($distributor_number < 1 || $distributor_number > 3) return Command::SUCCESS;
+
+        $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
+        $distributor_name = $distributor_name->name;
+        $distributor_name = "Distributor: " . ucfirst($distributor_name);
+
         try {
-            if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
-            $distributor_number = intval($this->argument('number'));
-            if ($distributor_number < 1 || $distributor_number > 3) return Command::SUCCESS;
-
-            $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
-            $distributor_name = $distributor_name->name;
-            $distributor_name = "Distributor: " . ucfirst($distributor_name);
-
             if ($distributor_number == 1) {
                 $distributor = new Distributor1();
             } else if ($distributor_number == 2) {
