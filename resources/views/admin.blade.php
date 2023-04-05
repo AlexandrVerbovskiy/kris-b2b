@@ -9,19 +9,20 @@
         @foreach($distributors as $distributor)
             <div class="mb-6 d-flex items-center" data-distributor="{{$distributor['distributor']}}">
                 <label
-                    class="block text-sm font-medium text-gray-900">{{ucfirst($distributor['distributor'])}}</label>
+                    class="block text-sm font-medium text-gray-900">{{ucfirst($distributors_names[$distributor['distributor']])}}</label>
                 @if($distributor['status']=="unactive")
                     @if($distributor['distributor']=="distributor 3")
-                        <input class="mx-4 w-[300px] rounded-lg" type="text" name="distributor3-key" placeholder="Key for two-factor authentication">
+                        <input class="mx-4 w-[300px] rounded-lg" type="text" name="distributor3-key"
+                               placeholder="Key for two-factor authentication">
                     @endif
-                        <button
-                            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center  @if($distributor['distributor']=="distributor 3") mr-4 @else mx-4 @endif"
-                            onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
-                        </button>
+                    <button
+                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center  @if($distributor['distributor']=="distributor 3") mr-4 @else mx-4 @endif"
+                        onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
+                    </button>
 
-                        <div class="process-error text-red-600"></div>
-                        <div class="process-success text-green-600"></div>
-                        <div class="process-loader text-black-600 d-none">Processing...</div>
+                    <div class="process-error text-red-600"></div>
+                    <div class="process-success text-green-600"></div>
+                    <div class="process-loader text-black-600 d-none">Processing...</div>
                 @elseif($distributor['status']=="active")
                     <div class="mx-4 process-success text-green-600">Operation in progress</div>
                 @elseif($distributor['status']=="upload")

@@ -1,6 +1,6 @@
 <h2 class="mt-10 mb-6" style="font-size: 25px; font-weight: 600;">Relations between files and distributors</h2>
 <div id="relations_distributor_1" class="w-full">
-    <label class="block mb-2 text-sm font-medium text-gray-900">Distributor 1</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">{{ucfirst($distributors_names["distributor 1"])}}</label>
     <div class="button-parent flex justify-end mb-10">
         <button data-type="distributor 1" type="button"
                 class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
@@ -10,7 +10,7 @@
 </div>
 
 <div id="relations_distributor_2" class="w-full">
-    <label class="block mb-2 text-sm font-medium text-gray-900">Distributor 2</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">{{ucfirst($distributors_names["distributor 2"])}}</label>
     <div class="button-parent flex justify-end mb-10">
         <button data-type="distributor 2" type="button"
                 class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
@@ -20,7 +20,7 @@
 </div>
 
 <div id="relations_distributor_3" class="w-full">
-    <label class="block mb-2 text-sm font-medium text-gray-900">Distributor 3</label>
+    <label class="block mb-2 text-sm font-medium text-gray-900">{{ucfirst($distributors_names["distributor 3"])}}</label>
     <div class="button-parent flex justify-end mb-10">
         <button data-type="distributor 3" type="button"
                 class="add-relation text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">

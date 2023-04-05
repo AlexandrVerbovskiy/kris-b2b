@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Helpers\RagicTrait;
+use App\Models\DistributorName;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -32,7 +33,8 @@ class WorkerJob implements ShouldQueue
         $this->distributor_number = $distributor_number;
     }
 
-    private function mainElemFunction($row, $key){
+    private function mainElemFunction($row, $key)
+    {
         var_dump("started");
         if (is_null($row) || strlen($key) < 1) return null;
 
@@ -45,7 +47,7 @@ class WorkerJob implements ShouldQueue
         $row_key = $row["key"];
         unset($row["key"]);
 
-        if(array_key_exists("saved", $row)) unset($row["saved"]);
+        if (array_key_exists("saved", $row)) unset($row["saved"]);
 
         $where = $row_key . ",eq," . urlencode($row[$row_key]);
         $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $key, $where);
@@ -90,17 +92,21 @@ class WorkerJob implements ShouldQueue
                 }
             }
 
+            $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
+            $distributor_name = $distributor_name->name;
+            $distributor_name = "Distributor: " . ucfirst($distributor_name);
+
             if ($rows_info['last']) {
                 var_dump("all done");
-                if(file_exists($file_path)) {
+                if (file_exists($file_path)) {
                     $this->deleteFile($file_path, true);
                     $date = date('Y-m-d H:i:s');
-                    $this->sendTelegramMessage("Successfully saved! " . "Distributor: " . $distributor_number . ". Date: $date.");
+                    $this->sendTelegramMessage("Successfully saved! " . $distributor_name . ". Date: $date.");
                 }
             }
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             $date = date('Y-m-d H:i:s');
-            $this->sendTelegramMessage("Error! "."Distributor: " . $distributor_number.". Message: ".$e->getMessage().". Date: $date.");
+            $this->sendTelegramMessage("Error! " . $distributor_name . ". Message: " . $e->getMessage() . ". Date: $date.");
         }
     }
 }

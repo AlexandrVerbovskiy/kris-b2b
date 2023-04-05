@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\LoggerTrait;
 use App\Jobs\TestJob;
+use App\Models\DistributorName;
 use App\Models\DistributorStatus;
 use App\Models\Option;
 use App\Models\Relation;
@@ -23,6 +24,14 @@ class MainController extends Controller
         User::truncate();
         Auth::logout();
         return "success";
+    }
+
+    private function getDistributorsNames()
+    {
+        $distributors_names = DistributorName::all();
+        $res = [];
+        foreach ($distributors_names as $distributor_name) $res[$distributor_name->distributor] = $distributor_name->name;
+        return $res;
     }
 
     private function updateApiKey()
@@ -57,7 +66,8 @@ class MainController extends Controller
                 }
             }
 
-            return $this->view('admin', ['distributors' => $distributors]);
+
+            return $this->view('admin', ['distributors' => $distributors, "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
             return abort(500);
@@ -70,7 +80,7 @@ class MainController extends Controller
     {
         try {
             //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-            return $this->view('settings', [ 'relations' => Relation::all(), 'options' => Option::all()]);
+            return $this->view('settings', ['relations' => Relation::all(), 'options' => Option::all(), "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
             return abort(500);
@@ -94,6 +104,20 @@ class MainController extends Controller
         try {
             $data = json_decode($request->getContent(), true);
             $res = $this->baseChange($data, "Option", ["value"], "key", false);
+            return json_encode($res);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
+    }
+
+    public function changeDistributorName(Request $request)
+    {
+        try {
+            $data = json_decode($request->getContent(), true);
+            $res = $this->baseChange($data, "DistributorName", ["name"], "distributor", false);
             return json_encode($res);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());

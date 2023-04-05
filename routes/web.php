@@ -20,6 +20,7 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/settings', 'MainController@settings');
     Route::get('/generate-api-key', 'MainController@regenerateApiKey');
     Route::post('/save-option', 'MainController@changeOption');
+    Route::post('/save-distributor-name', 'MainController@changeDistributorName');
     Route::post('/save-structure-field', 'MainController@changeStructureField');
     Route::post('/save-relation', 'MainController@changeRelation');
     Route::post('/remove-relation', 'MainController@removeRelation');

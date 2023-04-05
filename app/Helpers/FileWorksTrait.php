@@ -16,7 +16,7 @@ trait FileWorksTrait
     {
         $filename = basename($url);
         $path = storage_path('app/' . $filePath . $filename);
-        $response = Http::withOptions(['sink' => $path])->get($url);
+        $response = Http::withOptions(['sink' => $path, 'timeout' => 60])->get($url);
 
         if ($response->ok())
             return ["error" => false, "path" => $path, "storage_path" => $filePath . $filename];

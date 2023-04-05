@@ -80,7 +80,7 @@ class Controller extends BaseController
             return $this->showSuccess("$base_type successfully saved", [strtolower($base_type) => $elem]);
         } catch (\Exception $e) {
             file_put_contents("log.txt", $e->getMessage());
-            return $this->showError("Something went wrong");
+            return $this->showError($e->getMessage());
         }
     }
 }
