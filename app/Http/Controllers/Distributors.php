@@ -38,12 +38,10 @@ class Distributors
         return true;
     }
 
-    public function distributor1()
-    {
+    private function baseDistributor($distributor){
         ini_set('memory_limit', '1024M');
         try {
-            $distributor1 = new Distributor1();
-            $res = $distributor1->handle();
+            $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
                 return $this->showError($res["message"]);
             } else {
@@ -57,23 +55,14 @@ class Distributors
         }
     }
 
+    public function distributor1()
+    {
+        $this->baseDistributor(new Distributor1());
+    }
+
     public function distributor2()
     {
-        ini_set('memory_limit', '1024M');
-        try {
-            $distributor2 = new Distributor2();
-            $res = $distributor2->handle();
-            if (array_key_exists("error", $res) && $res["error"]) {
-                return $this->showError($res["message"]);
-            } else {
-                return json_encode($res);
-            }
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
-            return $this->showError($e->getMessage());
-        } finally {
-            DB::disconnect('mysql');
-        }
+        $this->baseDistributor(new Distributor2());
     }
 
     public function distributor3()
@@ -98,20 +87,6 @@ class Distributors
 
     public function distributor4()
     {
-        ini_set('memory_limit', '1024M');
-        try {
-            $distributor4 = new Distributor4();
-            $res = $distributor4->handle();
-            if (array_key_exists("error", $res) && $res["error"]) {
-                return $this->showError($res["message"]);
-            } else {
-                return json_encode($res);
-            }
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
-            return $this->showError($e->getMessage());
-        } finally {
-            DB::disconnect('mysql');
-        }
+        $this->baseDistributor(new Distributor4());
     }
 }
