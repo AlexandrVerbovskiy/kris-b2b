@@ -33,7 +33,7 @@ class TriggerDistributor extends Command
 
         if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
-        if ($distributor_number < 1 || $distributor_number > 3) return Command::SUCCESS;
+        if ($distributor_number < 1 || $distributor_number > 4) return Command::SUCCESS;
 
         $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
         $distributor_name = $distributor_name->name;
@@ -43,6 +43,8 @@ class TriggerDistributor extends Command
             if ($distributor_number == 1) {
                 $distributor = new Distributor1();
             } else if ($distributor_number == 2) {
+                $distributor = new Distributor2();
+            } else if ($distributor_number == 4) {
                 $distributor = new Distributor2();
             }
 
