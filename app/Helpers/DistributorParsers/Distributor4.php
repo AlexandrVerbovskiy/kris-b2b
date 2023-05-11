@@ -10,6 +10,46 @@ class Distributor4 extends Base
     protected $distributor_number = 4;
     protected $distributor_path = "public/distributor4";
 
+    //завантажуємо файли через ftp
+    private function downloadFtp(){
+        $ftp_server = $this->getOption("distributor 4 link");
+        $ftp_username = $this->getOption("distributor 4 username");
+        $ftp_password = $this->getOption("distributor 4 password");
+
+        $conn_id = ftp_connect($ftp_server);
+        $login_result = ftp_login($conn_id, $ftp_username, $ftp_password);
+
+        if(!$login_result){
+            var_dump("Login error!");
+            die;
+        }
+
+        var_dump("Login success");
+
+        $files = ftp_nlist($conn_id, "/");
+        $local_files = [];
+
+        foreach ($files as $file){
+            $remote_file = $file;
+            $filename = pathinfo($file, PATHINFO_FILENAME);
+            $extension = pathinfo($file, PATHINFO_EXTENSION);
+            $file = $filename.".".$extension;
+
+            $folder = storage_path('app/public/distributor4');
+            if(!is_dir($folder)) mkdir($folder);
+
+            $local_file = $folder."/".$file;
+            if (ftp_get($conn_id, $local_file, $remote_file, FTP_BINARY)) {
+                $local_files[] = $file;
+            } else {
+                return ["error"=>true,  "message" => error_get_last()];
+            }
+        }
+
+        ftp_close($conn_id);
+        return ["error"=>false, "files"=>$local_files];
+    }
+
     //считуємо дані з csv файлів
     private function readCsvs($files, $base_info)
     {
@@ -41,10 +81,7 @@ class Distributor4 extends Base
             $base_info = $this->startFunction();
             if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
 
-            //$archive_link = $this->getOption("distributor 4 link");
-            //if ($res_getting_files["error"]) return $res_getting_files;
-
-            $res_reading_files = $this->getFileList($this->distributor_path);
+            $res_reading_files = $this->downloadFtp();
             if($res_reading_files["error"]) return $res_reading_files;
 
             $files = $res_reading_files["files"];
