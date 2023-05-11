@@ -19,12 +19,7 @@ class Distributor4 extends Base
         $conn_id = ftp_connect($ftp_server);
         $login_result = ftp_login($conn_id, $ftp_username, $ftp_password);
 
-        if(!$login_result){
-            var_dump("Login error!");
-            die;
-        }
-
-        var_dump("Login success");
+        if(!$login_result) return ["error"=>true,  "message" => "Ftp login error"];
 
         $files = ftp_nlist($conn_id, "/");
         $local_files = [];
@@ -35,7 +30,7 @@ class Distributor4 extends Base
             $extension = pathinfo($file, PATHINFO_EXTENSION);
             $file = $filename.".".$extension;
 
-            $folder = storage_path('app/public/distributor4');
+            $folder = storage_path('app/'.$this->distributor_path);
             if(!is_dir($folder)) mkdir($folder);
 
             $local_file = $folder."/".$file;
@@ -50,29 +45,6 @@ class Distributor4 extends Base
         return ["error"=>false, "files"=>$local_files];
     }
 
-    //считуємо дані з csv файлів
-    private function readCsvs($files, $base_info)
-    {
-        try {
-            $info_from_files = [];
-            foreach ($files as $file) {
-                if ($file['extension'] === "csv") {
-                    $new_array = $this->readCsv(storage_path("app/public/distributor" . $this->distributor_number . "/" . $file['path']));
-                    $info_from_files = array_merge($info_from_files, $new_array);
-                }
-            }
-
-            //переводмо ключі з файлових у базові
-            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
-                ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
-                    "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
-            );
-            return ["error" => false, "data" => $info_from_files];
-        } catch (\Exception $e) {
-            return ["error" => true, "message" => $e->getMessage()];
-        }
-    }
-
     public function handle()
     {
         ini_set('memory_limit', '1024M');
@@ -85,8 +57,16 @@ class Distributor4 extends Base
             if($res_reading_files["error"]) return $res_reading_files;
 
             $files = $res_reading_files["files"];
+            $parsed_files = [];
+            foreach ($files as $file) {
+                $parsed_files[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
+            }
+            $files = $parsed_files;
+            var_dump("files: ", $files);
+
             $this->changeDistributorStatus(self::$unactiveStatus);
             $res_reading_csvs = $this->readCsvs($files, $base_info);
+            var_dump("res reading: ", $res_reading_csvs);
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 
             $info_from_files = $res_reading_csvs["data"];

@@ -113,4 +113,27 @@ class Base
         $base_info = $this->getBaseInfo();
         return $base_info;
     }
+
+    //считуємо дані з csv файлів
+    protected function readCsvs($files, $base_info)
+    {
+        try {
+            $info_from_files = [];
+            foreach ($files as $file) {
+                if ($file['extension'] === "csv") {
+                    $new_array = $this->readCsv(storage_path("app/" . $this->distributor_number . "/" . $file['path']));
+                    $info_from_files = array_merge($info_from_files, $new_array);
+                }
+            }
+
+            //переводмо ключі з файлових у базові
+            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
+                ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
+                    "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
+            );
+            return ["error" => false, "data" => $info_from_files];
+        } catch (\Exception $e) {
+            return ["error" => true, "message" => $e->getMessage()];
+        }
+    }
 }
