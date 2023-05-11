@@ -57,12 +57,12 @@ class Distributors
 
     public function distributor1()
     {
-        $this->baseDistributor(new Distributor1());
+        return $this->baseDistributor(new Distributor1());
     }
 
     public function distributor2()
     {
-        $this->baseDistributor(new Distributor2());
+        return $this->baseDistributor(new Distributor2());
     }
 
     public function distributor3()
@@ -87,6 +87,6 @@ class Distributors
 
     public function distributor4()
     {
-        $this->baseDistributor(new Distributor4());
+        return $this->baseDistributor(new Distributor4());
     }
 }
