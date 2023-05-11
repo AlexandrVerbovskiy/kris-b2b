@@ -104,7 +104,7 @@ class Distributor2 extends Base
             $res2 = $this->getFileInfo($client, $cookieJar, $link, $arr);
             if ($res2["error"]) return $res2;
             $directory_path = storage_path("app/" . $this->distributor_path);
-            $file_path = $directory_path . "/temp.csv";
+            $file_path = $directory_path . "/index.csv";
             if (!file_exists($directory_path)) mkdir($directory_path, 0777, true);
             File::append($file_path, $res2['data']);
 

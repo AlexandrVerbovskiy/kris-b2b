@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor3;
+use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Models\DistributorStatus;
@@ -97,6 +98,20 @@ class Distributors
 
     public function distributor4()
     {
-        return $this->showError("Can't activate distributor 4 now!");
+        ini_set('memory_limit', '1024M');
+        try {
+            $distributor4 = new Distributor4();
+            $res = $distributor4->handle();
+            if (array_key_exists("error", $res) && $res["error"]) {
+                return $this->showError($res["message"]);
+            } else {
+                return json_encode($res);
+            }
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return $this->showError($e->getMessage());
+        } finally {
+            DB::disconnect('mysql');
+        }
     }
 }

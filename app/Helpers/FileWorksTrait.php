@@ -42,7 +42,7 @@ trait FileWorksTrait
                 }
             }
             return ["error" => false];
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
         }
     }
@@ -50,9 +50,9 @@ trait FileWorksTrait
     protected function deleteFile($path, $full_path = false)
     {
         if (!$full_path) {
-            if(file_exists(storage_path('app/' . $path))) unlink(storage_path('app/' . $path));
+            if (file_exists(storage_path('app/' . $path))) unlink(storage_path('app/' . $path));
         } else {
-            if(file_exists($path)) unlink($path);
+            if (file_exists($path)) unlink($path);
         }
     }
 
@@ -67,7 +67,7 @@ trait FileWorksTrait
         }
     }
 
-    protected function getFileList($path, $full_path=false)
+    protected function getFileList($path, $full_path = false)
     {
         try {
             if ($full_path) {
@@ -81,9 +81,9 @@ trait FileWorksTrait
             foreach ($files as $file) {
                 $res[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
             }
-            return ["error" => false, "files"=>$res];
-        }catch(\Exception $e){
-            return ["error" => true, "message"=>$e->getMessage()];
+            return ["error" => false, "files" => $res];
+        } catch (\Exception $e) {
+            return ["error" => true, "message" => $e->getMessage()];
         }
     }
 
@@ -103,7 +103,8 @@ trait FileWorksTrait
         $writer->__destruct();
     }
 
-    protected function addRowToCsv($elem, $full_path){
+    protected function addRowToCsv($elem, $full_path)
+    {
         $writer = Writer::createFromPath($full_path, 'a+');
         $writer->setDelimiter(';');
         $writer->setEnclosure('"');
@@ -112,20 +113,20 @@ trait FileWorksTrait
         $writer->__destruct();
     }
 
-    protected function getRandomRawsAndMark($filename, $count=100)
+    protected function getRandomRawsAndMark($filename, $count = 100)
     {
         $rows = $this->readCsv($filename, true);
-        if (count($rows) < 1) return ['last'=>true, 'need'=>null];
+        if (count($rows) < 1) return ['last' => true, 'need' => null];
 
-        foreach ($rows as $key=>$row){
-            if($row['saved']) unset($rows[$key]);
+        foreach ($rows as $key => $row) {
+            if ($row['saved']) unset($rows[$key]);
         }
 
-        if($count>count($rows)) $count=count($rows);
-        if($count==0) return ['last'=>true, 'need'=>null];
+        if ($count > count($rows)) $count = count($rows);
+        if ($count == 0) return ['last' => true, 'need' => null];
 
         $random_keys = array_rand($rows, $count);
-        if($count<2) $random_keys = [$random_keys];
+        if ($count < 2) $random_keys = [$random_keys];
 
         $random_elements = array();
         foreach ($random_keys as $key) {
@@ -134,14 +135,14 @@ trait FileWorksTrait
             $random_elements[] = $rows[$key];
             unset($rows[$key]);
         }
-        if(count($rows)<1) return ['last'=>true, 'need'=>$random_elements];
+        if (count($rows) < 1) return ['last' => true, 'need' => $random_elements];
 
-        return ['last'=>false, 'need'=>$random_elements];
+        return ['last' => false, 'need' => $random_elements];
     }
 
-    protected function readCsv($filename, $by_file_key=false, $delimiter=";")
+    protected function readCsv($filename, $by_file_key = false, $delimiter = ";")
     {
-        if(!file_exists($filename)) return [];
+        if (!file_exists($filename)) return [];
         $csv = Reader::createFromPath($filename, 'r');
         $csv->setDelimiter($delimiter);
         $csv->setHeaderOffset(0);
@@ -152,9 +153,9 @@ trait FileWorksTrait
 
         $res = [];
         foreach ($records as $record) {
-            if(!$by_file_key) {
+            if (!$by_file_key) {
                 $res[] = $record;
-            }else{
+            } else {
                 /*if(array_key_exists($record[$record["key"]], $res)){
                     var_dump($record[$record["key"]]);
                 }*/

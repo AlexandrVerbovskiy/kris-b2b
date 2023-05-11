@@ -109,8 +109,7 @@ class Base
         if (!$this->canActivate()) return ["error" => true, "unshow"=>true, "message" => "Can't activate distributor " . $this->distributor_number . " now! Distributor was activated previously!"];
 
         $this->changeDistributorStatus(self::$uploadingStatus);
-        $this->deleteFilesFromFolders($this->distributor_path);
-
+        //$this->deleteFilesFromFolders($this->distributor_path);
         $base_info = $this->getBaseInfo();
         return $base_info;
     }
