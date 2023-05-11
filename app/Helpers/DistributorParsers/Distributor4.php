@@ -66,7 +66,6 @@ class Distributor4 extends Base
 
             $this->changeDistributorStatus(self::$unactiveStatus);
             $res_reading_csvs = $this->readCsvs($files, $base_info);
-            var_dump("res reading: ", $res_reading_csvs);
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 
             $info_from_files = $res_reading_csvs["data"];

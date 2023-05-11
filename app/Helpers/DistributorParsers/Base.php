@@ -121,11 +121,11 @@ class Base
             $info_from_files = [];
             foreach ($files as $file) {
                 if ($file['extension'] === "csv") {
-                    $new_array = $this->readCsv(storage_path("app/" . $this->distributor_number . "/" . $file['path']));
+                    $new_array = $this->readCsv(storage_path("app/" . $this->distributor_path . "/" . $file['path']));
                     $info_from_files = array_merge($info_from_files, $new_array);
                 }
             }
-
+            
             //переводмо ключі з файлових у базові
             $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
                 ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
