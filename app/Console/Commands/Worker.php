@@ -40,7 +40,7 @@ class Worker extends Command
         if (!is_numeric($this->argument('number')) || !is_numeric($this->argument('count'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
         $count = intval($this->argument('count'));
-        if ($distributor_number < 1 || $distributor_number > 3 || $count < 1) return Command::SUCCESS;
+        if ($distributor_number < 1 || $distributor_number > 4 || $count < 1) return Command::SUCCESS;
 
         for ($i = 0; $i < $count; $i++) {
             WorkerJob::dispatch(["distributor_number"=>$distributor_number])->onQueue("worker");
