@@ -37,8 +37,7 @@ class Distributor4 extends Base
             if (ftp_get($conn_id, $local_file, $remote_file, FTP_BINARY)) {
                 $local_files[] = $file;
             } else {
-                var_dump(error_get_last());
-                return ["error"=>true];
+                return ["error"=>true,  "message" => error_get_last()];
             }
         }
 
@@ -54,10 +53,7 @@ class Distributor4 extends Base
             $base_info = $this->startFunction();
             if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
 
-            //$archive_link = $this->getOption("distributor 4 link");
-            //if ($res_getting_files["error"]) return $res_getting_files;
-
-            $res_reading_files = $this->getFileList($this->distributor_path);
+            $res_reading_files = $this->downloadFtp();
             if($res_reading_files["error"]) return $res_reading_files;
 
             $files = $res_reading_files["files"];
@@ -70,7 +66,6 @@ class Distributor4 extends Base
 
             $this->changeDistributorStatus(self::$unactiveStatus);
             $res_reading_csvs = $this->readCsvs($files, $base_info);
-            var_dump("res reading: ", $res_reading_csvs);
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 
             $info_from_files = $res_reading_csvs["data"];
