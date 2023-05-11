@@ -43,7 +43,7 @@ class Worker extends Command
         if ($distributor_number < 1 || $distributor_number > 3 || $count < 1) return Command::SUCCESS;
 
         for ($i = 0; $i < $count; $i++) {
-            WorkerJob::dispatch($distributor_number)->onQueue("worker");
+            WorkerJob::dispatch(["distributor_number"=>$distributor_number])->onQueue("worker");
         }
 
         return Command::SUCCESS;

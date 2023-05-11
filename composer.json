@@ -13,6 +13,7 @@
         "laravel/tinker": "^2.7",
         "league/csv": "^9.8",
         "maatwebsite/excel": "^3.1",
+        "phpseclib/phpseclib": "~3.0",
         "symfony/dom-crawler": "^6.0"
     },
     "require-dev": {
