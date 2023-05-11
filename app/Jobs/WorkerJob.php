@@ -28,14 +28,13 @@ class WorkerJob implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($distributor_number)
+    public function __construct($data)
     {
-        $this->distributor_number = $distributor_number;
+        $this->distributor_number = $data["distributor_number"];
     }
 
     private function mainElemFunction($row, $key)
     {
-        var_dump("started");
         if (is_null($row) || strlen($key) < 1) return null;
 
         $user_name = $row["user_name"];
@@ -75,15 +74,25 @@ class WorkerJob implements ShouldQueue
      */
     public function handle()
     {
-        ini_set('memory_limit', '1024M');
-        $distributor_number = $this->distributor_number;
-        $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
-        $distributor_name = $distributor_name->name;
-        $distributor_name = "Distributor: " . ucfirst($distributor_name);
+        try {
+
+            ini_set('memory_limit', '1024M');
+            $distributor_number = $this->distributor_number;
+            $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
+            $distributor_name = $distributor_name->name;
+
+            $distributor_name = "Distributor: " . ucfirst($distributor_name);
+        } catch (\Exception $e) {
+            var_dump($e->getMessage());
+        }
+
 
         try {
+            var_dump("file");
             $file_path = storage_path("app/public/distributor$distributor_number/index.csv");
             if (!file_exists($file_path)) return;
+
+            var_dump("has file");
 
             $key = Option::where("key", "ragic api key")->first()->value;
             $rows_info = $this->getRandomRawsAndMark($file_path, 100);
