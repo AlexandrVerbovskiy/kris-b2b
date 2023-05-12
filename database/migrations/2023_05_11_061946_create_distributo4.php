@@ -26,7 +26,10 @@ return new class extends Migration
         );
 
         DB::table('relations')->insert([
-            ["file_type"=>"distributor 4", "file_key"=>"products_model", "db_key"=>"SKU"]
+            ["file_type"=>"distributor 4", "file_key"=>"products_manufacturers_model", "db_key"=>"SKU"],
+            ["file_type"=>"distributor 4", "file_key"=>"mag_italia", "db_key"=>"Allnet Stock"],
+            ["file_type"=>"distributor 4", "file_key"=>"in_arrivo", "db_key"=>"Allnet Incoming Stock"],
+            ["file_type"=>"distributor 4", "file_key"=>"dataarrivo", "db_key"=>"Allnet Date"],
         ]);
 
         DB::table('statuses_distributors')->insert([
