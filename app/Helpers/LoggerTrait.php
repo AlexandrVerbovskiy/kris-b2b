@@ -25,6 +25,9 @@ trait LoggerTrait
         $this->baseSendTelegramMessage($this->client_chat_id, $mess);
     }
 
+
+    //rr
+
     private function logMessage($mess)
     {
         $date = date('Y-m-d H:i:s');
