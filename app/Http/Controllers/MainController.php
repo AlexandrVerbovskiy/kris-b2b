@@ -78,9 +78,11 @@ class MainController extends Controller
 
     public function settings()
     {
+        $options = Option::orderByRaw("CASE WHEN `key` LIKE '%ragic%' THEN 2 ELSE 1 END")->get();
+
         try {
             //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-            return $this->view('settings', ['relations' => Relation::all(), 'options' => Option::all(), "distributors_names" => $this->getDistributorsNames()]);
+            return $this->view('settings', ['relations' => Relation::all(), 'options' => $options, "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
             return abort(500);
