@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
+use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\LoggerTrait;
 use App\Models\DistributorName;
 use Illuminate\Console\Command;
@@ -45,7 +46,7 @@ class TriggerDistributor extends Command
             } else if ($distributor_number == 2) {
                 $distributor = new Distributor2();
             } else if ($distributor_number == 4) {
-                $distributor = new Distributor2();
+                $distributor = new Distributor4();
             }
 
             $date = date('Y-m-d H:i:s');
