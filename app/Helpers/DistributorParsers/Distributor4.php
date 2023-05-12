@@ -62,7 +62,6 @@ class Distributor4 extends Base
                 $parsed_files[] = ['path' => $file, 'extension' => pathinfo($file, PATHINFO_EXTENSION)];
             }
             $files = $parsed_files;
-            var_dump("files: ", $files);
 
             $this->changeDistributorStatus(self::$unactiveStatus);
             $res_reading_csvs = $this->readCsvs($files, $base_info);
