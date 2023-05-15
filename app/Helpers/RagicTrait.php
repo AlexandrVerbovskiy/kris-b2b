@@ -2,7 +2,8 @@
 
 namespace App\Helpers;
 
-trait RagicTrait{
+trait RagicTrait
+{
     private static $ignored_options = ["Create Date", "Last Update Date"];
 
     protected function curlGet($url, $api_key = null)
@@ -18,7 +19,7 @@ trait RagicTrait{
             CURLOPT_CUSTOMREQUEST => 'GET',
         );
 
-        if(!is_null($api_key)) $curl_array[CURLOPT_HTTPHEADER] = ["Authorization: Basic $api_key"];
+        if (!is_null($api_key)) $curl_array[CURLOPT_HTTPHEADER] = ["Authorization: Basic $api_key"];
 
         $curl = curl_init();
         curl_setopt_array($curl, $curl_array);
@@ -44,7 +45,7 @@ trait RagicTrait{
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS =>json_encode($data),
+            CURLOPT_POSTFIELDS => json_encode($data),
             CURLOPT_HTTPHEADER => array(
                 "Authorization: Basic $api_key",
                 'Content-Type: application/json'
@@ -76,10 +77,10 @@ trait RagicTrait{
     {
         $url = "https://eu3.ragic.com/$user_name?api&APIKey=$api_key";
         $data = $this->curlGet($url);
-        if (!$data) return ["error"=>true, "message"=>"Something went wrong! Refresh the page and try again"];
+        if (!$data) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again"];
         $data = json_decode($data, true);
 
-        if (!$data[$user_name] || !array_key_exists('children', $data[$user_name])) return ["error"=>true, "message"=>"Something went wrong! Refresh the page and try again"];
+        if (!$data[$user_name] || !array_key_exists('children', $data[$user_name])) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again"];
 
         $finded_tab_key = null;
         foreach ($data[$user_name]['children'] as $key => $elem) {
@@ -88,11 +89,11 @@ trait RagicTrait{
             }
         }
 
-        if (!$finded_tab_key) return ["error"=>true, "message"=>"API key is not valid. Check whether the account data is correct, if so, wait a bit, or enter a new key manually"];
+        if (!$finded_tab_key) return ["error" => true, "message" => "API key is not valid. Check whether the account data is correct, if so, wait a bit, or enter a new key manually"];
 
         $tab = $data[$user_name]['children'][$finded_tab_key];
 
-        if (!$tab || !array_key_exists('children', $tab)) return ["error"=>true, "message"=>"Something went wrong! Refresh the page and try again! Error 3"];
+        if (!$tab || !array_key_exists('children', $tab)) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again! Error 3"];
 
         $finded_table_key = null;
         $finded_table_type = null;
@@ -104,7 +105,7 @@ trait RagicTrait{
         }
 
         $table_name = $finded_table_key . "_" . ucfirst($finded_table_type) . $finded_table_key;
-        return ["error"=>false, "table_key"=>$finded_table_key,"table_name" => $table_name, "tab_key" => $finded_tab_key];
+        return ["error" => false, "table_key" => $finded_table_key, "table_name" => $table_name, "tab_key" => $finded_tab_key];
     }
 
     protected function getTableOptions($user_name, $tab_key, $table_key)
@@ -136,24 +137,43 @@ trait RagicTrait{
         return $options;
     }
 
-    private function saveDate($user_name, $tab_key, $table_key, $api_key, $body){
+    private function saveDate($user_name, $tab_key, $table_key, $api_key, $body)
+    {
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api";
         return $this->curlPost($url, $api_key, $body);
     }
 
-    private function getAllDataFromTable($user_name, $tab_key, $table_key, $api_key){
+    private function getAllDataFromTable($user_name, $tab_key, $table_key, $api_key, $count = 0)
+    {
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api";
+        if ($count > 0) $url .= "?offset=" . $count;
         $data = $this->curlGet($url, $api_key);
         return json_decode($data, true);
     }
 
-    private function updateData($user_name, $tab_key, $table_key, $row_id, $api_key, $body){
+    private function updateData($user_name, $tab_key, $table_key, $row_id, $api_key, $body)
+    {
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/$row_id?v=3&api&doFormula=true";
         return $this->curlPost($url, $api_key, $body);
     }
 
-    private function getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where){
+    private function getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where)
+    {
         $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/api?where=$where";
         return $this->curlGet($url, $api_key);
+    }
+
+    protected function getAllTableSku($user_name, $tab_name, $sub_table_name, $api_key){
+        $tab_info = $this->getTableByUserTable($user_name, $tab_name, $sub_table_name, $api_key);
+        $sku_array = [];
+        $count = 0;
+        do {
+            $res = $this->getAllDataFromTable($user_name, $tab_info["tab_key"], $tab_info["table_key"], $api_key, $count);
+            $count += count($res);
+            foreach ($res as $row) {
+                if (array_key_exists("SKU", $row)) $sku_array[] = $row["SKU"];
+            }
+        } while ($count % 1000 == 0);
+        return $sku_array;
     }
 }

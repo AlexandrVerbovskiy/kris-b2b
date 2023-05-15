@@ -233,16 +233,9 @@ class Distributor3 extends Base
             $this->parseZip($destination, $path);
 
             $info_from_files = $this->readText();
-
-            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
-                ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
-                    "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
-            );
-
+            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
             if (count($info_from_files) < 1) return ["error" => false, "data" => $base_info['relations']];
-
-            $this->saveCsv($info_from_files, $destination . "/index.csv", true);
-            return ["error" => false, "data" => ['started' => true, "data" => "done", "size" => memory_get_usage()]];
+            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
         } finally {

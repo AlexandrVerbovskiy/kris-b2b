@@ -63,12 +63,8 @@ class Distributor2 extends Base
         $info_from_files = $this->readCsv($file_path);
         $this->deleteFile($file_path, true);
 
-        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
-            ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
-                "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
-        );
-
-        $this->saveCsv($info_from_files, $this->distributor_path . "/index");
+        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],$base_info);
+        //$this->saveCsv($info_from_files, $this->distributor_path . "/index");
         return $info_from_files;
     }
 
@@ -109,7 +105,7 @@ class Distributor2 extends Base
             File::append($file_path, $res2['data']);
 
             $info_from_files = $this->convertFile($file_path, $base_info);
-            return ["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]];
+            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
         } finally {

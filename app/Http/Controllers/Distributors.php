@@ -18,7 +18,6 @@ class Distributors
 {
     private static $activeStatus = "active";
     private static $unactiveStatus = "unactive";
-    private static $uploadingStatus = "upload";
     private $userAgent = " Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";
 
     use ApiKeyGenerateTrait;
@@ -38,13 +37,17 @@ class Distributors
         return true;
     }
 
-    private function baseDistributor($distributor){
+    private function baseDistributor($distributor)
+    {
         ini_set('memory_limit', '1024M');
+        DistributorStatus::where("distributor", "distributor " . $distributor->distributor_number)->update(["status" => "upload"]);
         try {
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
+                DistributorStatus::where("distributor", "distributor " . $distributor->distributor_number)->update(["status" => "unactive"]);
                 return $this->showError($res["message"]);
             } else {
+                DistributorStatus::where("distributor", "distributor " . $distributor->distributor_number)->update(["status" => "active"]);
                 return json_encode($res);
             }
         } catch (\Exception $e) {

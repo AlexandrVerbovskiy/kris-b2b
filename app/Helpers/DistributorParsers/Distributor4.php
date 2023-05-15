@@ -73,7 +73,7 @@ class Distributor4 extends Base
             $this->deleteFilesFromFolders($this->distributor_path);
             $this->saveCsv($info_from_files, $this->distributor_path . "/index");
 
-            return ["error" => false, "data" => ['started' => true, "data" => array_keys($info_from_files[0]), "size" => memory_get_usage()]];
+            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
         } finally {
