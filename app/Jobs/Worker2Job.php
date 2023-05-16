@@ -20,42 +20,42 @@ class Worker2Job implements ShouldQueue
     use RagicTrait;
     use LoggerTrait;
 
-    private $distributor_job = null;
+    private $distributor_jobs = null;
 
     public function __construct($data)
     {
-        $this->distributor_job = $data["job"];
+        $this->distributor_jobs = $data["jobs"];
     }
 
     public function handle()
     {
         try {
-            $job = $this->distributor_job;
-            $body = $job["body"];
-            $user_name = $job["user_name"];
-            $tab_key = $job["tab_key"];
-            $table_key = $job["table_key"];
-            $sku_id = $job["sku_id"];
-            $api_key = $job["api_key"];
-            $last = $job["last"];
-            $distributor_number = $job["distributor_number"];
+            foreach ($this->distributor_jobs as $job) {
+                $body = $job["body"];
+                $user_name = $job["user_name"];
+                $tab_key = $job["tab_key"];
+                $table_key = $job["table_key"];
+                $sku_id = $job["sku_id"];
+                $api_key = $job["api_key"];
+                $last = $job["last"];
+                $distributor_number = $job["distributor_number"];
 
-            $where = $sku_id . ",eq," . urlencode($body[$sku_id]);
-            $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where);
+                $where = $sku_id . ",eq," . urlencode($body[$sku_id]);
+                $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where);
 
-            $rows = json_decode($rows, true);
-            $rows_ids = array_keys($rows);
-            if (count($rows_ids) < 1) {
-                var_dump("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
-                $this->logMessage("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
-                return null;
+                $rows = json_decode($rows, true);
+                $rows_ids = array_keys($rows);
+                if (count($rows_ids) < 1) {
+                    var_dump("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
+                    $this->logMessage("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
+                    return null;
+                }
+                if ($last) DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "unactive"]);
+                //var_dump($rows_ids);
+                $first_id = min($rows_ids);
+                //$this->updateData($user_name, $tab_key, $table_key, $first_id, $api_key, $body);
+                var_dump("success");
             }
-            if ($last) DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "unactive"]);
-            var_dump("sku: ", $body[$sku_id]);
-            //var_dump($rows_ids);
-            $first_id = min($rows_ids);
-            //$this->updateData($user_name, $tab_key, $table_key, $first_id, $api_key, $body);
-            var_dump("success");
         }catch (\Exception $e){
             var_dump($e->getMessage());
         }

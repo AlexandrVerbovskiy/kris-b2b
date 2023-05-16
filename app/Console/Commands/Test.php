@@ -32,7 +32,7 @@ class Test extends Command
 
     public function handle()
     {
-        $distributor = new Distributor4();
+        $distributor = new Distributor2();
         $this->handleWrapper($distributor);
         return Command::SUCCESS;
     }

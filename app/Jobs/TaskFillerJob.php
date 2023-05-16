@@ -25,6 +25,7 @@ class TaskFillerJob implements ShouldQueue
     use RagicTrait;
     use FileWorksTrait;
     use LoggerTrait;
+
     private $distributor_data = null;
 
     public function __construct($data)
@@ -36,23 +37,33 @@ class TaskFillerJob implements ShouldQueue
     {
         ini_set('memory_limit', '1024M');
         $distributor_data = $this->distributor_data;
-        var_dump($distributor_data);
-        try {
-            foreach ($distributor_data["body"] as $index => $row) {
-                Worker2Job::dispatch(["job" => [
-                    'distributor_number' => $distributor_data["distributor_number"],
-                    'sku_id' => $distributor_data["sku_id"],
-                    'user_name' => $distributor_data["user_name"],
-                    'tab_key' => $distributor_data["tab_key"],
-                    'table_key' => $distributor_data["table_key"],
-                    'table_name' => $distributor_data["table_name"],
-                    'api_key' => $distributor_data["api_key"],
-                    'body' => $row,
-                    'last' => $index == count($distributor_data["body"]) - 1
-                ]])->onQueue("worker");
+
+        $jobs_to_send = [];
+
+        $sub_jobs_to_send = [];
+        foreach ($distributor_data["body"] as $index => $row) {
+            if ($index != 0 && $index % 5 == 0) {
+                $jobs_to_send[] = $sub_jobs_to_send;
+                $sub_jobs_to_send = [];
             }
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
+
+            $sub_jobs_to_send[] = [
+                'distributor_number' => $distributor_data["distributor_number"],
+                'sku_id' => $distributor_data["sku_id"],
+                'user_name' => $distributor_data["user_name"],
+                'tab_key' => $distributor_data["tab_key"],
+                'table_key' => $distributor_data["table_key"],
+                'table_name' => $distributor_data["table_name"],
+                'api_key' => $distributor_data["api_key"],
+                'body' => $row,
+                'last' => $index == count($distributor_data["body"]) - 1
+            ];
+        }
+
+        if (count($sub_jobs_to_send) > 0) $jobs_to_send[] = $sub_jobs_to_send;
+
+        foreach ($jobs_to_send as $jobs){
+            Worker2Job::dispatch(["jobs" =>$jobs])->onQueue("worker");
         }
     }
 }
