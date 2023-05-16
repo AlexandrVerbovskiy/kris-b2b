@@ -17,7 +17,6 @@ trait DistributorHandleWrapperTrait
 
     public function handleWrapper($distributor)
     {
-        if(is_dir(storage_path('app/' . $distributor->distributor_path))) $this->deleteFilesFromFolders($distributor->distributor_path);
 
         $distributor_number = $distributor->distributor_number;
         try {
@@ -26,6 +25,9 @@ trait DistributorHandleWrapperTrait
                 return ["error" => true, "unshow" => true, "message" => "Can't activate distributor " . $distributor_number . " now! Distributor was activated previously!"];
             }
             DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "upload"]);
+
+            if(is_dir(storage_path('app/' . $distributor->distributor_path))) $this->deleteFilesFromFolders($distributor->distributor_path);
+
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
                 DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus]);

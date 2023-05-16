@@ -63,12 +63,87 @@ class Distributor2 extends Base
         $info_from_files = $this->readCsv($file_path);
         $this->deleteFile($file_path, true);
 
-        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],$base_info);
+        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
         //$this->saveCsv($info_from_files["body"], $this->distributor_path . "/index");
         return $info_from_files;
     }
 
+    public function generateArrayFromFileBody($body)
+    {
+        $body = str_replace("\xEF\xBB\xBF", "", $body);
+        $res = [];
+        $rows = explode("\n", $body);
+
+        if(count($rows)<1) return [];
+
+        $headers = [];
+        foreach ($rows as $i=>$row){
+            $new_array = [];
+            if($i==0) {
+                foreach (explode('";"', $row) as $header) {
+                    $headers[] = str_replace('"', '', $header);
+                }
+            }else{
+                foreach (explode('";"', $row) as $j=>$elem) {
+                    $elem = str_replace('"', '', $elem);
+                    $elem = str_replace("\n", '', $elem);
+                    $new_array[$headers[$j]] = $elem;
+                }
+                if(count($new_array)==count($headers)) $res[] = $new_array;
+            }
+        }
+
+        return $res;
+    }
+
     public function handle()
+    {
+        try {
+            $base_info = $this->startFunction();
+            if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
+
+            $link = $this->getOption("distributor 2 link");
+            $link = explode("https://is3.action.pl", $link)[1];
+            $link = "https://is3.action.pl/user/signin?ReturnUrl=" . $link;
+
+            $customer_id = $this->getOption("Customer id distributor 2");
+            $user_name = $this->getOption("User name distributor 2");
+            $password = $this->getOption("Password distributor 2");
+
+            $client = new Client([
+                'base_uri' => 'https://is3.action.pl',
+                'verify' => false
+            ]);
+            $cookieJar = new CookieJar();
+            $res1 = $this->getToken($client, $cookieJar);
+            if ($res1["error"]) return $res1;
+
+            $arr = [
+                '__RequestVerificationToken' => $res1['token'],
+                'CustomerId' => $customer_id,
+                'UserName' => $user_name,
+                'Password' => $password,
+            ];
+
+            $res2 = $this->getFileInfo($client, $cookieJar, $link, $arr);
+            $info_from_files = $this->generateArrayFromFileBody($res2["data"]);
+            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
+
+            /* if ($res2["error"]) return $res2;
+             $directory_path = storage_path("app/" . $this->distributor_path);
+             $file_path = $directory_path . "/index.csv";
+             if (!file_exists($directory_path)) mkdir($directory_path, 0777, true);
+             File::append($file_path, $res2['data']);
+
+             $info_from_files = $this->convertFile($file_path, $base_info);*/
+            return ["error" => false, "data" => $info_from_files];
+            //return ["error" => false, "data" => []];
+        } catch (\Exception $e) {
+            return ["error" => true, "message" => $e->getMessage()];
+        }
+    }
+
+    /*public function handle()
     {
         try {
             $base_info = $this->startFunction();
@@ -110,5 +185,5 @@ class Distributor2 extends Base
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
         }
-    }
+    }*/
 }
