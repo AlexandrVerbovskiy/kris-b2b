@@ -11,7 +11,6 @@ use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Helpers\RagicTrait;
-use App\Jobs\GeneratorJob;
 use App\Models\Option;
 use Illuminate\Console\Command;
 
@@ -33,7 +32,7 @@ class Test extends Command
 
     public function handle()
     {
-        $distributor = new Distributor2();
+        $distributor = new Distributor4();
         $this->handleWrapper($distributor);
         return Command::SUCCESS;
     }
