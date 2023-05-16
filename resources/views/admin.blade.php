@@ -11,14 +11,16 @@
                 <label
                     class="block text-sm font-medium text-gray-900">{{ucfirst($distributors_names[$distributor['distributor']])}}</label>
                 @if($distributor['status']=="unactive")
-                    @if($distributor['distributor']=="distributor 3")
-                        <input class="mx-4 w-[300px] rounded-lg" type="text" name="distributor3-key"
-                               placeholder="Key for two-factor authentication">
-                    @endif
-                    <button
-                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center  @if($distributor['distributor']=="distributor 3") mr-4 @else mx-4 @endif"
-                        onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
-                    </button>
+                    <div class="action-block" style="display: flex;align-items: center;">
+                        @if($distributor['distributor']=="distributor 3")
+                            <input class="mx-4 w-[300px] rounded-lg" type="text" name="distributor3-key"
+                                   placeholder="Key for two-factor authentication">
+                        @endif
+                        <button
+                            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center  @if($distributor['distributor']=="distributor 3") mr-4 @else mx-4 @endif"
+                            onclick="activateDistributor('{{$distributor['distributor']}}')">Activate process
+                        </button>
+                    </div>
 
                     <div class="process-error text-red-600"></div>
                     <div class="process-success text-green-600"></div>
@@ -59,13 +61,9 @@
 
             await myGet(finalUrl, data => {
                 loader.classList.add("d-none");
-                if (!data["started"]) {
-                    success.innerHTML = "There are no records in the file, so the operation is completed!";
-                } else {
-                    parent.querySelector("button").remove();
-                    success.classList.add("mx-4");
-                    success.innerHTML = "Operation started!";
-                }
+                parent.querySelector(".action-block").remove();
+                success.classList.add("mx-4");
+                success.innerHTML = "Operation started!";
             }, errorMess => {
                 loader.classList.add("d-none");
                 error.innerHTML = errorMess;

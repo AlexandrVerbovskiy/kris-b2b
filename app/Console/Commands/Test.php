@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Helpers\ApiKeyGenerateTrait;
+use App\Helpers\DistributorHandleWrapperTrait;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor3;
@@ -20,6 +21,7 @@ class Test extends Command
     use ApiKeyGenerateTrait;
     use RagicTrait;
     use FileWorksTrait;
+    use DistributorHandleWrapperTrait;
 
     protected $signature = 'command:test';
     protected $description = 'Command test';
@@ -32,15 +34,7 @@ class Test extends Command
     public function handle()
     {
         $distributor = new Distributor2();
-        $res = $distributor->handle();
-        if(!$res["error"]) {
-            GeneratorJob::dispatch($res["data"]["content"])->onQueue("generator");
-            var_dump("started");
-        }else{
-            var_dump("Error");
-            var_dump($res["message"]);
-        }
-
-        //return Command::SUCCESS;
+        $this->handleWrapper($distributor);
+        return Command::SUCCESS;
     }
 }

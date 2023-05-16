@@ -10,8 +10,8 @@ use Symfony\Component\DomCrawler\Crawler;
 
 class Distributor2 extends Base
 {
-    protected $distributor_number = 2;
-    protected $distributor_path = "public/distributor2";
+    public $distributor_number = 2;
+    public $distributor_path = "public/distributor2";
 
     //отримуємо токен та куки для логіну на сайт
     private function getToken($client, $cookieJar)
@@ -64,7 +64,7 @@ class Distributor2 extends Base
         $this->deleteFile($file_path, true);
 
         $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],$base_info);
-        //$this->saveCsv($info_from_files, $this->distributor_path . "/index");
+        //$this->saveCsv($info_from_files["body"], $this->distributor_path . "/index");
         return $info_from_files;
     }
 
@@ -105,11 +105,10 @@ class Distributor2 extends Base
             File::append($file_path, $res2['data']);
 
             $info_from_files = $this->convertFile($file_path, $base_info);
-            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
+            //return ["error" => false, "data" => $info_from_files];
+            return ["error" => false, "data" => []];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
-        } finally {
-            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

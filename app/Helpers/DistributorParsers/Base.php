@@ -15,24 +15,7 @@ class Base
     use RagicTrait;
     use FileWorksTrait;
 
-    protected static $activeStatus = "active";
-    protected static $unactiveStatus = "unactive";
-    protected static $uploadingStatus = "upload";
     protected $userAgent = " Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";
-
-    protected function canActivate()
-    {
-        $distributor = DistributorStatus::where("distributor", "distributor " . $this->distributor_number)->where("status", "upload")->get();
-        if (count($distributor) > 0) return false;
-        $file_path = storage_path("app/public/distributor$this->distributor_number/index.csv");
-        if (file_exists($file_path)) return false;
-        return true;
-    }
-
-    protected function changeDistributorStatus($new_status)
-    {
-        DistributorStatus::where("distributor", "distributor $this->distributor_number")->update(["status" => $new_status]);
-    }
 
     protected function getOption($key)
     {
@@ -82,7 +65,12 @@ class Base
             }
         }
 
-        return ["body" => count($info_from_files), "sku_id" => $options['SKU'], "user_name" => $options_data['user_name'],
+        $filtered_info_from_files = [];
+        foreach ($info_from_files as $elem) {
+            if(strlen($elem[$options['SKU']])>0) $filtered_info_from_files[] = $elem;
+        }
+
+        return ["body" => $filtered_info_from_files, "sku_id" => $options['SKU'], "user_name" => $options_data['user_name'],
             "tab_key" => $options_data['tab_key'], "table_key" => $options_data['table_key'],
             "table_name" => $options_data['table_name'], "distributor_number" => $options_data['distributor_number'],
             "api_key" => $options_data['key']];
@@ -107,9 +95,6 @@ class Base
 
     protected function startFunction()
     {
-        if (!$this->canActivate()) return ["error" => true, "unshow" => true, "message" => "Can't activate distributor " . $this->distributor_number . " now! Distributor was activated previously!"];
-
-        $this->changeDistributorStatus(self::$uploadingStatus);
         //$this->deleteFilesFromFolders($this->distributor_path);
         $base_info = $this->getBaseInfo();
         return $base_info;

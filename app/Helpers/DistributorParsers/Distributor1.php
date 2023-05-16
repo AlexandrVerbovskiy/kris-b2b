@@ -4,8 +4,8 @@ namespace App\Helpers\DistributorParsers;
 
 class Distributor1 extends Base
 {
-    protected $distributor_number = 1;
-    protected $distributor_path = "public/distributor1";
+    public $distributor_number = 1;
+    public $distributor_path = "public/distributor1";
 
     //завантажаємо архів, отримуємо файли
     private function readZip($archive_path)
@@ -46,13 +46,12 @@ class Distributor1 extends Base
 
             $this->deleteFilesFromFolders($this->distributor_path);
             $this->deleteFile($archive_path);
-            //$this->saveCsv($info_from_files, $this->distributor_path . "/index");
+            //$this->saveCsv($info_from_files["body"], $this->distributor_path . "/index");
 
-            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
+            return ["error" => false, "data" => $info_from_files];
         } catch (\Exception $e) {
+            var_dump($e);
             return ["error" => true, "message" => $e->getMessage()];
-        } finally {
-            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

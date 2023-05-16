@@ -2,16 +2,14 @@
 
 namespace App\Helpers\DistributorParsers;
 
-use Illuminate\Support\Facades\Storage;
-use function PHPUnit\Framework\directoryExists;
-
 class Distributor4 extends Base
 {
-    protected $distributor_number = 4;
-    protected $distributor_path = "public/distributor4";
+    public $distributor_number = 4;
+    public $distributor_path = "public/distributor4";
 
     //завантажуємо файли через ftp
-    private function downloadFtp(){
+    private function downloadFtp()
+    {
         $ftp_server = $this->getOption("distributor 4 link");
         $ftp_username = $this->getOption("distributor 4 username");
         $ftp_password = $this->getOption("distributor 4 password");
@@ -19,30 +17,30 @@ class Distributor4 extends Base
         $conn_id = ftp_connect($ftp_server);
         $login_result = ftp_login($conn_id, $ftp_username, $ftp_password);
 
-        if(!$login_result) return ["error"=>true,  "message" => "Ftp login error"];
+        if (!$login_result) return ["error" => true, "message" => "Ftp login error"];
 
         $files = ftp_nlist($conn_id, "/");
         $local_files = [];
 
-        foreach ($files as $file){
+        foreach ($files as $file) {
             $remote_file = $file;
             $filename = pathinfo($file, PATHINFO_FILENAME);
             $extension = pathinfo($file, PATHINFO_EXTENSION);
-            $file = $filename.".".$extension;
+            $file = $filename . "." . $extension;
 
-            $folder = storage_path('app/'.$this->distributor_path);
-            if(!is_dir($folder)) mkdir($folder);
+            $folder = storage_path('app/' . $this->distributor_path);
+            if (!is_dir($folder)) mkdir($folder);
 
-            $local_file = $folder."/".$file;
+            $local_file = $folder . "/" . $file;
             if (ftp_get($conn_id, $local_file, $remote_file, FTP_BINARY)) {
                 $local_files[] = $file;
             } else {
-                return ["error"=>true,  "message" => error_get_last()];
+                return ["error" => true, "message" => error_get_last()];
             }
         }
 
         ftp_close($conn_id);
-        return ["error"=>false, "files"=>$local_files];
+        return ["error" => false, "files" => $local_files];
     }
 
     public function handle()
@@ -54,7 +52,7 @@ class Distributor4 extends Base
             if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
 
             $res_reading_files = $this->downloadFtp();
-            if($res_reading_files["error"]) return $res_reading_files;
+            if ($res_reading_files["error"]) return $res_reading_files;
 
             $files = $res_reading_files["files"];
             $parsed_files = [];
@@ -63,7 +61,6 @@ class Distributor4 extends Base
             }
             $files = $parsed_files;
 
-            $this->changeDistributorStatus(self::$unactiveStatus);
             $res_reading_csvs = $this->readCsvs($files, $base_info);
             if ($res_reading_csvs["error"]) return $res_reading_csvs;
 
@@ -71,13 +68,11 @@ class Distributor4 extends Base
             if (count($info_from_files) < 1) return ["error" => false, "data" => $base_info['relations']];
 
             $this->deleteFilesFromFolders($this->distributor_path);
-            $this->saveCsv($info_from_files, $this->distributor_path . "/index");
+            $this->saveCsv($info_from_files["body"], $this->distributor_path . "/index");
 
-            return ["error" => false, "data" => ['started' => true, "content" => $info_from_files, "size" => memory_get_usage()]];
+            return ["error" => false, "data" => $info_from_files];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
-        } finally {
-            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }
