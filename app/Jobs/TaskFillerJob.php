@@ -37,10 +37,8 @@ class TaskFillerJob implements ShouldQueue
         ini_set('memory_limit', '1024M');
         $distributor_data = $this->distributor_data;
         var_dump($distributor_data);
-        die;
         try {
             foreach ($distributor_data["body"] as $index => $row) {
-                if($index>=10) break;
                 Worker2Job::dispatch(["job" => [
                     'distributor_number' => $distributor_data["distributor_number"],
                     'sku_id' => $distributor_data["sku_id"],
