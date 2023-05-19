@@ -3,6 +3,8 @@
 namespace App\Helpers;
 
 use App\Jobs\TaskFillerJob;
+use App\Jobs\Worker2Job;
+use App\Models\DistributorName;
 use App\Models\DistributorStatus;
 use Illuminate\Support\Facades\DB;
 
@@ -20,6 +22,7 @@ trait DistributorHandleWrapperTrait
 
         $distributor_number = $distributor->distributor_number;
         try {
+            $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
             $unactive_distributors = DistributorStatus::where("distributor", "distributor " . $distributor_number)->where("status", $this->unactiveStatus)->get();
             if (count($unactive_distributors) < 1) {
                 return ["error" => true, "unshow" => true, "message" => "Can't activate distributor " . $distributor_number . " now! Distributor was activated previously!"];
@@ -33,6 +36,8 @@ trait DistributorHandleWrapperTrait
                 DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus]);
                 return ["error" => true, "message" => $res["message"]];
             }
+
+            $res["data"]["distributor_name"] = $distributor_name;
 
             DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->activeStatus]);
             TaskFillerJob::dispatch(["distributor_data" => $res["data"]])->onQueue("task-filler");

@@ -11,6 +11,7 @@ use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Helpers\RagicTrait;
+use App\Jobs\Worker2Job;
 use App\Models\Option;
 use Illuminate\Console\Command;
 
@@ -32,8 +33,9 @@ class Test extends Command
 
     public function handle()
     {
-        $distributor = new Distributor2();
-        $this->handleWrapper($distributor);
+        /*for($i=0; $i<100000;$i++){
+            Worker2Job::dispatch(["jobs" =>[]])->onQueue("worker");
+        }*/
         return Command::SUCCESS;
     }
 }
