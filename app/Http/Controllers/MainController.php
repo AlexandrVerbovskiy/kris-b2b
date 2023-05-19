@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\LoggerTrait;
 use App\Jobs\TestJob;
+use App\Models\DistributorCookies;
 use App\Models\DistributorName;
 use App\Models\DistributorStatus;
 use App\Models\Option;
@@ -170,5 +171,11 @@ class MainController extends Controller
         } finally {
             DB::disconnect('mysql');
         }
+    }
+
+    public function saveDistributor5Cookie(Request $request){
+        $data = json_decode($request->getContent(), true);
+        DistributorCookies::where("distributor", "5")->update(["cookies"=>$data]);
+
     }
 }
