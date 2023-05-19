@@ -151,9 +151,9 @@ trait RagicTrait
         return json_decode($data, true);
     }
 
-    private function updateData($user_name, $tab_key, $table_key, $row_id, $api_key, $body)
-    {
-        $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/$row_id?v=3&api&doFormula=true";
+
+    private function updateData($user_name, $tab_key, $table_key, $row_id, $api_key, $body){
+        $url = "https://eu3.ragic.com/$user_name$tab_key/$table_key/$row_id/api?doFormula=true";
         return $this->curlPost($url, $api_key, $body);
     }
 
