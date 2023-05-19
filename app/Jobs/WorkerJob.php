@@ -75,7 +75,6 @@ class WorkerJob implements ShouldQueue
     public function handle()
     {
         try {
-
             ini_set('memory_limit', '1024M');
             $distributor_number = $this->distributor_number;
             $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
