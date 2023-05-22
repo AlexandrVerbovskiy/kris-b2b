@@ -7,7 +7,10 @@ use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor3;
 use App\Helpers\DistributorParsers\Distributor4;
+use App\Helpers\DistributorParsers\Distributor5;
 use App\Helpers\LoggerTrait;
+use App\Models\DistributorCookies;
+use Illuminate\Http\Request;
 
 class Distributors
 {
@@ -41,5 +44,25 @@ class Distributors
     public function distributor4()
     {
         return $this->baseDistributor(new Distributor4());
+    }
+
+    public function distributor5()
+    {
+        return $this->baseDistributor(new Distributor4());
+    }
+
+    public function saveDistributor5Cookie(Request $request){
+        $data = json_decode($request->getContent(), true);
+        $data = $data["cookies"];
+        DistributorCookies::where("distributor", "5")->update(["cookies"=>json_encode($data), "error"=>null]);
+        $this->baseDistributor(new Distributor5());
+        return "";
+    }
+
+    public function saveDistributor5Error(Request $request){
+        $data = json_decode($request->getContent(), true);
+        $section = $data["section"];
+        DistributorCookies::where("distributor", "5")->update(["cookies"=>null, "error"=>"Unexpected error on $section"]);
+        return "";
     }
 }

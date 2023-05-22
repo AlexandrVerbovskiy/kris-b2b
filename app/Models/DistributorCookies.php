@@ -10,6 +10,7 @@ class DistributorCookies extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'distributor',
-        'cookies'
+        'cookies',
+        'error'
     ];
 }

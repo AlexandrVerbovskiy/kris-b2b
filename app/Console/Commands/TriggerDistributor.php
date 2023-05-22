@@ -6,6 +6,7 @@ use App\Helpers\DistributorHandleWrapperTrait;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor4;
+use App\Helpers\DistributorParsers\Distributor5;
 use App\Helpers\LoggerTrait;
 use App\Models\DistributorName;
 use Illuminate\Console\Command;
@@ -34,7 +35,7 @@ class TriggerDistributor extends Command
 
         if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
-        if ($distributor_number < 1 || $distributor_number > 4) return Command::SUCCESS;
+        if ($distributor_number < 1 || $distributor_number > 5) return Command::SUCCESS;
 
         $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
         $distributor_name = $distributor_name->name;
@@ -52,10 +53,11 @@ class TriggerDistributor extends Command
 
         $date = date('Y-m-d H:i:s');
         $res = $this->handleWrapper($distributor);
+        var_dump($res);
         if (array_key_exists("error", $res) && $res["error"]) {
-            $this->sendTelegramMessage("Error! " . $distributor_name . ". Message: " . $res["message"] . ". Date: $date.");
+            $this->sendDevTelegramMessage("Error! " . $distributor_name . ". Message: " . $res["message"] . ". Date: $date.");
         }else{
-            $this->sendTelegramMessage("Successfully started! " . $distributor_name . ". Date: $date.");
+            $this->sendDevTelegramMessage("Successfully started! " . $distributor_name . ". Date: $date.");
         }
 
         return Command::SUCCESS;

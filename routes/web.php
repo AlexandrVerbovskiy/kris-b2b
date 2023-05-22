@@ -5,6 +5,8 @@ use App\Http\Middleware\IsAuth;
 
 Route::namespace('\App\Http\Controllers')->group(function () {
     Route::get('/', 'MainController@index');
+    Route::post('/save-distributor-5-cookies', 'Distributors@saveDistributor5Cookie');
+    Route::post('/save-distributor-5-error', 'Distributors@saveDistributor5Error');
 });
 
 Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function () {
@@ -20,7 +22,6 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/settings', 'MainController@settings');
     Route::get('/generate-api-key', 'MainController@regenerateApiKey');
     Route::post('/save-option', 'MainController@changeOption');
-    Route::post('/save-distributor-5-cookies', 'MainController@saveDistributor5Cookie');
     Route::post('/save-distributor-name', 'MainController@changeDistributorName');
     Route::post('/save-structure-field', 'MainController@changeStructureField');
     Route::post('/save-relation', 'MainController@changeRelation');

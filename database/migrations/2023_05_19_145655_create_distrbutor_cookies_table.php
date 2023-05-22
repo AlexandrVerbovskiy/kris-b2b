@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->text('distributor');
             $table->text('cookies')->nullable()->default(null);
+            $table->text('error')->nullable()->default(null);
             $table->timestamps();
         });
 

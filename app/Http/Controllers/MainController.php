@@ -172,10 +172,4 @@ class MainController extends Controller
             DB::disconnect('mysql');
         }
     }
-
-    public function saveDistributor5Cookie(Request $request){
-        $data = json_decode($request->getContent(), true);
-        DistributorCookies::where("distributor", "5")->update(["cookies"=>$data]);
-
-    }
 }
