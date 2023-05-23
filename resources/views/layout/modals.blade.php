@@ -117,9 +117,6 @@
         });
     }
 
-    document.querySelectorAll("[data-modal-hide='accept_modal']").forEach(btn => btn.addEventListener("click", hideAcceptModal));
-    document.querySelectorAll("[data-modal-hide='create_structure_field']").forEach(btn => btn.addEventListener("click", hideCreateStructureFieldModal));
-
     function hideCreateRelationModal(){
         document.querySelector('#create_relation').classList.add("hidden");
     }
@@ -138,4 +135,7 @@
         });
     }
 
+    document.querySelectorAll("[data-modal-hide='create_relation']").forEach(btn => btn.addEventListener("click", hideCreateRelationModal));
+    document.querySelectorAll("[data-modal-hide='accept_modal']").forEach(btn => btn.addEventListener("click", hideAcceptModal));
+    document.querySelectorAll("[data-modal-hide='create_structure_field']").forEach(btn => btn.addEventListener("click", hideCreateStructureFieldModal));
 </script>

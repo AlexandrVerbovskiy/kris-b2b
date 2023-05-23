@@ -22,7 +22,7 @@ return new class extends Migration
         });
 
         DB::table('distributor_cookies')->insert([
-            ["distributor"=>"5"]
+            ["distributor"=>"distributor 5"]
         ]);
     }
 

@@ -65,11 +65,8 @@ class Distributor5 extends Base
     {
         $res = $this->curlGetBase($link, $cookie);
         $crawler = new Crawler($res);
-        var_dump("started 1 $link");
         $qty_block = $crawler->filter(".stock.instock");
-        var_dump("started 2 $link");
         $sku_block = $crawler->filter("#specs dd");
-        var_dump("started 3 $link");
 
         $qty = 0;
         $sku = 0;
@@ -84,7 +81,7 @@ class Distributor5 extends Base
 
     public function basePage()
     {
-        $cookies = DistributorCookies::where("distributor", 5)->first();
+        $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
 
         $res = "No cookie reading site was visited. Perhaps the algorithm has not reached this point";
         if (is_null($cookies->cookies)) {
@@ -139,7 +136,6 @@ class Distributor5 extends Base
                     return ["error" => true, "message" => "Error productPage " . $e->getMessage() . " " . $link];
                 }
             }
-
 
             $product_links = [];
             foreach ($categories_info as $category) {

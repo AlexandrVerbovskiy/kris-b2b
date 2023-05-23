@@ -35,11 +35,35 @@
     </div>
 
     <script>
+        const onSuccessStartedDistributor = (distributor) => {
+            const parent = document.querySelector(`[data-distributor='${distributor}']`);
+            const success = parent.querySelector(".process-success");
+            const loader = parent.querySelector(".process-loader");
+
+            if (!loader || !parent || !success) return;
+
+            loader.classList.add("d-none");
+            parent.querySelector(".action-block").remove();
+            success.classList.add("mx-4");
+            success.innerHTML = "Operation started!";
+        }
+
+        const onErrorStartedDistributor = (distributor, errorMess) => {
+            const parent = document.querySelector(`[data-distributor='${distributor}']`)
+            const error = parent.querySelector(".process-error");
+            const loader = parent.querySelector(".process-loader");
+
+            if (!loader || !error) return;
+            loader.classList.add("d-none");
+            error.innerHTML = errorMess;
+        }
+
         async function activateDistributor(distributor) {
             const parent = document.querySelector(`[data-distributor='${distributor}']`)
             const error = parent.querySelector(".process-error");
             const success = parent.querySelector(".process-success");
             const loader = parent.querySelector(".process-loader");
+            const distributorNumber = distributor.split(" ")[1];
             error.innerHTML = "";
             success.innerHTML = "";
 
@@ -53,20 +77,16 @@
                 dop = "?key=" + keyValue;
             }
 
-            distributor = distributor.replaceAll(" ", "");
+            const distributorName = distributor.replaceAll(" ", "");
             loader.classList.remove("d-none");
 
-            const baseUrl = "{{URL("/")}}/" + distributor + "-activate";
+            const baseUrl = "{{URL("/")}}/" + distributorName + "-activate";
             const finalUrl = dop ? baseUrl + dop : baseUrl;
 
             await myGet(finalUrl, data => {
-                loader.classList.add("d-none");
-                parent.querySelector(".action-block").remove();
-                success.classList.add("mx-4");
-                success.innerHTML = "Operation started!";
+                onSuccessStartedDistributor(distributor);
             }, errorMess => {
-                loader.classList.add("d-none");
-                error.innerHTML = errorMess;
+                onErrorStartedDistributor(distributor, errorMess);
             })
         }
     </script>

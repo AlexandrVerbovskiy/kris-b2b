@@ -55,9 +55,9 @@ class TriggerDistributor extends Command
         $res = $this->handleWrapper($distributor);
         var_dump($res);
         if (array_key_exists("error", $res) && $res["error"]) {
-            $this->sendDevTelegramMessage("Error! " . $distributor_name . ". Message: " . $res["message"] . ". Date: $date.");
+            $this->sendTelegramMessage("Error! " . $distributor_name . ". Message: " . $res["message"] . ". Date: $date.");
         }else{
-            $this->sendDevTelegramMessage("Successfully started! " . $distributor_name . ". Date: $date.");
+            $this->sendTelegramMessage("Successfully started! " . $distributor_name . ". Date: $date.");
         }
 
         return Command::SUCCESS;

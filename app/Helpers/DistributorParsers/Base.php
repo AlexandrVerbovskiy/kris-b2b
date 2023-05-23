@@ -5,6 +5,7 @@ namespace App\Helpers\DistributorParsers;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\RagicTrait;
+use App\Helpers\UtilsTrait;
 use App\Models\DistributorStatus;
 use App\Models\Option;
 use App\Models\Relation;
@@ -14,13 +15,9 @@ class Base
     use ApiKeyGenerateTrait;
     use RagicTrait;
     use FileWorksTrait;
+    use UtilsTrait;
 
     protected $userAgent = " Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";
-
-    protected function getOption($key)
-    {
-        return Option::where("key", $key)->first()->value;
-    }
 
     protected function getDistributorRelations($number)
     {

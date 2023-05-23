@@ -32,5 +32,7 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/distributor2-activate', 'Distributors@distributor2');
     Route::get('/distributor3-activate', 'Distributors@distributor3');
     Route::get('/distributor4-activate', 'Distributors@distributor4');
+    Route::get('/distributor5-activate', 'Distributors@distributor5');
+    Route::get('/get-distributor-status/{id}', 'Distributors@getDistributorStatus');
     //Route::get('/r143532r233245c232', 'MainController@truncateUsers');
 });
