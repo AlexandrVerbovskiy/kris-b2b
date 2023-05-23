@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\LoggerTrait;
 use App\Jobs\TestJob;
+use App\Models\DistributorCookies;
 use App\Models\DistributorName;
 use App\Models\DistributorStatus;
 use App\Models\Option;
@@ -58,6 +59,17 @@ class MainController extends Controller
         try {
             if (!Auth::user()) return $this->view('auth.login');
             $distributors = DistributorStatus::all();
+            $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
+
+            foreach ($distributors as $distributor) {
+                if ($distributor->distributor == "distributor 5") {
+                    if ($distributor->status == "upload" && !is_null($cookies->error)) {
+                        $distributor->message = $cookies->error;
+                        $distributor->status = "error";
+                    }
+                }
+            }
+
             return $this->view('admin', ['distributors' => $distributors, "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());

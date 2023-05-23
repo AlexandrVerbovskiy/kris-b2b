@@ -68,7 +68,7 @@ class TaskFillerJob implements ShouldQueue
         $jobs_to_send[count($jobs_to_send) - 1][count($elems) - 1]['last'] = true;
 
         foreach ($jobs_to_send as $jobs) {
-            Worker2Job::dispatch(["jobs" => $jobs])->onQueue("worker" . $distributor_data["distributor_number"]);
+            WorkerJob::dispatch(["jobs" => $jobs])->onQueue("worker" . $distributor_data["distributor_number"]);
         }
         var_dump("success", $this->distributor_data["distributor_number"]);
     }

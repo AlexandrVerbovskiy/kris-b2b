@@ -21,8 +21,14 @@ trait LoggerTrait
     private function sendTelegramMessage($mess)
     {
         $mess = urlencode($mess);
-        $this->baseSendTelegramMessage($this->dev_chat_id, "Test: ".$mess);
+        $this->baseSendTelegramMessage($this->dev_chat_id, $mess);
         $this->baseSendTelegramMessage($this->client_chat_id, $mess);
+    }
+
+    private function sendDevTelegramMessage($mess)
+    {
+        $mess = urlencode($mess);
+        $this->baseSendTelegramMessage($this->dev_chat_id, "Test: ".$mess);
     }
 
     private function logMessage($mess)

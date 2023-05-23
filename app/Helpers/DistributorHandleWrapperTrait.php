@@ -29,7 +29,7 @@ trait DistributorHandleWrapperTrait
             }
             DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "upload"]);
 
-            if(is_dir(storage_path('app/' . $distributor->distributor_path))) $this->deleteFilesFromFolders($distributor->distributor_path);
+            if (isset($distributor->distributor_path) && is_dir(storage_path('app/' . $distributor->distributor_path))) $this->deleteFilesFromFolders($distributor->distributor_path);
 
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
