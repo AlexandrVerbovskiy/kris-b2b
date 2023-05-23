@@ -140,7 +140,6 @@ class Distributor5 extends Base
             $product_links = [];
             foreach ($categories_info as $category) {
                 $count = $category["page_count"];
-                $count = 1;
                 $link = $category["link"];
                 for ($i = 1; $i <= $count; $i++) {
                     try {
@@ -149,7 +148,6 @@ class Distributor5 extends Base
                         return ["error" => true, "message" => "Error categoryPage " . $e->getMessage() . " " . $link . "page" . $i . ".html"];
                     }
                 }
-                break;
             }
 
             $products = [];
