@@ -94,6 +94,17 @@ class MainController extends Controller
         }
     }
 
+    public function newSettings(){
+        try {
+            return $this->view('new-settings', ['relations' => Relation::all(), 'options' => Option::get(), "distributors_names" => $this->getDistributorsNames()]);
+        } catch (\Exception $e) {
+            $this->logMessage($e->getMessage());
+            return abort(500);
+        } finally {
+            DB::disconnect('mysql');
+        }
+    }
+
     public function login()
     {
         return $this->view('auth.login');
