@@ -13,13 +13,14 @@ class Controller extends BaseController
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
     private $site_name = 'Navbar';
-    private $site_logo = 'https://tailwindui.com/img/logos/workflow-mark-indigo-500.svg';
 
     public function view($view = null, $data = [], $merge_data = [])
     {
+        $site_logo = asset('logo.png');
+
         $factory = app(ViewFactory::class);
 
-        $temp = ['site_name' => $this->site_name, 'site_logo' => $this->site_logo];
+        $temp = ['site_name' => $this->site_name, 'site_logo' => $site_logo];
         $data = array_merge($data, $temp);
 
         if (func_num_args() === 0) {
