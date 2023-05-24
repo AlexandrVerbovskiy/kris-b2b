@@ -24,8 +24,8 @@ class Distributor5Job implements ShouldQueue
     public function sendRes($res)
     {
         $date = date('Y-m-d H:i:s');
-        DistributorStatus::where("distributor", "distributor 5")->update(["status" => "unactive"]);
         if (array_key_exists("error", $res) && $res["error"]) {
+            DistributorStatus::where("distributor", "distributor 5")->update(["status" => "unactive"]);
             $this->sendTelegramMessage("Error! Distributor 5. Message: " . $res["message"] . ". Date: $date.");
         } else {
             $this->sendTelegramMessage("Successfully started! Distributor 5. Date: $date.");
