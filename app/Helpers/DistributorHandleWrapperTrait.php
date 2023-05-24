@@ -37,7 +37,7 @@ trait DistributorHandleWrapperTrait
                 return ["error" => true, "message" => $res["message"]];
             }
 
-            $res["data"]["distributor_name"] = $distributor_name;
+            $res["data"]["distributor_name"] = $distributor_name->name;
 
             DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->activeStatus]);
             TaskFillerJob::dispatch(["distributor_data" => $res["data"]])->onQueue("task-filler");

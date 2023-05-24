@@ -43,16 +43,17 @@ class Distributor5Job implements ShouldQueue
             $distributor_name = DistributorName::where("distributor", "distributor 5")->first();
             $unactive_distributors = DistributorStatus::where("distributor", "distributor 5")->where("status", "upload")->get();
             if (count($unactive_distributors) < 1) {
-                return $this->sendRes(["error" => true, "unshow" => true, "message" => "Can't activate distributor 5 now! Distributor was activated previously!"]);
+                return $this->sendRes(["error" => true, "unshow" => true, "message" => "First section Can't activate distributor 5 now! Distributor was activated previously!"]);
             }
 
             DistributorStatus::where("distributor", "distributor 5")->update(["status" => "active"]);
 
             $res = $distributor->handle();
+
             var_dump($res);
 
             if (array_key_exists("error", $res) && $res["error"]) {
-                return $this->sendRes(["error" => true, "message" => $res["message"]]);
+                return $this->sendRes(["error" => true, "message" => "Res section ".$res["message"]]);
             }
 
             $res["data"]["distributor_name"] = $distributor_name->name;
@@ -87,13 +88,12 @@ class Distributor5Job implements ShouldQueue
             $jobs_to_send[count($jobs_to_send) - 1][count($elems) - 1]['last'] = true;
 
             foreach ($jobs_to_send as $jobs) {
-                WorkerJob::dispatch(["jobs" => $jobs])->onQueue("worker" . $distributor_data["distributor_number"]);
+                WorkerJob::dispatch(["jobs" => $jobs])->onQueue("worker5");
             }
-
-
             return $this->sendRes(["error" => false]);
         } catch (\Exception $e) {
-            return $this->sendRes(["error" => true, "message" => $e->getMessage()]);
+            var_dump($e);
+            return $this->sendRes(["error" => true, "message" => "Unpredictable ".$e->getMessage()]);
         } finally {
             DB::disconnect('mysql');
         }
