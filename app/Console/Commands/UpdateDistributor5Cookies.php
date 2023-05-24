@@ -40,6 +40,8 @@ class UpdateDistributor5Cookies extends Command
         var_dump("start");
         DistributorCookies::where("distributor", "distributor 5")->update(["error" => null, "cookies" => null]);
 
+        //'export', 'OPENSSL_CONF=/etc/ssl',
+
         $process = new Process(['phantomjs', '/var/www/vhosts/itequipmenthub.com/phantom-scripts/shop.js', $login, $password, $site_url]);
         $process->run();
 
@@ -67,11 +69,11 @@ class UpdateDistributor5Cookies extends Command
             DistributorCookies::where("distributor", "distributor 5")->update(["cookies" => $cookies]);
             $res_validate_cookie = (new Distributor5())->basePage();
 
-            if(array_key_exists("error", $res_validate_cookie) && $res_validate_cookie["error"]){
+            if (array_key_exists("error", $res_validate_cookie) && $res_validate_cookie["error"]) {
                 $error = $res_validate_cookie["message"];
                 DistributorCookies::where("distributor", "distributor 5")->update(["cookies" => null]);
                 var_dump($res_validate_cookie);
-            }else{
+            } else {
                 var_dump("success used cookies");
             }
         }
