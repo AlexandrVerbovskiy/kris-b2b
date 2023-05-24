@@ -84,6 +84,7 @@ class Distributor5 extends Base
         $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
 
         $res = "No cookie reading site was visited. Perhaps the algorithm has not reached this point";
+        
         if (is_null($cookies->cookies)) {
             $res = $cookies->error ?? $res;
             return ["error" => true, "message" => $res];

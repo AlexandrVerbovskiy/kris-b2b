@@ -2,16 +2,19 @@ var page = require('webpage').create();
 var system = require('system');
 var args = system.args;
 
+
 var login = args[1];
 var password = args[2];
 var site = args[3];
 
 console.log(login)
+console.log('info@yotstore.com')
 console.log(password)
+console.log('@a*jcS*4#59Yf')
 console.log(site)
 
-//var login = 'info@yotstore.com'
-//var password = '@a*jcS*4#59Yf';
+/*var login = 'info@yotstore.com'
+var password = '@a*jcS*4#59Yf';*/
 page.viewportSize = {width: 1920, height: 1080};
 
 function generateError(error) {
@@ -28,15 +31,15 @@ function openPage() {
         console.log(status);
 
         page.onLoadFinished = function (status) {
-            var signPage = page.evaluate(function () {
+            /*var signPage = page.evaluate(function () {
                 // Перевіряємо наявність елемента за його селектором
                 return document.querySelector('input[type=email][name=email]') !== null;
             });
 
             if (signPage) return generateError("The login or password is not correct for site " + site);
-
+*/
             const cookies = [];
-            page.render('1.png');
+            page.render('/var/www/vhosts/itequipmenthub.com/2.png');
             for (var i = 0; i < page.cookies.length; i++) {
                 if (page.cookies[i]["name"] != "session_id") continue;
                 const res = {
@@ -48,6 +51,8 @@ function openPage() {
 
             const json = JSON.stringify(cookies);
             console.log("<result>" + json + "</result>");
+
+            console.log("done");
 
             phantom.exit();
         };

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Helpers\DistributorParsers\Distributor5;
 use App\Helpers\UtilsTrait;
 use App\Models\DistributorCookies;
 use Illuminate\Console\Command;
@@ -36,16 +37,17 @@ class UpdateDistributor5Cookies extends Command
         $login = $this->getOption('distributor 5 email');
         $password = $this->getOption('distributor 5 password');
         $site_url = $this->getOption('distributor 5 link');
-
+        var_dump("start");
         DistributorCookies::where("distributor", "distributor 5")->update(["error" => null, "cookies" => null]);
 
-        $process = new Process(['phantom/phantomjs', 'phantom/shop.js', $login, $password, $site_url]);
+        $process = new Process(['phantomjs', '/var/www/vhosts/itequipmenthub.com/phantom-scripts/shop.js', $login, $password, $site_url]);
         $process->run();
 
         $error = null;
         $cookies = null;
         if ($process->isSuccessful()) {
             $log = $process->getOutput();
+            var_dump($log);
 
             if (str_contains($log, "<error>")) {
                 $pattern = '/<error>(.*?)<\/error>/s';
@@ -58,11 +60,23 @@ class UpdateDistributor5Cookies extends Command
             DistributorCookies::where("distributor", "distributor 5")->update(["error" => null, "cookies" => null]);
         } else {
             $error = $process->getErrorOutput();
+            var_dump($error);
+        }
+
+        if ($cookies) {
+            DistributorCookies::where("distributor", "distributor 5")->update(["cookies" => $cookies]);
+            $res_validate_cookie = (new Distributor5())->basePage();
+
+            if(array_key_exists("error", $res_validate_cookie) && $res_validate_cookie["error"]){
+                $error = $res_validate_cookie["message"];
+                DistributorCookies::where("distributor", "distributor 5")->update(["cookies" => null]);
+                var_dump($res_validate_cookie);
+            }else{
+                var_dump("success used cookies");
+            }
         }
 
         if ($error) DistributorCookies::where("distributor", "distributor 5")->update(["error" => $error]);
-        if ($cookies) DistributorCookies::where("distributor", "distributor 5")->update(["cookies" => $cookies]);
-
         return Command::SUCCESS;
     }
 }
