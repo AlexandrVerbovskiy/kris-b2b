@@ -20,6 +20,7 @@ Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function (
 Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(function () {
     Route::get('/logout', 'AuthController@postSignout');
     Route::get('/settings', 'MainController@settings');
+    Route::get('/new-settings', 'MainController@newSettings');
     Route::get('/generate-api-key', 'MainController@regenerateApiKey');
     Route::post('/save-option', 'MainController@changeOption');
     Route::post('/save-distributor-name', 'MainController@changeDistributorName');

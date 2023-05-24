@@ -39,7 +39,7 @@ function openPage() {
             if (signPage) return generateError("The login or password is not correct for site " + site);
 */
             const cookies = [];
-            page.render('/var/www/vhosts/itequipmenthub.com/2.png');
+            //page.render('/var/www/vhosts/itequipmenthub.com/2.png');
             for (var i = 0; i < page.cookies.length; i++) {
                 if (page.cookies[i]["name"] != "session_id") continue;
                 const res = {
