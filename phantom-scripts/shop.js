@@ -38,22 +38,22 @@ function openPage() {
 
             if (signPage) return generateError("The login or password is not correct for site " + site);
 */
-            const cookies = [];
-            page.render('/var/www/vhosts/itequipmenthub.com/2.png');
-            for (var i = 0; i < page.cookies.length; i++) {
-                if (page.cookies[i]["name"] != "session_id") continue;
-                const res = {
-                    name: page.cookies[i]["name"],
-                    value: page.cookies[i]["value"]
-                }
-                cookies.push(res);
-            }
-
-            const json = JSON.stringify(cookies);
-            console.log("<result>" + json + "</result>");
-
-            console.log("done");
             setTimeout(function(){
+                const cookies = [];
+                page.render('/var/www/vhosts/itequipmenthub.com/2.png');
+                for (var i = 0; i < page.cookies.length; i++) {
+                    if (page.cookies[i]["name"] != "session_id") continue;
+                    const res = {
+                        name: page.cookies[i]["name"],
+                        value: page.cookies[i]["value"]
+                    }
+                    cookies.push(res);
+                }
+
+                const json = JSON.stringify(cookies);
+                console.log("<result>" + json + "</result>");
+
+                console.log("done");
                 phantom.exit();
             }, 1000);
         };
