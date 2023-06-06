@@ -69,13 +69,15 @@ class Distributor5 extends Base
         $sku_block = $crawler->filter("#specs dd");
 
         $qty = 0;
-        $sku = 0;
+        $sku = "";
 
         if ($qty_block->count() > 0) {
             $qty_info = $qty_block->text();
             if (strtolower($qty_info) != "backorder") $qty = explode(" ", $qty_info)[0];
         }
         if ($sku_block->count() > 0) $sku = $sku_block->text();
+        $sku = str_replace("FCCBV-", "", $sku);
+        $sku = str_replace("fccbv-", "", $sku);
         return ["sku" => $sku, "qty" => $qty];
     }
 
@@ -84,7 +86,7 @@ class Distributor5 extends Base
         $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
 
         $res = "No cookie reading site was visited. Perhaps the algorithm has not reached this point";
-        
+
         if (is_null($cookies->cookies)) {
             $res = $cookies->error ?? $res;
             return ["error" => true, "message" => $res];
@@ -115,23 +117,16 @@ class Distributor5 extends Base
         ini_set('memory_limit', '1024M');
 
         try {
-            var_dump("d1");
             $base_info = $this->startFunction();
             if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
-            var_dump("d2");
 
-            $date = date('Y-m-d H:i:s');
             $base_page_res = $this->basePage();
-            var_dump("d3");
-
             if (array_key_exists("error", $base_page_res)) {
                 return $base_page_res;
             }
-            var_dump("d4");
 
             $links = $base_page_res["links"];
             $cookies = $base_page_res["cookies"];
-            var_dump("d5");
 
             $categories_info = [];
             foreach ($links as $link) {
@@ -142,10 +137,10 @@ class Distributor5 extends Base
                     return ["error" => true, "message" => "Error productPage " . $e->getMessage() . " " . $link];
                 }
             }
-            var_dump("d6");
 
             $product_links = [];
             foreach ($categories_info as $category) {
+                if ($category["link"] != "https://shop.frontierbv.nl/poynting-antennas/") continue;
                 $count = $category["page_count"];
                 $link = $category["link"];
                 for ($i = 1; $i <= $count; $i++) {
@@ -167,6 +162,7 @@ class Distributor5 extends Base
                     return ["error" => true, "message" => "Error productPage " . $e->getMessage() . " " . $link];
                 }
             }
+
             var_dump("d8");
 
             $res = $this->fileKeysToDbKeys($products, $base_info['relations'], $base_info);
