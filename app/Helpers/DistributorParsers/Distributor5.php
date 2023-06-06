@@ -140,7 +140,7 @@ class Distributor5 extends Base
 
             $product_links = [];
             foreach ($categories_info as $category) {
-                if ($category["link"] != "https://shop.frontierbv.nl/poynting-antennas/") continue;
+                //if ($category["link"] != "https://shop.frontierbv.nl/poynting-antennas/") continue;
                 $count = $category["page_count"];
                 $link = $category["link"];
                 for ($i = 1; $i <= $count; $i++) {
@@ -151,7 +151,6 @@ class Distributor5 extends Base
                     }
                 }
             }
-            var_dump("d7");
 
             $products = [];
             foreach ($product_links as $link) {
@@ -162,8 +161,6 @@ class Distributor5 extends Base
                     return ["error" => true, "message" => "Error productPage " . $e->getMessage() . " " . $link];
                 }
             }
-
-            var_dump("d8");
 
             $res = $this->fileKeysToDbKeys($products, $base_info['relations'], $base_info);
             return ["error" => false, "data" => $res];
