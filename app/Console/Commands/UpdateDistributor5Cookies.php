@@ -43,6 +43,7 @@ class UpdateDistributor5Cookies extends Command
         //'export', 'OPENSSL_CONF=/etc/ssl',
 
         $process = new Process(['phantomjs', '/var/www/vhosts/itequipmenthub.com/phantom-scripts/shop.js', $login, $password, $site_url]);
+        //$process = new Process(['phantom/phantomjs', 'phantom-scripts/shop.js', $login, $password, $site_url]);
         $process->run();
 
         $error = null;
