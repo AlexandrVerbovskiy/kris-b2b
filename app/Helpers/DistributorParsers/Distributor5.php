@@ -8,6 +8,7 @@ use App\Helpers\DistributorHandleWrapperTrait;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Helpers\RagicTrait;
+use App\Jobs\WorkerJob;
 use App\Models\DistributorCookies;
 use Symfony\Component\DomCrawler\Crawler;
 
@@ -24,6 +25,7 @@ class Distributor5 extends Base
 
     public function categoryLinks($data)
     {
+        //$names = ["Poynting Antennas"];
         $names = ["Peplink routers", "Peplink antennas", "Poynting Antennas"];
         $crawler = new Crawler($data);
         $hrefs = [];
@@ -73,7 +75,11 @@ class Distributor5 extends Base
 
         if ($qty_block->count() > 0) {
             $qty_info = $qty_block->text();
-            if (strtolower($qty_info) != "backorder") $qty = explode(" ", $qty_info)[0];
+            $qty_info = trim($qty_info);
+
+            if (strtolower($qty_info) != "backorder") {
+                $qty = explode(" ", $qty_info)[0];
+            }
         }
         if ($sku_block->count() > 0) $sku = $sku_block->text();
         $sku = str_replace("FCCBV-", "", $sku);
@@ -151,7 +157,7 @@ class Distributor5 extends Base
                     }
                 }
             }
-
+            
             $products = [];
             foreach ($product_links as $link) {
                 try {
@@ -162,6 +168,8 @@ class Distributor5 extends Base
                 }
             }
 
+            /*$product = $this->productPage("https://shop.frontierbv.nl/acw-652.html", $cookies);
+            $products = [['sku' => $product['sku'], 'qty' => $product['qty']]];*/
             $res = $this->fileKeysToDbKeys($products, $base_info['relations'], $base_info);
             return ["error" => false, "data" => $res];
         } catch (\Exception $e) {

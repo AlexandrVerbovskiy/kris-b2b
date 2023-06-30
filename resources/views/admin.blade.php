@@ -22,6 +22,10 @@
                         </button>
                     </div>
 
+                    @if(isset($distributor["updated_at"]))
+                        <div class="last-update-date text-black-600">{{$distributor["updated_at"]}}</div>
+                    @endif
+
                     <div class="process-error text-red-600"></div>
                     <div class="process-success text-green-600"></div>
                     <div class="process-loader text-black-600 d-none">Processing...</div>

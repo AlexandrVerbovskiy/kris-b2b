@@ -73,14 +73,18 @@ trait RagicTrait
         return $this->curlGet($url);
     }*/
 
-    private function getTableByUserTable($user_name, $tab_name, $sub_table_name, $api_key)
+    private function getTableByUserTable($user_name, $tab_name, $sub_table_name, $api_key, $repeated = false)
     {
+        $onError = fn($message)=> $repeated? ["error" => true, "message" => $message] : $this->getTableByUserTable($user_name, $tab_name, $sub_table_name, $api_key, true);
+
         $url = "https://eu3.ragic.com/$user_name?api&APIKey=$api_key";
         $data = $this->curlGet($url);
-        if (!$data) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again"];
+        if (!$data) return $onError("Something went wrong! Refresh the page and try again! Error 1");
+
         $data = json_decode($data, true);
 
-        if (!$data[$user_name] || !array_key_exists('children', $data[$user_name])) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again"];
+        if (!$data[$user_name] || !array_key_exists('children', $data[$user_name]))
+            return $onError("Something went wrong! Refresh the page and try again! Error 2");
 
         $finded_tab_key = null;
         foreach ($data[$user_name]['children'] as $key => $elem) {
@@ -89,11 +93,12 @@ trait RagicTrait
             }
         }
 
-        if (!$finded_tab_key) return ["error" => true, "message" => "API key is not valid. Check whether the account data is correct, if so, wait a bit, or enter a new key manually"];
+        if (!$finded_tab_key)
+            return $onError("API key is not valid. Check whether the account data is correct, if so, wait a bit, or enter a new key manually");
 
         $tab = $data[$user_name]['children'][$finded_tab_key];
 
-        if (!$tab || !array_key_exists('children', $tab)) return ["error" => true, "message" => "Something went wrong! Refresh the page and try again! Error 3"];
+        if (!$tab || !array_key_exists('children', $tab)) return $onError("Something went wrong! Refresh the page and try again! Error 3");
 
         $finded_table_key = null;
         $finded_table_type = null;

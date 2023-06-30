@@ -10,7 +10,7 @@
 
 @section('content')
     <a href="#" class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
-        <img class="w-8 h-8 mr-2" src="{{$site_logo}}" alt="logo"> {{$site_name}}
+        <img class="h-8 mr-2" src="{{$site_logo}}" alt="logo"> {{$site_name}}
     </a>
     <div
         class="w-full bg-white rounded-lg shadow">
