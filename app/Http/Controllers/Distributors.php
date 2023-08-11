@@ -2,57 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Console\Kernel;
+use App\Helpers\DistributorHandleWrapperTrait;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
 use App\Helpers\DistributorParsers\Distributor3;
 use App\Helpers\DistributorParsers\Distributor4;
-use App\Helpers\FileWorksTrait;
+use App\Helpers\DistributorParsers\Distributor5;
 use App\Helpers\LoggerTrait;
+use App\Jobs\Distributor5Job;
+use App\Models\DistributorCookies;
 use App\Models\DistributorStatus;
-use App\Helpers\ApiKeyGenerateTrait;
-use App\Helpers\RagicTrait;
-use Illuminate\Support\Facades\DB;
-
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class Distributors
 {
-    private static $activeStatus = "active";
-    private static $unactiveStatus = "unactive";
-    private static $uploadingStatus = "upload";
-    private $userAgent = " Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";
-
-    use ApiKeyGenerateTrait;
-    use RagicTrait;
-    use FileWorksTrait;
     use LoggerTrait;
+    use DistributorHandleWrapperTrait;
 
-    private function showError($message)
+    protected $artisan;
+
+    public function __construct(Kernel $artisan)
     {
-        return json_encode(["error" => true, "message" => $message]);
+        $this->artisan = $artisan;
     }
 
-    private function canActivate()
+    private function baseDistributor($distributor)
     {
-        $distributor = DistributorStatus::whereNot("status", "unactive")->get();
-        if (count($distributor) > 0) return false;
-        return true;
-    }
-
-    private function baseDistributor($distributor){
         ini_set('memory_limit', '1024M');
-        try {
-            $res = $distributor->handle();
-            if (array_key_exists("error", $res) && $res["error"]) {
-                return $this->showError($res["message"]);
-            } else {
-                return json_encode($res);
-            }
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
-            return $this->showError($e->getMessage());
-        } finally {
-            DB::disconnect('mysql');
-        }
+        $res = $this->handleWrapper($distributor);
+        if (array_key_exists("error", $res) && $res["error"]) return json_encode(["error" => true, "message" => $res["message"]]);
+        return json_encode($res);
     }
 
     public function distributor1()
@@ -68,25 +49,26 @@ class Distributors
     public function distributor3()
     {
         ini_set('memory_limit', '1024M');
-        try {
-            $key = $_GET['key'];
-            $distributor3 = new Distributor3();
-            $res = $distributor3->handle($key);
-            if (array_key_exists("error", $res) && $res["error"]) {
-                return $this->showError($res["message"]);
-            } else {
-                return json_encode($res);
-            }
-        } catch (\Exception $e) {
-            $this->logMessage($e->getMessage());
-            return $this->showError($e->getMessage());
-        } finally {
-            DB::disconnect('mysql');
-        }
+        return $this->baseDistributor(new Distributor3($_GET['key']));
     }
 
     public function distributor4()
     {
         return $this->baseDistributor(new Distributor4());
+    }
+
+    public function distributor5()
+    {
+        $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
+        if (!is_null($cookies->error)) return json_encode(["error" => true, "message" => $cookies->error]);
+
+        $distributor = new Distributor5();
+        $res_test = $distributor->basePage();
+        if(array_key_exists("error", $res_test) && $res_test["error"]) return json_encode($res_test);
+
+        DistributorStatus::where("distributor", "distributor 5")->update(["status" => "upload"]);
+
+        Distributor5Job::dispatch()->onQueue("distributor");
+        return json_encode(["error" => false, "data" => []]);
     }
 }

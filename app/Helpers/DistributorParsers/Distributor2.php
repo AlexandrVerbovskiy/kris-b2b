@@ -10,8 +10,8 @@ use Symfony\Component\DomCrawler\Crawler;
 
 class Distributor2 extends Base
 {
-    protected $distributor_number = 2;
-    protected $distributor_path = "public/distributor2";
+    public $distributor_number = 2;
+    public $distributor_path = "public/distributor2";
 
     //отримуємо токен та куки для логіну на сайт
     private function getToken($client, $cookieJar)
@@ -63,13 +63,37 @@ class Distributor2 extends Base
         $info_from_files = $this->readCsv($file_path);
         $this->deleteFile($file_path, true);
 
-        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
-            ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
-                "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
-        );
-
-        $this->saveCsv($info_from_files, $this->distributor_path . "/index");
+        $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
+        //$this->saveCsv($info_from_files["body"], $this->distributor_path . "/index");
         return $info_from_files;
+    }
+
+    public function generateArrayFromFileBody($body)
+    {
+        $body = str_replace("\xEF\xBB\xBF", "", $body);
+        $res = [];
+        $rows = explode("\n", $body);
+
+        if (count($rows) < 1) return [];
+
+        $headers = [];
+        foreach ($rows as $i => $row) {
+            $new_array = [];
+            if ($i == 0) {
+                foreach (explode('";"', $row) as $header) {
+                    $headers[] = str_replace('"', '', $header);
+                }
+            } else {
+                foreach (explode('";"', $row) as $j => $elem) {
+                    $elem = str_replace('"', '', $elem);
+                    $elem = str_replace("\n", '', $elem);
+                    $new_array[$headers[$j]] = $elem;
+                }
+                if (count($new_array) == count($headers)) $res[] = $new_array;
+            }
+        }
+
+        return $res;
     }
 
     public function handle()
@@ -102,18 +126,12 @@ class Distributor2 extends Base
             ];
 
             $res2 = $this->getFileInfo($client, $cookieJar, $link, $arr);
-            if ($res2["error"]) return $res2;
-            $directory_path = storage_path("app/" . $this->distributor_path);
-            $file_path = $directory_path . "/index.csv";
-            if (!file_exists($directory_path)) mkdir($directory_path, 0777, true);
-            File::append($file_path, $res2['data']);
+            $info_from_files = $this->generateArrayFromFileBody($res2["data"]);
+            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
 
-            $info_from_files = $this->convertFile($file_path, $base_info);
-            return ["error" => false, "data" => ['started' => true, "data" => $info_from_files[0], "size" => memory_get_usage()]];
+            return ["error" => false, "data" => $info_from_files];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
-        } finally {
-            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

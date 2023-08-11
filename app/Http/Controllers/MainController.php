@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\LoggerTrait;
 use App\Jobs\TestJob;
+use App\Models\DistributorCookies;
 use App\Models\DistributorName;
 use App\Models\DistributorStatus;
 use App\Models\Option;
@@ -13,6 +14,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class MainController extends Controller
 {
@@ -58,14 +60,16 @@ class MainController extends Controller
         try {
             if (!Auth::user()) return $this->view('auth.login');
             $distributors = DistributorStatus::all();
+            $cookies = DistributorCookies::where("distributor", "distributor 5")->first();
+
             foreach ($distributors as $distributor) {
-                if ($distributor->status != "upload") {
-                    $distributor_name = str_replace(" ", "", $distributor->distributor);
-                    $file_path = storage_path("app/public/$distributor_name/index.csv");
-                    if (file_exists($file_path)) $distributor->status = "active";
+                if ($distributor->distributor == "distributor 5") {
+                    if ($distributor->status == "upload" && !is_null($cookies->error)) {
+                        $distributor->message = $cookies->error;
+                        $distributor->status = "error";
+                    }
                 }
             }
-
 
             return $this->view('admin', ['distributors' => $distributors, "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
@@ -76,13 +80,9 @@ class MainController extends Controller
         }
     }
 
-    public function settings()
-    {
-        $options = Option::orderByRaw("CASE WHEN `key` LIKE '%ragic%' THEN 2 ELSE 1 END")->get();
-
+    public function settings(){
         try {
-            //return $this->view('settings', ['options'=>Option::all(), 'relations' => Relation::all(), 'structure_fields'=>StructureField::all()]);
-            return $this->view('settings', ['relations' => Relation::all(), 'options' => $options, "distributors_names" => $this->getDistributorsNames()]);
+            return $this->view('settings', ['relations' => Relation::all(), 'options' => Option::get(), "distributors_names" => $this->getDistributorsNames()]);
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
             return abort(500);

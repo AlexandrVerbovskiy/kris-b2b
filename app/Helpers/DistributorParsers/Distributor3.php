@@ -14,8 +14,13 @@ class Distributor3 extends Base
 {
     use FileWorksTrait;
 
-    protected $distributor_number = 3;
-    protected $distributor_path = "public/distributor3";
+    public $distributor_number = 3;
+    public $distributor_path = "public/distributor3";
+    protected $key = null;
+    public function __construct($key)
+    {
+        $this->key = $key;
+    }
 
     private function basePage($client, $cookieJar, $link)
     {
@@ -219,8 +224,9 @@ class Distributor3 extends Base
         return ["error" => false, "path" => $res6['path']];
     }
 
-    public function handle($key)
+    public function handle()
     {
+        $key = $this->key;
         try {
             $base_info = $this->startFunction();
             if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
@@ -233,20 +239,10 @@ class Distributor3 extends Base
             $this->parseZip($destination, $path);
 
             $info_from_files = $this->readText();
-
-            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'],
-                ["user_name" => $base_info['user_name'], "tab_key" => $base_info['tab_key'],
-                    "table_key" => $base_info['table_key'], "table_name" => $base_info['table_name']]
-            );
-
-            if (count($info_from_files) < 1) return ["error" => false, "data" => $base_info['relations']];
-
-            $this->saveCsv($info_from_files, $destination . "/index.csv", true);
-            return ["error" => false, "data" => ['started' => true, "data" => "done", "size" => memory_get_usage()]];
+            $info_from_files = $this->fileKeysToDbKeys($info_from_files, $base_info['relations'], $base_info);
+            return ["error" => false, "data" => $info_from_files];
         } catch (\Exception $e) {
             return ["error" => true, "message" => $e->getMessage()];
-        } finally {
-            $this->changeDistributorStatus(self::$unactiveStatus);
         }
     }
 }

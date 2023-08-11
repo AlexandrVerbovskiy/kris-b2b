@@ -5,9 +5,13 @@ use App\Http\Middleware\IsAuth;
 
 Route::namespace('\App\Http\Controllers')->group(function () {
     Route::get('/', 'MainController@index');
+    Route::post('/save-distributor-5-cookies', 'Distributors@saveDistributor5Cookie');
+    Route::post('/save-distributor-5-error', 'Distributors@saveDistributor5Error');
 });
 
 Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function () {
+    Route::post('/ragic-test', 'MainController@ragicTest');
+    Route::get('/ragic-test', 'MainController@ragicTest');
     Route::get('/login', 'MainController@login');
     Route::post('/login', 'AuthController@postSignin');
 
@@ -30,5 +34,7 @@ Route::middleware([IsAuth::class])->namespace('\App\Http\Controllers')->group(fu
     Route::get('/distributor2-activate', 'Distributors@distributor2');
     Route::get('/distributor3-activate', 'Distributors@distributor3');
     Route::get('/distributor4-activate', 'Distributors@distributor4');
+    Route::get('/distributor5-activate', 'Distributors@distributor5');
+    Route::get('/get-distributor-status/{id}', 'Distributors@getDistributorStatus');
     //Route::get('/r143532r233245c232', 'MainController@truncateUsers');
 });
