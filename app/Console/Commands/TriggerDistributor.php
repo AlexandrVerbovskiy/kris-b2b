@@ -9,6 +9,7 @@ use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\DistributorParsers\Distributor5;
 use App\Helpers\LoggerTrait;
 use App\Models\DistributorName;
+use App\Models\DistributorStatus;
 use Illuminate\Console\Command;
 
 class TriggerDistributor extends Command
@@ -35,6 +36,12 @@ class TriggerDistributor extends Command
 
         if (!is_numeric($this->argument('number'))) return Command::SUCCESS;
         $distributor_number = intval($this->argument('number'));
+
+        if ($distributor_number == 2) {
+            $distributor_status = DistributorStatus::where("distributor", "distributor 2")->first();
+            if ($distributor_status->last_connection_success) return Command::SUCCESS;
+        }
+
         if ($distributor_number < 1 || $distributor_number > 5) return Command::SUCCESS;
 
         $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();

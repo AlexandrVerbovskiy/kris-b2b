@@ -10,6 +10,8 @@ Route::namespace('\App\Http\Controllers')->group(function () {
 });
 
 Route::middleware('guest')->namespace('\App\Http\Controllers')->group(function () {
+    Route::post('/ragic-test', 'MainController@ragicTest');
+    Route::get('/ragic-test', 'MainController@ragicTest');
     Route::get('/login', 'MainController@login');
     Route::post('/login', 'AuthController@postSignin');
 

@@ -15,6 +15,7 @@ class Test extends Command
     use ApiKeyGenerateTrait;
     use RagicTrait;
     use FileWorksTrait;
+
     protected $signature = 'command:test';
     protected $description = 'Command test';
 

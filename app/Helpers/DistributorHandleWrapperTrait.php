@@ -33,18 +33,18 @@ trait DistributorHandleWrapperTrait
 
             $res = $distributor->handle();
             if (array_key_exists("error", $res) && $res["error"]) {
-                DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus]);
+                DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus, "last_connection_success"=>false]);
                 return ["error" => true, "message" => $res["message"]];
             }
 
             $res["data"]["distributor_name"] = $distributor_name->name;
 
-            DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->activeStatus]);
+            DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->activeStatus, "last_connection_success"=>true]);
             TaskFillerJob::dispatch(["distributor_data" => $res["data"]])->onQueue("task-filler");
             return ["error" => false];
         } catch (\Exception $e) {
             $this->logMessage($e->getMessage());
-            DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus]);
+            DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus, "last_connection_success"=>false]);
             return ["error" => true, "message" => $e->getMessage()];
         } finally {
             DB::disconnect('mysql');

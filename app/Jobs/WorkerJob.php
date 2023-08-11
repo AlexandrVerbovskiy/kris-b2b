@@ -45,19 +45,24 @@ class WorkerJob implements ShouldQueue
                 $rows = $this->getRowByWhere($user_name, $tab_key, $table_key, $api_key, $where);
 
                 $rows = json_decode($rows, true);
-                $rows_ids = array_keys($rows);
-
-                if ($last) {
+                if (!$rows || $last) {
                     $date = date('Y-m-d H:i:s');
                     DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "unactive"]);
                     $this->sendTelegramMessage("Successfully saved! " . $distributor_name . ". Date: $date.");
                 }
 
+                if(!$rows) {
+                    $this->sendDevTelegramMessage("ALARM DISTRIBUTOR $distributor_number HASN'T ROWS FOR TRIGGER JOB ACTION");
+                    return;
+                }
+
+                $rows_ids = array_keys($rows);
                 if (count($rows_ids) < 1) {
                     var_dump("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
                     $this->logMessage("elems with actual sku " . $body[$sku_id] . " wasn't find! Can be problems with key");
                     continue;
                 }
+
                 var_dump($rows_ids);
                 $first_id = min($rows_ids);
                 $this->updateData($user_name, $tab_key, $table_key, $first_id, $api_key, $body);
