@@ -27,7 +27,16 @@ class Test extends Command
 
     public function handle()
     {
-        $distributor = new Distributor1();
+        $api_key = $this->getOption("ragic api key");
+        $user_name = $this->getOption("ragic user name");
+        $tab_name = $this->getOption("ragic tab name");
+        $table_name = $this->getOption("ragic table name");
+
+        $tab_info = $this->getTableByUserTable($user_name, $tab_name, $table_name, $api_key);
+
+        $res = $this->getRowByWhere($user_name, $tab_info["tab_key"], $tab_info["table_key"], $api_key, "2000211,eq,Y148305");
+        var_dump($res);
+
         return Command::SUCCESS;
     }
 }
