@@ -19,7 +19,7 @@ class ResetDistributorStatuses extends Command
             ->update(["status"=> "unactive"]);
 
         var_dump(DistributorStatus::where('updated_at', '>', Carbon::now()->subDays(1))
-            ->where(["status" => "active"])->get()->pluck("id"));
+            ->where(["status" => "active"])->toSql());
 
         return Command::SUCCESS;
     }
