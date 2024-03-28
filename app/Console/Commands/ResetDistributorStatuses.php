@@ -27,7 +27,7 @@ class ResetDistributorStatuses extends Command
             $names = [];
 
             foreach ($bugged_distributors as $bugged_distributor) {
-                $names = $bugged_distributor->distributor;
+                $names[] = $bugged_distributor->distributor;
             }
 
             $names = implode(", ", $names);
