@@ -2,20 +2,32 @@
 
 namespace App\Console\Commands;
 
+use App\Helpers\LoggerTrait;
 use App\Models\DistributorStatus;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class ResetDistributorStatuses extends Command
 {
+    use LoggerTrait;
     protected $signature = 'command:reset-statuses';
     protected $description = 'Command test';
 
     public function handle()
     {
-        //DistributorStatus::where("distributor", "distributor 2")->update(["last_connection_success"=>false]);
-        DistributorStatus::where('updated_at', '<', Carbon::now()->subDays(1))
-            ->update(["status" => "unactive"]);
+        $bugged_distributors = DistributorStatus::where('updated_at', '<', Carbon::now()->subDays(1))
+            ->where(["status" => "active"])
+            ->get();
+
+        if(count($bugged_distributors)){
+            DistributorStatus::where('updated_at', '<', Carbon::now()->subDays(1))
+                ->where(["status" => "active"])
+                ->update(["status" => "unactive"]);
+            $names = array_map(fn($d)=>$d->id, $bugged_distributors);
+            $names = implode(", ", $names);
+
+            $this->sendDevTelegramMessage("Distributors $names was bugged. Now they status deactivated");
+        }
 
         return Command::SUCCESS;
     }
