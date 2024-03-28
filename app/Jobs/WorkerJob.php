@@ -51,7 +51,7 @@ class WorkerJob implements ShouldQueue
                     $this->sendTelegramMessage("Successfully saved! " . $distributor_name . ". Date: $date.");
                 }
 
-                if (!$rows) return;
+                if (!$rows) continue;
 
                 $rows_ids = array_keys($rows);
                 if (count($rows_ids) < 1) {
