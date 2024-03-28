@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 class ResetDistributorStatuses extends Command
 {
     use LoggerTrait;
+
     protected $signature = 'command:reset-statuses';
     protected $description = 'Command test';
 
@@ -19,11 +20,16 @@ class ResetDistributorStatuses extends Command
             ->where(["status" => "active"])
             ->get();
 
-        if(count($bugged_distributors)){
+        if (count($bugged_distributors)) {
             DistributorStatus::where('updated_at', '<', Carbon::now()->subDays(1))
                 ->where(["status" => "active"])
                 ->update(["status" => "unactive"]);
-            $names = array_map(fn($d)=>$d->id, $bugged_distributors);
+            $names = [];
+
+            foreach ($bugged_distributors as $bugged_distributor) {
+                $names = $bugged_distributor->distributor;
+            }
+
             $names = implode(", ", $names);
 
             $this->sendDevTelegramMessage("Distributors $names was bugged. Now they status deactivated");
