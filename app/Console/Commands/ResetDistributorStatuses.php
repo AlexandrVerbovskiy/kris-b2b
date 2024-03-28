@@ -15,10 +15,10 @@ class ResetDistributorStatuses extends Command
     {
         //DistributorStatus::where("distributor", "distributor 2")->update(["last_connection_success"=>false]);
         DistributorStatus::where('updated_at', '>', Carbon::now()->subDays(1))
-            ->where(["status" => "active"])
+            ->whereDate(["status" => "active"])
             ->update(["status"=> "unactive"]);
 
-        var_dump(DistributorStatus::where('updated_at', '>', Carbon::now()->subDays(1))
+        var_dump(DistributorStatus::whereDate('updated_at', '>', Carbon::now()->subDays(1))
             ->where(["status" => "active"])->toSql(), Carbon::now()->subDays(1), "active");
 
         return Command::SUCCESS;
