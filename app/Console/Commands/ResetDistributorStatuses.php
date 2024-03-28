@@ -31,8 +31,9 @@ class ResetDistributorStatuses extends Command
             }
 
             $names = implode(", ", $names);
-
-            $this->sendDevTelegramMessage("Distributors $names was bugged. Now they status deactivated");
+            $mess = "Distributors $names was bugged. Now they status deactivated";
+            var_dump($mess);
+            $this->sendDevTelegramMessage($mess);
         }
 
         return Command::SUCCESS;
