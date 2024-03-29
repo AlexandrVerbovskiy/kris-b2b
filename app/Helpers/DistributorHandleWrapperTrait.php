@@ -19,19 +19,24 @@ trait DistributorHandleWrapperTrait
 
     public function handleWrapper($distributor)
     {
-
         $distributor_number = $distributor->distributor_number;
+
         try {
             $distributor_name = DistributorName::where("distributor", "distributor $distributor_number")->first();
             $unactive_distributors = DistributorStatus::where("distributor", "distributor " . $distributor_number)->where("status", $this->unactiveStatus)->get();
+
             if (count($unactive_distributors) < 1) {
                 return ["error" => true, "unshow" => true, "message" => "Can't activate distributor " . $distributor_number . " now! Distributor was activated previously!"];
             }
+
             DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => "upload"]);
 
-            if (isset($distributor->distributor_path) && is_dir(storage_path('app/' . $distributor->distributor_path))) $this->deleteFilesFromFolders($distributor->distributor_path);
+            if (isset($distributor->distributor_path) && is_dir(storage_path('app/' . $distributor->distributor_path))) {
+                $this->deleteFilesFromFolders($distributor->distributor_path);
+            }
 
             $res = $distributor->handle();
+
             if (array_key_exists("error", $res) && $res["error"]) {
                 DistributorStatus::where("distributor", "distributor " . $distributor_number)->update(["status" => $this->unactiveStatus, "last_connection_success"=>false]);
                 return ["error" => true, "message" => $res["message"]];

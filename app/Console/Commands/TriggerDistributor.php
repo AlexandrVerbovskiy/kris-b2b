@@ -60,7 +60,7 @@ class TriggerDistributor extends Command
 
         $date = date('Y-m-d H:i:s');
         $res = $this->handleWrapper($distributor);
-        var_dump($res);
+
         if (array_key_exists("error", $res) && $res["error"]) {
             $this->sendTelegramMessage("Error! " . $distributor_name . ". Message: " . $res["message"] . ". Date: $date.");
         }else{

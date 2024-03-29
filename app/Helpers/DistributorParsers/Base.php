@@ -85,7 +85,7 @@ class Base
         //отримуємо інформацію про відношення назв стовпців в ragic та їх id
         $tab_info = $this->getTableByUserTable($user_name, $tab_name, $table_name, $key);
         if ($tab_info['error']) return $tab_info;
-        return ["error" => false, "key" => $key, "user_nzame" => $user_name, "table_key" => $tab_info['table_key'],
+        return ["error" => false, "key" => $key, "user_name" => $user_name, "table_key" => $tab_info['table_key'],
             "tab_key" => $tab_info['tab_key'], "table_name" => $tab_info['table_name'],
             "relations" => $relations, "distributor_number" => $this->distributor_number];
     }

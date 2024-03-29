@@ -6,6 +6,7 @@ use App\Helpers\ApiKeyGenerateTrait;
 use App\Helpers\DistributorHandleWrapperTrait;
 use App\Helpers\DistributorParsers\Distributor1;
 use App\Helpers\DistributorParsers\Distributor2;
+use App\Helpers\DistributorParsers\Distributor4;
 use App\Helpers\FileWorksTrait;
 use App\Helpers\LoggerTrait;
 use App\Helpers\RagicTrait;
@@ -32,6 +33,8 @@ class Test extends Command
 
     public function handle()
     {
-
+        $distributor = new Distributor4();
+        $res = $distributor->handle();
+        var_dump($res);
     }
 }

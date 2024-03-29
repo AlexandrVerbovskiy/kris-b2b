@@ -100,7 +100,10 @@ class Distributor2 extends Base
     {
         try {
             $base_info = $this->startFunction();
-            if (array_key_exists("error", $base_info) && $base_info["error"]) return $base_info;
+
+            if (array_key_exists("error", $base_info) && $base_info["error"]) {
+                return $base_info;
+            }
 
             $link = $this->getOption("distributor 2 link");
             $link = explode("https://is3.action.pl", $link)[1];
@@ -114,9 +117,13 @@ class Distributor2 extends Base
                 'base_uri' => 'https://is3.action.pl',
                 'verify' => false
             ]);
+
             $cookieJar = new CookieJar();
             $res1 = $this->getToken($client, $cookieJar);
-            if ($res1["error"]) return $res1;
+
+            if ($res1["error"]) {
+                return $res1;
+            }
 
             $arr = [
                 '__RequestVerificationToken' => $res1['token'],

@@ -22,6 +22,8 @@ class Distributor4 extends Base
         $files = ftp_nlist($conn_id, "/");
         $local_files = [];
 
+        if (!$files) return ["error" => true, "message" => "No files found"];
+
         foreach ($files as $file) {
             $remote_file = $file;
             $filename = pathinfo($file, PATHINFO_FILENAME);
